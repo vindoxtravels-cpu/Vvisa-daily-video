@@ -1,0 +1,790 @@
+{
+ "total": 57.72,
+ "timing": "whisper",
+ "cuts": [
+  {
+   "scene": 1,
+   "t": 8.68
+  },
+  {
+   "scene": 2,
+   "t": 11.6
+  },
+  {
+   "scene": 3,
+   "t": 16.16
+  },
+  {
+   "scene": 4,
+   "t": 19.82
+  },
+  {
+   "scene": 5,
+   "t": 22.38
+  },
+  {
+   "scene": 6,
+   "t": 27.87
+  },
+  {
+   "scene": 7,
+   "t": 32.52
+  },
+  {
+   "scene": 8,
+   "t": 36.35
+  },
+  {
+   "scene": 9,
+   "t": 40.38
+  },
+  {
+   "scene": 10,
+   "t": 45.29
+  },
+  {
+   "scene": 11,
+   "t": 51.9
+  }
+ ],
+ "sfx": [
+  {
+   "scene": 1,
+   "t": 0.3,
+   "cue": "pop"
+  },
+  {
+   "scene": 1,
+   "t": 0.55,
+   "cue": "pop"
+  },
+  {
+   "scene": 1,
+   "t": 1.75,
+   "cue": "click"
+  },
+  {
+   "scene": 2,
+   "t": 8.78,
+   "cue": "card-slide"
+  },
+  {
+   "scene": 2,
+   "t": 9.18,
+   "cue": "tick-run",
+   "rep": 5,
+   "gap": 0.26
+  },
+  {
+   "scene": 2,
+   "t": 9.68,
+   "cue": "coin-drop"
+  },
+  {
+   "scene": 2,
+   "t": 10.03,
+   "cue": "pop"
+  },
+  {
+   "scene": 2,
+   "t": 10.48,
+   "cue": "ding"
+  },
+  {
+   "scene": 3,
+   "t": 11.7,
+   "cue": "card-slide"
+  },
+  {
+   "scene": 3,
+   "t": 12,
+   "cue": "tick-run",
+   "rep": 5,
+   "gap": 0.26
+  },
+  {
+   "scene": 3,
+   "t": 12.1,
+   "cue": "type-tick",
+   "rep": 3,
+   "gap": 0.16
+  },
+  {
+   "scene": 3,
+   "t": 12.5,
+   "cue": "sweep"
+  },
+  {
+   "scene": 3,
+   "t": 13.3,
+   "cue": "ding"
+  },
+  {
+   "scene": 3,
+   "t": 13.8,
+   "cue": "pop"
+  },
+  {
+   "scene": 3,
+   "t": 14.15,
+   "cue": "pop"
+  },
+  {
+   "scene": 3,
+   "t": 14.95,
+   "cue": "stamp"
+  },
+  {
+   "scene": 4,
+   "t": 16.26,
+   "cue": "pop"
+  },
+  {
+   "scene": 4,
+   "t": 16.4,
+   "cue": "pop"
+  },
+  {
+   "scene": 4,
+   "t": 16.54,
+   "cue": "pop"
+  },
+  {
+   "scene": 4,
+   "t": 16.71,
+   "cue": "pop"
+  },
+  {
+   "scene": 4,
+   "t": 16.96,
+   "cue": "type-tick",
+   "rep": 8,
+   "gap": 0.12
+  },
+  {
+   "scene": 4,
+   "t": 18.06,
+   "cue": "ding"
+  },
+  {
+   "scene": 5,
+   "t": 19.92,
+   "cue": "pop"
+  },
+  {
+   "scene": 5,
+   "t": 20.42,
+   "cue": "stamp-soft"
+  },
+  {
+   "scene": 5,
+   "t": 21.12,
+   "cue": "sweep"
+  },
+  {
+   "scene": 5,
+   "t": 21.77,
+   "cue": "unlock-click"
+  },
+  {
+   "scene": 5,
+   "t": 21.92,
+   "cue": "ding"
+  },
+  {
+   "scene": 6,
+   "t": 22.48,
+   "cue": "card-slide"
+  },
+  {
+   "scene": 6,
+   "t": 22.98,
+   "cue": "tick-run",
+   "rep": 5,
+   "gap": 0.3
+  },
+  {
+   "scene": 6,
+   "t": 23.38,
+   "cue": "sweep"
+  },
+  {
+   "scene": 6,
+   "t": 24.48,
+   "cue": "ding"
+  },
+  {
+   "scene": 6,
+   "t": 25.78,
+   "cue": "pop"
+  },
+  {
+   "scene": 7,
+   "t": 27.97,
+   "cue": "card-slide"
+  },
+  {
+   "scene": 7,
+   "t": 28.32,
+   "cue": "pop"
+  },
+  {
+   "scene": 7,
+   "t": 28.52,
+   "cue": "pop"
+  },
+  {
+   "scene": 7,
+   "t": 28.72,
+   "cue": "pop"
+  },
+  {
+   "scene": 7,
+   "t": 28.87,
+   "cue": "type-tick",
+   "rep": 5,
+   "gap": 0.17
+  },
+  {
+   "scene": 7,
+   "t": 29.57,
+   "cue": "type-tick",
+   "rep": 5,
+   "gap": 0.17
+  },
+  {
+   "scene": 7,
+   "t": 30.27,
+   "cue": "type-tick",
+   "rep": 5,
+   "gap": 0.17
+  },
+  {
+   "scene": 7,
+   "t": 30.07,
+   "cue": "pop"
+  },
+  {
+   "scene": 7,
+   "t": 30.42,
+   "cue": "pop"
+  },
+  {
+   "scene": 7,
+   "t": 30.77,
+   "cue": "pop"
+  },
+  {
+   "scene": 7,
+   "t": 31.12,
+   "cue": "pop"
+  },
+  {
+   "scene": 7,
+   "t": 31.52,
+   "cue": "pop"
+  },
+  {
+   "scene": 7,
+   "t": 31.77,
+   "cue": "ding"
+  },
+  {
+   "scene": 8,
+   "t": 32.62,
+   "cue": "card-slide"
+  },
+  {
+   "scene": 8,
+   "t": 33.02,
+   "cue": "type-tick",
+   "rep": 6,
+   "gap": 0.08
+  },
+  {
+   "scene": 8,
+   "t": 33.52,
+   "cue": "sweep"
+  },
+  {
+   "scene": 8,
+   "t": 35.12,
+   "cue": "stamp"
+  },
+  {
+   "scene": 9,
+   "t": 36.45,
+   "cue": "card-slide"
+  },
+  {
+   "scene": 9,
+   "t": 36.85,
+   "cue": "pop"
+  },
+  {
+   "scene": 9,
+   "t": 37.15,
+   "cue": "pop"
+  },
+  {
+   "scene": 9,
+   "t": 38.1,
+   "cue": "coin-drop"
+  },
+  {
+   "scene": 9,
+   "t": 38.55,
+   "cue": "pop"
+  },
+  {
+   "scene": 9,
+   "t": 38.65,
+   "cue": "coin-drop"
+  },
+  {
+   "scene": 9,
+   "t": 39.2,
+   "cue": "coin-drop"
+  },
+  {
+   "scene": 9,
+   "t": 39.75,
+   "cue": "coin-drop"
+  },
+  {
+   "scene": 10,
+   "t": 40.48,
+   "cue": "pop"
+  },
+  {
+   "scene": 10,
+   "t": 40.62,
+   "cue": "pop"
+  },
+  {
+   "scene": 10,
+   "t": 40.76,
+   "cue": "pop"
+  },
+  {
+   "scene": 10,
+   "t": 41.28,
+   "cue": "pop"
+  },
+  {
+   "scene": 10,
+   "t": 41.48,
+   "cue": "pop"
+  },
+  {
+   "scene": 10,
+   "t": 42.18,
+   "cue": "sweep"
+  },
+  {
+   "scene": 10,
+   "t": 43.38,
+   "cue": "sum-chime"
+  },
+  {
+   "scene": 11,
+   "t": 46.04,
+   "cue": "stamp"
+  },
+  {
+   "scene": 11,
+   "t": 46.19,
+   "cue": "pop"
+  },
+  {
+   "scene": 11,
+   "t": 46.44,
+   "cue": "pop"
+  },
+  {
+   "scene": 11,
+   "t": 46.69,
+   "cue": "pop"
+  },
+  {
+   "scene": 11,
+   "t": 46.94,
+   "cue": "ding"
+  },
+  {
+   "scene": 12,
+   "t": 52,
+   "cue": "pop"
+  },
+  {
+   "scene": 12,
+   "t": 52.45,
+   "cue": "pop"
+  },
+  {
+   "scene": 12,
+   "t": 52.9,
+   "cue": "bubble-pop"
+  },
+  {
+   "scene": 12,
+   "t": 53.2,
+   "cue": "pop"
+  },
+  {
+   "scene": 12,
+   "t": 53.7,
+   "cue": "click"
+  }
+ ],
+ "ticks": [
+  {
+   "scene": 1,
+   "t": 0.3
+  },
+  {
+   "scene": 1,
+   "t": 0.7
+  },
+  {
+   "scene": 1,
+   "t": 1.1
+  },
+  {
+   "scene": 1,
+   "t": 1.5
+  },
+  {
+   "scene": 1,
+   "t": 1.9
+  },
+  {
+   "scene": 2,
+   "t": 8.98
+  },
+  {
+   "scene": 2,
+   "t": 9.38
+  },
+  {
+   "scene": 2,
+   "t": 9.78
+  },
+  {
+   "scene": 2,
+   "t": 10.18
+  },
+  {
+   "scene": 2,
+   "t": 10.58
+  },
+  {
+   "scene": 3,
+   "t": 11.9
+  },
+  {
+   "scene": 3,
+   "t": 12.3
+  },
+  {
+   "scene": 3,
+   "t": 12.7
+  },
+  {
+   "scene": 3,
+   "t": 13.1
+  },
+  {
+   "scene": 3,
+   "t": 13.5
+  },
+  {
+   "scene": 4,
+   "t": 16.46
+  },
+  {
+   "scene": 4,
+   "t": 16.86
+  },
+  {
+   "scene": 4,
+   "t": 17.26
+  },
+  {
+   "scene": 4,
+   "t": 17.66
+  },
+  {
+   "scene": 4,
+   "t": 18.06
+  },
+  {
+   "scene": 5,
+   "t": 20.12
+  },
+  {
+   "scene": 5,
+   "t": 20.52
+  },
+  {
+   "scene": 5,
+   "t": 20.92
+  },
+  {
+   "scene": 5,
+   "t": 21.32
+  },
+  {
+   "scene": 5,
+   "t": 21.72
+  },
+  {
+   "scene": 6,
+   "t": 22.68
+  },
+  {
+   "scene": 6,
+   "t": 23.08
+  },
+  {
+   "scene": 6,
+   "t": 23.48
+  },
+  {
+   "scene": 6,
+   "t": 23.88
+  },
+  {
+   "scene": 7,
+   "t": 27.97
+  },
+  {
+   "scene": 7,
+   "t": 28.205
+  },
+  {
+   "scene": 7,
+   "t": 28.44
+  },
+  {
+   "scene": 7,
+   "t": 28.56
+  },
+  {
+   "scene": 7,
+   "t": 28.84
+  },
+  {
+   "scene": 8,
+   "t": 32.82
+  },
+  {
+   "scene": 8,
+   "t": 33.22
+  },
+  {
+   "scene": 8,
+   "t": 33.62
+  },
+  {
+   "scene": 8,
+   "t": 34.02
+  },
+  {
+   "scene": 8,
+   "t": 34.42
+  },
+  {
+   "scene": 8,
+   "t": 34.82
+  },
+  {
+   "scene": 9,
+   "t": 36.65
+  },
+  {
+   "scene": 9,
+   "t": 37.05
+  },
+  {
+   "scene": 9,
+   "t": 37.45
+  },
+  {
+   "scene": 9,
+   "t": 37.85
+  },
+  {
+   "scene": 10,
+   "t": 40.68
+  },
+  {
+   "scene": 10,
+   "t": 40.98
+  },
+  {
+   "scene": 10,
+   "t": 41.2
+  },
+  {
+   "scene": 10,
+   "t": 41.4
+  },
+  {
+   "scene": 10,
+   "t": 41.75
+  },
+  {
+   "scene": 11,
+   "t": 45.59
+  },
+  {
+   "scene": 11,
+   "t": 45.99
+  },
+  {
+   "scene": 11,
+   "t": 46.39
+  },
+  {
+   "scene": 11,
+   "t": 46.79
+  },
+  {
+   "scene": 11,
+   "t": 47.19
+  },
+  {
+   "scene": 12,
+   "t": 52.2
+  },
+  {
+   "scene": 12,
+   "t": 52.6
+  }
+ ],
+ "intensity": [
+  {
+   "scene": 1,
+   "start": 0,
+   "end": 8.68,
+   "level": 4
+  },
+  {
+   "scene": 2,
+   "start": 8.68,
+   "end": 11.6,
+   "level": 4
+  },
+  {
+   "scene": 3,
+   "start": 11.6,
+   "end": 16.16,
+   "level": 5
+  },
+  {
+   "scene": 4,
+   "start": 16.16,
+   "end": 19.82,
+   "level": 5
+  },
+  {
+   "scene": 5,
+   "start": 19.82,
+   "end": 22.38,
+   "level": 5
+  },
+  {
+   "scene": 6,
+   "start": 22.38,
+   "end": 27.87,
+   "level": 6
+  },
+  {
+   "scene": 7,
+   "start": 27.87,
+   "end": 32.52,
+   "level": 6
+  },
+  {
+   "scene": 8,
+   "start": 32.52,
+   "end": 36.35,
+   "level": 7
+  },
+  {
+   "scene": 9,
+   "start": 36.35,
+   "end": 40.38,
+   "level": 7
+  },
+  {
+   "scene": 10,
+   "start": 40.38,
+   "end": 45.29,
+   "level": 8
+  },
+  {
+   "scene": 11,
+   "start": 45.29,
+   "end": 51.9,
+   "level": 7
+  },
+  {
+   "scene": 12,
+   "start": 51.9,
+   "end": 57.72,
+   "level": 5
+  }
+ ],
+ "scene_starts": [
+  {
+   "scene": 1,
+   "t": 0
+  },
+  {
+   "scene": 2,
+   "t": 8.68
+  },
+  {
+   "scene": 3,
+   "t": 11.6
+  },
+  {
+   "scene": 4,
+   "t": 16.16
+  },
+  {
+   "scene": 5,
+   "t": 19.82
+  },
+  {
+   "scene": 6,
+   "t": 22.38
+  },
+  {
+   "scene": 7,
+   "t": 27.87
+  },
+  {
+   "scene": 8,
+   "t": 32.52
+  },
+  {
+   "scene": 9,
+   "t": 36.35
+  },
+  {
+   "scene": 10,
+   "t": 40.38
+  },
+  {
+   "scene": 11,
+   "t": 45.29
+  },
+  {
+   "scene": 12,
+   "t": 51.9
+  }
+ ]
+}

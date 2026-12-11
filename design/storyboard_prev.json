@@ -1,0 +1,1076 @@
+{
+  "meta": {
+    "frame": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "total_seconds": 55.6,
+    "timing_source": "snapped to voice.json",
+    "sources": [
+      "BRIEF.md",
+      "design/STYLE.md",
+      "script/script.md (script_final.txt)"
+    ],
+    "layout_rules": {
+      "margins_px": {
+        "left_right": 96,
+        "top_bottom": 54
+      },
+      "tag": {
+        "x": 96,
+        "y": 54
+      },
+      "headline": {
+        "x": 96,
+        "y": 100,
+        "w": 1100,
+        "h": 220
+      },
+      "counter": {
+        "right": 1824,
+        "y": 54
+      },
+      "avatar_zone": {
+        "x": 1400,
+        "y": 600,
+        "w": 460,
+        "h": 480
+      },
+      "avatar_anchor": {
+        "canvas_top_left": [
+          1310,
+          560
+        ],
+        "canvas": [
+          640,
+          520
+        ]
+      },
+      "graphics_min_y": 320
+    },
+    "notes": [
+      "Scenes follow the 12 script lines; a scene ends where its last sentence ends.",
+      "Scenes 6 and 7 run ~5 s because each is one long sentence group; split with a mid-scene beat, not a new scene.",
+      "Counter numbers use only fact-checked figures (see script/script.md); the onshore charge has no dollar amount.",
+      "Creator handle shown as 'Vinoth'; the exact @ handle needs creator confirmation."
+    ]
+  },
+  "layouts": {
+    "A_hero-card": [
+      {
+        "id": "main",
+        "x": 96,
+        "y": 340,
+        "w": 1200,
+        "h": 640
+      }
+    ],
+    "B_two-cards": [
+      {
+        "id": "left",
+        "x": 96,
+        "y": 360,
+        "w": 580,
+        "h": 600
+      },
+      {
+        "id": "right",
+        "x": 720,
+        "y": 360,
+        "w": 580,
+        "h": 600
+      }
+    ],
+    "C_banner+card": [
+      {
+        "id": "banner",
+        "x": 1000,
+        "y": 320,
+        "w": 824,
+        "h": 250
+      },
+      {
+        "id": "card",
+        "x": 96,
+        "y": 360,
+        "w": 860,
+        "h": 620
+      }
+    ],
+    "D_triptych": [
+      {
+        "id": "c1",
+        "x": 96,
+        "y": 420,
+        "w": 380,
+        "h": 520
+      },
+      {
+        "id": "c2",
+        "x": 510,
+        "y": 420,
+        "w": 380,
+        "h": 520
+      },
+      {
+        "id": "c3",
+        "x": 924,
+        "y": 420,
+        "w": 380,
+        "h": 520
+      }
+    ],
+    "E_stack": [
+      {
+        "id": "top",
+        "x": 96,
+        "y": 340,
+        "w": 1000,
+        "h": 300
+      },
+      {
+        "id": "bottom",
+        "x": 96,
+        "y": 680,
+        "w": 1000,
+        "h": 320
+      },
+      {
+        "id": "chip",
+        "x": 1200,
+        "y": 330,
+        "w": 620,
+        "h": 240
+      }
+    ],
+    "F_diagram+callout": [
+      {
+        "id": "diagram",
+        "x": 96,
+        "y": 360,
+        "w": 720,
+        "h": 620
+      },
+      {
+        "id": "callout",
+        "x": 860,
+        "y": 420,
+        "w": 440,
+        "h": 300
+      },
+      {
+        "id": "chip",
+        "x": 1450,
+        "y": 330,
+        "w": 374,
+        "h": 220
+      }
+    ],
+    "G_end-card": [
+      {
+        "id": "card",
+        "x": 96,
+        "y": 330,
+        "w": 1080,
+        "h": 560
+      },
+      {
+        "id": "verify",
+        "x": 96,
+        "y": 930,
+        "w": 700,
+        "h": 60
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 5.2,
+      "duration": 5.2,
+      "timing": "snapped to word timestamps",
+      "voiceover": "I'm Vinoth. Studying in Australia in 2027? Watch this before you pay.",
+      "headline": "Studying in Australia in 2027?",
+      "red_italic_word": "2027",
+      "tag": "// 01 · the hook",
+      "counter": {
+        "label": "YEAR",
+        "value": "2027"
+      },
+      "layout": "A_hero-card",
+      "graphic": {
+        "description": "Isometric mini-illustration: graduation cap on a location pin over a simple Australia outline, a calendar page flipping to 2027, small price-tag floating beside it.",
+        "zones": [
+          {
+            "id": "main",
+            "x": 96,
+            "y": 340,
+            "w": 1200,
+            "h": 640
+          }
+        ]
+      },
+      "pose": "open_hands",
+      "motion": {
+        "in": {
+          "desc": "cards pop up with spring from bottom-left; headline words reveal one by one",
+          "seconds": 0.5
+        },
+        "hold": "pin bobs, calendar flips to 2027, avatar waves hands open",
+        "out": {
+          "desc": "scale-down 94% + fade",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, left to right, large dots",
+        "seconds": 0.4,
+        "centred_on": 5.2
+      },
+      "sfx": [
+        {
+          "at": 0.0,
+          "cue": "whoosh-soft"
+        },
+        {
+          "at": 0.9,
+          "cue": "pop"
+        }
+      ],
+      "music_intensity": 4,
+      "sentence_last_word": {
+        "word": "pay.",
+        "end": 5.08
+      }
+    },
+    {
+      "id": 2,
+      "start": 5.2,
+      "end": 8.6,
+      "duration": 3.4,
+      "timing": "snapped to word timestamps",
+      "voiceover": "First, the student visa starts from twenty-five hundred dollars.",
+      "headline": "The visa starts from $2,500",
+      "red_italic_word": "$2,500",
+      "tag": "// 02 · the visa fee",
+      "counter": {
+        "label": "FROM AUD",
+        "from_": 0,
+        "to": 2500,
+        "fmt": "{:,}"
+      },
+      "layout": "B_two-cards",
+      "graphic": {
+        "description": "Left: UI-mockup card 'Student visa (subclass 500)' with a price chip. Right: isometric price tag whose number counts up to 2,500.",
+        "zones": [
+          {
+            "id": "left",
+            "x": 96,
+            "y": 360,
+            "w": 580,
+            "h": 600
+          },
+          {
+            "id": "right",
+            "x": 720,
+            "y": 360,
+            "w": 580,
+            "h": 600
+          }
+        ]
+      },
+      "pose": "point_up",
+      "motion": {
+        "in": {
+          "desc": "left card slides in from left, right card drops in 0.15 s later",
+          "seconds": 0.45
+        },
+        "hold": "price counts up and lands with a small bounce; chip pulses red once",
+        "out": {
+          "desc": "slide out upward",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, bottom to top, medium dots",
+        "seconds": 0.4,
+        "centred_on": 8.6
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "card-slide"
+        },
+        {
+          "at": 1.2,
+          "cue": "tick-run"
+        },
+        {
+          "at": 2.2,
+          "cue": "ding"
+        }
+      ],
+      "music_intensity": 4,
+      "sentence_last_word": {
+        "word": ",500.",
+        "end": 8.48
+      }
+    },
+    {
+      "id": 3,
+      "start": 8.6,
+      "end": 13.92,
+      "duration": 5.32,
+      "timing": "snapped to word timestamps",
+      "voiceover": "Second, show twenty-nine thousand seven hundred ten for a year's living costs.",
+      "headline": "Show $29,710 for living costs",
+      "red_italic_word": "$29,710",
+      "tag": "// 03 · the funds",
+      "counter": {
+        "label": "LIVING COSTS AUD",
+        "from_": 0,
+        "to": 29710,
+        "fmt": "{:,}"
+      },
+      "layout": "C_banner+card",
+      "graphic": {
+        "description": "Banner (top right, above avatar): '12-month living costs' chip with number. Left card: bank-statement mockup with a progress bar filling, footnote rows 'course fees' and 'travel costs' added on top.",
+        "zones": [
+          {
+            "id": "banner",
+            "x": 1000,
+            "y": 320,
+            "w": 824,
+            "h": 250
+          },
+          {
+            "id": "card",
+            "x": 96,
+            "y": 360,
+            "w": 860,
+            "h": 620
+          }
+        ]
+      },
+      "pose": "idle",
+      "motion": {
+        "in": {
+          "desc": "banner slides down from top, card rises from bottom",
+          "seconds": 0.45
+        },
+        "hold": "progress bar fills to full; two footnote rows tick in",
+        "out": {
+          "desc": "fade + 20 px drift left",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, diagonal, small dots",
+        "seconds": 0.4,
+        "centred_on": 13.92
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "whoosh-soft"
+        },
+        {
+          "at": 1.0,
+          "cue": "tick-run"
+        },
+        {
+          "at": 3.0,
+          "cue": "ding"
+        }
+      ],
+      "music_intensity": 5,
+      "sentence_last_word": {
+        "word": "costs.",
+        "end": 13.8
+      }
+    },
+    {
+      "id": 4,
+      "start": 13.92,
+      "end": 17.28,
+      "duration": 3.36,
+      "timing": "snapped to word timestamps",
+      "voiceover": "Third, health cover is compulsory for your whole stay.",
+      "headline": "Health cover: whole stay, compulsory",
+      "red_italic_word": "compulsory",
+      "tag": "// 04 · health cover",
+      "counter": {
+        "label": "OSHC",
+        "value": "WHOLE STAY"
+      },
+      "layout": "D_triptych",
+      "graphic": {
+        "description": "Three UI cards: a shield with a plus (OSHC), a calendar bar spanning the whole stay, a small 'unless exempt' check-card.",
+        "zones": [
+          {
+            "id": "c1",
+            "x": 96,
+            "y": 420,
+            "w": 380,
+            "h": 520
+          },
+          {
+            "id": "c2",
+            "x": 510,
+            "y": 420,
+            "w": 380,
+            "h": 520
+          },
+          {
+            "id": "c3",
+            "x": 924,
+            "y": 420,
+            "w": 380,
+            "h": 520
+          }
+        ]
+      },
+      "pose": "thumbs_up",
+      "motion": {
+        "in": {
+          "desc": "three cards stagger in from bottom, 0.12 s apart",
+          "seconds": 0.5
+        },
+        "hold": "shield glows; calendar bar sweeps full width",
+        "out": {
+          "desc": "cards sink and fade",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, right to left, large dots",
+        "seconds": 0.4,
+        "centred_on": 17.28
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "pop"
+        },
+        {
+          "at": 0.25,
+          "cue": "pop"
+        },
+        {
+          "at": 0.4,
+          "cue": "pop"
+        },
+        {
+          "at": 1.3,
+          "cue": "sweep"
+        }
+      ],
+      "music_intensity": 5,
+      "sentence_last_word": {
+        "word": "stay.",
+        "end": 17.16
+      }
+    },
+    {
+      "id": 5,
+      "start": 17.28,
+      "end": 20.78,
+      "duration": 3.5,
+      "timing": "snapped to word timestamps",
+      "voiceover": "You might think there's a hard cap that blocks you. There isn't.",
+      "headline": "No hard cap blocks you",
+      "red_italic_word": "cap",
+      "tag": "// 05 · the cap myth",
+      "counter": {
+        "label": "CAP",
+        "value": "NONE"
+      },
+      "layout": "E_stack",
+      "graphic": {
+        "description": "Top card: big 'HARD CAP?' text with a red X that wipes to 'NO'. Bottom card: line 'Genuine students who meet the requirements can still apply'. Chip top right: a locked padlock that clicks open.",
+        "zones": [
+          {
+            "id": "top",
+            "x": 96,
+            "y": 340,
+            "w": 1000,
+            "h": 300
+          },
+          {
+            "id": "bottom",
+            "x": 96,
+            "y": 680,
+            "w": 1000,
+            "h": 320
+          },
+          {
+            "id": "chip",
+            "x": 1200,
+            "y": 330,
+            "w": 620,
+            "h": 240
+          }
+        ]
+      },
+      "pose": "shrug",
+      "motion": {
+        "in": {
+          "desc": "top card pops in, bottom card slides from left",
+          "seconds": 0.45
+        },
+        "hold": "red X draws over 'CAP', padlock opens",
+        "out": {
+          "desc": "flip out on x axis",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, top to bottom, medium dots",
+        "seconds": 0.4,
+        "centred_on": 20.78
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "pop"
+        },
+        {
+          "at": 1.8,
+          "cue": "stamp-soft"
+        },
+        {
+          "at": 2.4,
+          "cue": "unlock-click"
+        }
+      ],
+      "music_intensity": 5,
+      "sentence_last_word": {
+        "word": "isn't.",
+        "end": 20.66
+      }
+    },
+    {
+      "id": 6,
+      "start": 20.78,
+      "end": 27.6,
+      "duration": 6.82,
+      "timing": "snapped to word timestamps",
+      "voiceover": "The two ninety-five thousand planning level only sets processing priority, for applications from outside Australia.",
+      "headline": "295,000 sets processing priority",
+      "red_italic_word": "priority",
+      "tag": "// 06 · planning level",
+      "counter": {
+        "label": "2027 LEVEL",
+        "from_": 0,
+        "to": 295000,
+        "fmt": "{:,}"
+      },
+      "layout": "F_diagram+callout",
+      "graphic": {
+        "description": "Diagram: two lanes, a fast 'priority' lane and a slower lane, with a provider allocation meter filling; callout '2027 planning level 295,000'; chip 'outside Australia applications'.",
+        "zones": [
+          {
+            "id": "diagram",
+            "x": 96,
+            "y": 360,
+            "w": 720,
+            "h": 620
+          },
+          {
+            "id": "callout",
+            "x": 860,
+            "y": 420,
+            "w": 440,
+            "h": 300
+          },
+          {
+            "id": "chip",
+            "x": 1450,
+            "y": 330,
+            "w": 374,
+            "h": 220
+          }
+        ]
+      },
+      "pose": "point_right",
+      "motion": {
+        "in": {
+          "desc": "diagram draws lane lines left to right, callout pops",
+          "seconds": 0.5
+        },
+        "hold": "meter fills; dots in the fast lane speed up then the rest slow down; avatar points to the chip",
+        "out": {
+          "desc": "lanes retract, fade",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, left to right, medium dots",
+        "seconds": 0.4,
+        "centred_on": 27.6
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "whoosh-soft"
+        },
+        {
+          "at": 1.5,
+          "cue": "tick-run"
+        },
+        {
+          "at": 3.5,
+          "cue": "pop"
+        }
+      ],
+      "music_intensity": 6,
+      "sentence_last_word": {
+        "word": "Australia,",
+        "end": 27.48
+      }
+    },
+    {
+      "id": 7,
+      "start": 27.6,
+      "end": 33.12,
+      "duration": 5.52,
+      "timing": "snapped to word timestamps",
+      "voiceover": "You must be a genuine student. Why this course, why this college, how it helps you.",
+      "headline": "Prove you're a genuine student",
+      "red_italic_word": "genuine",
+      "tag": "// 07 · genuine student",
+      "counter": {
+        "label": "EACH ANSWER",
+        "value": "MAX 150 WORDS"
+      },
+      "layout": "B_two-cards",
+      "graphic": {
+        "description": "Left: application-form mockup with three prompt rows (why this course, why this college, how it helps you) that type themselves in. Right: magnifier over a checklist with a '150 words' chip.",
+        "zones": [
+          {
+            "id": "left",
+            "x": 96,
+            "y": 360,
+            "w": 580,
+            "h": 600
+          },
+          {
+            "id": "right",
+            "x": 720,
+            "y": 360,
+            "w": 580,
+            "h": 600
+          }
+        ]
+      },
+      "pose": "open_hands",
+      "motion": {
+        "in": {
+          "desc": "form card slides in, rows type in one per ~1 s",
+          "seconds": 0.45
+        },
+        "hold": "typing cursor blinks; each row gets a green tick",
+        "out": {
+          "desc": "rows collapse into the card, fade",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, bottom to top, large dots",
+        "seconds": 0.4,
+        "centred_on": 33.12
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "card-slide"
+        },
+        {
+          "at": 1.0,
+          "cue": "type-tick"
+        },
+        {
+          "at": 2.6,
+          "cue": "type-tick"
+        },
+        {
+          "at": 4.0,
+          "cue": "ding"
+        }
+      ],
+      "music_intensity": 6,
+      "sentence_last_word": {
+        "word": "you?",
+        "end": 33.0
+      }
+    },
+    {
+      "id": 8,
+      "start": 33.12,
+      "end": 36.5,
+      "duration": 3.38,
+      "timing": "snapped to word timestamps",
+      "voiceover": "You can work forty-eight hours a fortnight while classes run.",
+      "headline": "48 hours a fortnight, in session",
+      "red_italic_word": "fortnight",
+      "tag": "// 08 · the work limit",
+      "counter": {
+        "label": "WORK LIMIT",
+        "value": "48 H / FORTNIGHT"
+      },
+      "layout": "A_hero-card",
+      "graphic": {
+        "description": "Hero card: two-week calendar grid with shaded 'in session' weekdays and a gauge dial sweeping to 48 h; small label 'in session only'.",
+        "zones": [
+          {
+            "id": "main",
+            "x": 96,
+            "y": 340,
+            "w": 1200,
+            "h": 640
+          }
+        ]
+      },
+      "pose": "point_up",
+      "motion": {
+        "in": {
+          "desc": "calendar grid builds cell by cell",
+          "seconds": 0.5
+        },
+        "hold": "gauge needle sweeps to 48 and locks; session days shade in",
+        "out": {
+          "desc": "grid dissolves into dots",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, diagonal, medium dots",
+        "seconds": 0.4,
+        "centred_on": 36.5
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "whoosh-soft"
+        },
+        {
+          "at": 1.2,
+          "cue": "tick-run"
+        },
+        {
+          "at": 2.6,
+          "cue": "stamp"
+        }
+      ],
+      "music_intensity": 7,
+      "sentence_last_word": {
+        "word": "run.",
+        "end": 36.38
+      }
+    },
+    {
+      "id": 9,
+      "start": 36.5,
+      "end": 42.16,
+      "duration": 5.66,
+      "timing": "snapped to word timestamps",
+      "voiceover": "Applying from inside Australia? Certain applications now carry an extra onshore charge.",
+      "headline": "Onshore applications: extra charge",
+      "red_italic_word": "extra",
+      "tag": "// 09 · onshore charge",
+      "counter": {
+        "label": "FROM",
+        "value": "28 NOV 2026"
+      },
+      "layout": "C_banner+card",
+      "graphic": {
+        "description": "Banner (top right): chip 'Onshore Application Charge' with the date '28 Nov 2026' and 'per person' (no dollar amount). Left card: isometric Australia outline with a pin inside and a '+' coin stack added to a visa card.",
+        "zones": [
+          {
+            "id": "banner",
+            "x": 1000,
+            "y": 320,
+            "w": 824,
+            "h": 250
+          },
+          {
+            "id": "card",
+            "x": 96,
+            "y": 360,
+            "w": 860,
+            "h": 620
+          }
+        ]
+      },
+      "pose": "shrug",
+      "motion": {
+        "in": {
+          "desc": "banner slides in from right, card rises",
+          "seconds": 0.45
+        },
+        "hold": "coin stack lands on visa card with a bounce; pin pulses",
+        "out": {
+          "desc": "fade + 20 px drift right",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, right to left, small dots",
+        "seconds": 0.4,
+        "centred_on": 42.16
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "whoosh-soft"
+        },
+        {
+          "at": 1.4,
+          "cue": "coin-drop"
+        },
+        {
+          "at": 2.4,
+          "cue": "ding"
+        }
+      ],
+      "music_intensity": 7,
+      "sentence_last_word": {
+        "word": "charge.",
+        "end": 42.04
+      }
+    },
+    {
+      "id": 10,
+      "start": 42.16,
+      "end": 47.24,
+      "duration": 5.08,
+      "timing": "snapped to word timestamps",
+      "voiceover": "Add it all up before any deposit: tuition, living, flights, health cover.",
+      "headline": "Add it all up first",
+      "red_italic_word": "first",
+      "tag": "// 10 · add it up",
+      "counter": {
+        "label": "TOTAL",
+        "value": "= ?"
+      },
+      "layout": "D_triptych",
+      "graphic": {
+        "description": "Three UI cards joined by plus signs: tuition + living; flights; health cover. A total bar underneath resolves from '?' to a stacked sum.",
+        "zones": [
+          {
+            "id": "c1",
+            "x": 96,
+            "y": 420,
+            "w": 380,
+            "h": 520
+          },
+          {
+            "id": "c2",
+            "x": 510,
+            "y": 420,
+            "w": 380,
+            "h": 520
+          },
+          {
+            "id": "c3",
+            "x": 924,
+            "y": 420,
+            "w": 380,
+            "h": 520
+          }
+        ]
+      },
+      "pose": "idle",
+      "motion": {
+        "in": {
+          "desc": "cards pop in left to right with plus signs between",
+          "seconds": 0.5
+        },
+        "hold": "total bar fills as each card lights up",
+        "out": {
+          "desc": "cards slide together and fade",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, top to bottom, large dots",
+        "seconds": 0.4,
+        "centred_on": 47.24
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "pop"
+        },
+        {
+          "at": 0.9,
+          "cue": "pop"
+        },
+        {
+          "at": 1.7,
+          "cue": "pop"
+        },
+        {
+          "at": 2.6,
+          "cue": "sum-chime"
+        }
+      ],
+      "music_intensity": 8,
+      "sentence_last_word": {
+        "word": "cover,",
+        "end": 47.12
+      }
+    },
+    {
+      "id": 11,
+      "start": 47.24,
+      "end": 49.7,
+      "duration": 2.46,
+      "timing": "snapped to word timestamps",
+      "voiceover": "And hold a valid Confirmation of Enrolment.",
+      "headline": "Get your Confirmation of Enrolment",
+      "red_italic_word": "Enrolment",
+      "tag": "// 11 · enrolment",
+      "counter": {
+        "label": "CoE",
+        "value": "VALID"
+      },
+      "layout": "E_stack",
+      "graphic": {
+        "description": "Top card: CoE document mockup with a green 'VALID' stamp. Bottom card: checklist row 'course · college · dates'. Chip top right: a green tick badge.",
+        "zones": [
+          {
+            "id": "top",
+            "x": 96,
+            "y": 340,
+            "w": 1000,
+            "h": 300
+          },
+          {
+            "id": "bottom",
+            "x": 96,
+            "y": 680,
+            "w": 1000,
+            "h": 320
+          },
+          {
+            "id": "chip",
+            "x": 1200,
+            "y": 330,
+            "w": 620,
+            "h": 240
+          }
+        ]
+      },
+      "pose": "thumbs_up",
+      "motion": {
+        "in": {
+          "desc": "document drops in with slight rotation, checklist slides from left",
+          "seconds": 0.45
+        },
+        "hold": "stamp thumps onto document; ticks appear in sequence",
+        "out": {
+          "desc": "fade + scale 96%",
+          "seconds": 0.3
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot wipe, left to right, medium dots",
+        "seconds": 0.4,
+        "centred_on": 49.7
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "pop"
+        },
+        {
+          "at": 1.0,
+          "cue": "stamp"
+        },
+        {
+          "at": 1.5,
+          "cue": "tick-run"
+        }
+      ],
+      "music_intensity": 7,
+      "sentence_last_word": {
+        "word": "enrollment.",
+        "end": 49.58
+      }
+    },
+    {
+      "id": 12,
+      "start": 49.7,
+      "end": 55.6,
+      "duration": 5.9,
+      "timing": "snapped to word timestamps",
+      "voiceover": "Rules change, so confirm on the Home Affairs site. Comment AUSTRALIA for my checklist.",
+      "headline": "Comment AUSTRALIA",
+      "red_italic_word": "AUSTRALIA",
+      "tag": "// 12 · verify",
+      "counter": {
+        "label": "CREATOR",
+        "value": "VINOTH"
+      },
+      "layout": "G_end-card",
+      "graphic": {
+        "description": "END CARD. Large card: 'Comment AUSTRALIA' with a comment-bubble icon; creator handle 'Vinoth' (@ handle to be confirmed by the creator) with small avatar mark; below, small mono line 'verify on immi.homeaffairs.gov.au'.",
+        "zones": [
+          {
+            "id": "card",
+            "x": 96,
+            "y": 330,
+            "w": 1080,
+            "h": 560
+          },
+          {
+            "id": "verify",
+            "x": 96,
+            "y": 930,
+            "w": 700,
+            "h": 60
+          }
+        ]
+      },
+      "pose": "open_hands",
+      "motion": {
+        "in": {
+          "desc": "card pops in with spring; handle chip slides up 0.2 s later",
+          "seconds": 0.5
+        },
+        "hold": "comment bubble bounces gently; AUSTRALIA word pulses red italic",
+        "out": {
+          "desc": "hold to final frame, 0.5 s fade to paper",
+          "seconds": 0.5
+        }
+      },
+      "transition_out": {
+        "type": "halftone-dot fade to paper (end)",
+        "seconds": 0.4,
+        "centred_on": 55.6
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "cue": "pop"
+        },
+        {
+          "at": 0.5,
+          "cue": "ding"
+        },
+        {
+          "at": 2.0,
+          "cue": "bubble-pop"
+        }
+      ],
+      "music_intensity": 5,
+      "sentence_last_word": {
+        "word": "checklist.",
+        "end": 55.0
+      }
+    }
+  ]
+}

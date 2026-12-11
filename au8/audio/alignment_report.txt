@@ -1,0 +1,116 @@
+script words 1500, whisper words 549, matched 524 (35%), voice 532.3s
+scene 001    0.00-  26.96 (27.0s) Dekho, USA mein pehle 1,50,000 Indian students jaate the,
+scene 002   26.96-  28.38 ( 1.4s) but abhi visa uncertainty ki wajah se students ko kaafi diff
+scene 003   28.38-  29.34 ( 1.0s) Canada mein bhi almost 1,50,000 students jaate the,
+scene 004   29.34-  30.38 ( 1.0s) lekin ab wahan bhi Indian students ki numbers decrease ho ra
+scene 005   30.38-  30.55 ( 0.2s) UK abhi bhi ek popular destination bana hua hai.
+scene 006   30.55-  30.64 ( 0.1s) But what about Australia?
+scene 007   30.64-  30.84 ( 0.2s) Australia pehle Indian students ke liye fourth-largest study
+scene 008   30.84-  31.12 ( 0.3s) aur abhi iska demand multifold increase ho raha hai.
+scene 009   31.12-  31.54 ( 0.4s) So, should you study in Australia in 2027?
+scene 010   31.54-  32.27 ( 0.7s) Wahan kya scope rehne wala hai? Let's talk about that.
+scene 011   32.27-  32.41 ( 0.1s) Sabse pehle ek important baat samajhni hogi.
+scene 012   32.41-  33.31 ( 0.9s) Aaj ke time pe har ek country apna visa process increasingly
+scene 013   33.31-  36.62 ( 3.3s) UK mein post-study work visa ko 2 years se reduce karke 18 m
+scene 014   36.62-  40.80 ( 4.2s) aur indefinite leave to remain ka period 5 years se 10 years
+scene 015   40.80-  74.03 (33.2s) Canada bhi ab pehle jitne international students ko welcome 
+scene 016   74.03-  74.30 ( 0.3s) Europe mein bahut saare Indian students ja rahe hain,
+scene 017   74.30-  74.50 ( 0.2s) but wahan bhi immigration rules stricter hote ja rahe hain.
+scene 018   74.50-  74.66 ( 0.2s) USA ka situation toh aapko already pata hai.
+scene 019   74.66-  76.14 ( 1.5s) Ab agar Australia ki baat karein, toh wahan bhi government e
+scene 020   76.14-  76.88 ( 0.7s) ki sirf genuine students hi country mein aayein.
+scene 021   76.88-  77.39 ( 0.5s) Iske liye Australia ke study visa process mein ek major chan
+scene 022   77.39-  79.50 ( 2.1s) which is the shift from Genuine Temporary Entrant to Genuine
+scene 023   79.50-  80.25 ( 0.8s) Ab Genuine Student requirement mein actually check kya kiya 
+scene 024   80.25- 179.77 (99.5s) Mainly teen important cheezein dekhi jaati hain: aapka educa
+scene 025  179.77- 180.30 ( 0.5s) Ye teeno cheezein ek doosre ke saath properly align honi cha
+scene 026  180.30- 181.44 ( 1.1s) Pehle students different courses choose karke Australia jaan
+scene 027  181.44- 183.36 ( 1.9s) but ab visa assessment kaafi strict ho gaya hai.
+scene 028  183.36- 185.38 ( 2.0s) Rejections increase hone ki wajah se Genuine Student require
+scene 029  185.38- 186.50 ( 1.1s) Agar aapko is process mein help chahiye, toh kisi experience
+scene 030  186.50- 188.12 ( 1.6s) jo aapka profile properly evaluate kar sake, university admi
+scene 031  188.12- 196.08 ( 8.0s) Ek aur important baat, agar aap Australia ja rahe ho, toh un
+scene 032  196.08- 197.02 ( 0.9s) Aapki university aur course ki credibility matter karti hai.
+scene 033  197.02- 222.08 (25.1s) Sirf paisa bachane ke liye kisi bhi random university mein a
+scene 034  222.08- 236.71 (14.6s) Always focus on a good university and a course that supports
+scene 035  236.71- 238.41 ( 1.7s) Australia mein second major change student visa fees aur fin
+scene 036  238.41- 242.19 ( 3.8s) Student visa application fees increase hokar approximately 2
+scene 037  242.19- 244.42 ( 2.2s) Iske saath living expenses ke liye bhi aapko approximately 2
+scene 038  244.42- 246.24 ( 1.8s) So, financial planning Australia jaane se pehle bahut import
+scene 039  246.24- 249.51 ( 3.3s) Australia education ke terms mein comparatively expensive co
+scene 040  249.51- 282.40 (32.9s) But agar aap investment aur returns compare karoge, toh Aust
+scene 041  282.40- 285.12 ( 2.7s) Salaries bhi UK aur kuch other popular study destinations ke
+scene 042  285.12- 286.24 ( 1.1s) Isi wajah se Australia mein overall expenditure bhi zyada ho
+scene 043  286.24- 286.88 ( 0.6s) Especially agar aap 2-year master's degree pursue karne ja r
+scene 044  286.88- 287.20 ( 0.3s) toh tuition fees aur living expenses dono ko properly calcul
+scene 045  287.20- 287.97 ( 0.8s) Also, itni saari information share kar raha hoon aapke saath
+scene 046  287.97- 289.16 ( 1.2s) Aapke future ke liye itni important information de raha hoon
+scene 047  289.16- 290.14 ( 1.0s) Ab Australia ka next important update hai Ministerial Direct
+scene 048  290.14- 292.52 ( 2.4s) Indian students ke liye Australia ke student visa rejections
+scene 049  292.52- 293.66 ( 1.1s) Ab visa assessment mein mainly do factors important hone wal
+scene 050  293.66- 293.78 ( 0.1s) First, aapke country ka risk level,
+scene 051  293.78- 295.88 ( 2.1s) aur second, aap jis education provider ya university mein ad
+scene 052  295.88- 299.06 ( 3.2s) India ko high-risk category mein classify kiya gaya hai,
+scene 053  299.06- 299.94 ( 0.9s) which means Indian students ko visa application prepare kart
+scene 054  299.94- 301.24 ( 1.3s) Lekin iska matlab ye nahi hai ki Australia jaana impossible 
+scene 055  301.24- 301.83 ( 0.6s) Aapki university selection, academic background, financial d
+scene 056  301.83- 302.88 ( 1.1s) Especially ITRs, yaani Income Tax Returns, Australia ke visa
+scene 057  302.88- 305.19 ( 2.3s) So, agar aap Australia ke liye planning kar rahe ho, toh apn
+scene 058  305.19- 306.98 ( 1.8s) Ab baat karte hain Australia ke ek sabse attractive benefit 
+scene 059  306.98- 310.87 ( 3.9s) Australia mein eligible master's graduates ko generally 2 to
+scene 060  310.87- 321.74 (10.9s) depending on their qualification and eligibility.
+scene 061  321.74- 326.21 ( 4.5s) Agar aap regional areas mein study karne ja rahe ho, toh add
+scene 062  326.21- 328.00 ( 1.8s) subject to the applicable visa conditions.
+scene 063  328.00- 328.59 ( 0.6s) Iska benefit ye hai ki aapko Australia mein work experience 
+scene 064  328.59- 329.12 ( 0.5s) Regional areas abhi bhi develop ho rahe hain, aur wahan skil
+scene 065  329.12- 329.92 ( 0.8s) So, agar aap regional universities aur cities ko consider ka
+scene 066  329.92- 332.06 ( 2.1s) Ab baat karte hain ki Australia mein kis type ki degree purs
+scene 067  332.06- 371.16 (39.1s) Overall, aapko Australia mein different fields mein kaafi ac
+scene 068  371.16- 375.75 ( 4.6s) Whether you're planning for IT, Engineering, Business, Healt
+scene 069  375.75- 380.33 ( 4.6s) sabse important hai ki aapka course aapke previous education
+scene 070  380.33- 411.10 (30.8s) Aap comment section mein bata sakte ho ki aap kis field mein
+scene 071  411.10- 412.85 ( 1.8s) aapke academic grades kya hain, aur aapka educational backgr
+scene 072  412.85- 420.59 ( 7.7s) Isse aapko decide karne mein help milegi ki Australia aapke 
+scene 073  420.59- 420.90 ( 0.3s) Overall, agar aapke paas sufficient budget hai, toh Australi
+scene 074  420.90- 421.25 ( 0.4s) Yahan English-speaking environment hai, good universities ha
+scene 075  421.25- 422.25 ( 1.0s) Lekin agar aapka budget limited hai, toh Germany ek amazing 
+scene 076  422.25- 422.47 ( 0.2s) Europe mein bhi aapko bahut saare excellent educational oppo
+scene 077  422.47- 422.69 ( 0.2s) Lekin ek important baat main hamesha students ko bolta hoon.
+scene 078  422.69- 441.34 (18.6s) Sirf paisa bachane ke liye apne life ke best opportunities c
+scene 079  441.34- 442.24 ( 0.9s) Master's degree probably aapki last academic degree ho sakti
+scene 080  442.24- 442.90 ( 0.7s) Uske baad aap apne professional career mein enter karne wale
+scene 081  442.90- 444.80 ( 1.9s) So, jis country mein aap study karne ja rahe ho, wahan ki la
+scene 082  444.80- 445.62 ( 0.8s) For example, agar aap Germany jaana decide karte ho
+scene 083  445.62- 446.35 ( 0.7s) but German language seekhne mein interest nahi lete,
+scene 084  446.35- 447.24 ( 0.9s) toh future mein aapko difficulties face karni pad sakti hain
+scene 085  447.24- 447.68 ( 0.4s) But agar aap apni poori life English-speaking environment me
+scene 086  447.68- 448.06 ( 0.4s) toh Australia ek very good option ho sakta hai.
+scene 087  448.06- 449.86 ( 1.8s) At the same time, you need to understand that Australia is g
+scene 088  449.86- 452.45 ( 2.6s) Agar aap Australia mein study karne ka plan kar rahe ho,
+scene 089  452.45- 452.74 ( 0.3s) toh experienced counsellors se proper guidance lena importan
+scene 090  452.74- 463.56 (10.8s) Aap apni profile evaluate karwa sakte ho, suitable universit
+scene 091  463.56- 463.85 ( 0.3s) Lekin jab main kehta hoon ki Australia expensive hai, toh ek
+scene 092  463.85- 464.32 ( 0.5s) do not be penny-wise and dollar-foolish.
+scene 093  464.32- 464.62 ( 0.3s) Maine bahut saare students dekhe hain jo sirf 10-15 lakh rup
+scene 094  464.62- 464.80 ( 0.2s) apni university aur course quality compromise kar dete hain.
+scene 095  464.80- 465.06 ( 0.3s) Unhe lagta hai ki agar woh kisi cheaper university mein admi
+scene 096  465.06- 465.19 ( 0.1s) toh unka bahut paisa save ho jayega.
+scene 097  465.19- 479.31 (14.1s) But ek baar socho, agar aap wahi 10-15 lakh kisi achhi unive
+scene 098  479.31- 480.08 ( 0.8s) toh uska long-term return kitna zyada ho sakta hai.
+scene 099  480.08- 480.81 ( 0.7s) A good university aur a good degree aapke career mein better
+scene 100  480.81- 481.63 ( 0.8s) Aapko better exposure, industry connections aur potentially 
+scene 101  481.63- 485.21 ( 3.6s) So, yahan pe sirf short-term savings nahi, long-term returns
+scene 102  485.21- 485.74 ( 0.5s) Main ye nahi keh raha ki aap unnecessarily paisa spend karo.
+scene 103  485.74- 485.88 ( 0.1s) Obviously, expenses control karna bahut important hai.
+scene 104  485.88- 487.16 ( 1.3s) But expenses save karne ke chakkar mein apne future ke saath
+scene 105  487.16- 505.43 (18.3s) Aaj se 10 saal baad shayad ye 10-15 lakh aapke liye utna sig
+scene 106  505.43- 522.06 (16.6s) but aaj liya hua ek wrong educational decision aapko long-te
+scene 107  522.06- 522.15 ( 0.1s) So, think about your future.
+scene 108  522.15- 522.72 ( 0.6s) Aapki life bahut lambi hai, aur aapke paas apna career build
+scene 109  522.72- 522.91 ( 0.2s) Please make decisions that create better opportunities for y
+scene 110  522.91- 523.84 ( 0.9s) Lekin main ye bhi understand karta hoon ki har student ke li
+scene 111  523.84- 524.12 ( 0.3s) Aur un students ke liye Germany ek amazing option hai,
+scene 112  524.12- 524.82 ( 0.7s) jahan public universities mein comparatively low tuition fee
+scene 113  524.82- 524.98 ( 0.2s) Agar aap Germany mein study karna chahte ho,
+scene 114  524.98- 525.13 ( 0.1s) toh maine already ek complete video banaya hai
+scene 115  525.13- 532.59 ( 7.5s) jisme explain kiya hai ki German university applications kai

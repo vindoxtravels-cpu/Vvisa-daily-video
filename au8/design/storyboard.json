@@ -1,0 +1,5317 @@
+{
+ "meta": {
+  "frame": [
+   1920,
+   1080
+  ],
+  "fps": 30,
+  "total_seconds": 533.99,
+  "timing_source": "au8/audio/voice.json (script words aligned to the dub)",
+  "language": "Hinglish",
+  "wipe_half": 0.2,
+  "wipe_variants": true,
+  "progress_bar": false,
+  "notes": [
+   "Source: script/8min_script.txt (verbatim). On-screen figures are from the script and NOT fact-checked."
+  ]
+ },
+ "layouts": {
+  "A": [
+   {
+    "id": "main",
+    "x": 96,
+    "y": 340,
+    "w": 1200,
+    "h": 640
+   }
+  ],
+  "B": [
+   {
+    "id": "left",
+    "x": 96,
+    "y": 360,
+    "w": 580,
+    "h": 600
+   },
+   {
+    "id": "right",
+    "x": 720,
+    "y": 360,
+    "w": 580,
+    "h": 600
+   }
+  ],
+  "D": [
+   {
+    "id": "c1",
+    "x": 96,
+    "y": 420,
+    "w": 380,
+    "h": 520
+   },
+   {
+    "id": "c2",
+    "x": 510,
+    "y": 420,
+    "w": 380,
+    "h": 520
+   },
+   {
+    "id": "c3",
+    "x": 924,
+    "y": 420,
+    "w": 380,
+    "h": 520
+   }
+  ],
+  "E": [
+   {
+    "id": "top",
+    "x": 96,
+    "y": 340,
+    "w": 1000,
+    "h": 300
+   },
+   {
+    "id": "bottom",
+    "x": 96,
+    "y": 680,
+    "w": 1000,
+    "h": 320
+   },
+   {
+    "id": "chip",
+    "x": 1200,
+    "y": 330,
+    "w": 620,
+    "h": 200
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.83,
+   "duration": 3.83,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Dekho, USA mein pehle 1,50,000 Indian students jaate the,",
+   "headline": "USA: 1,50,000 students",
+   "red_italic_word": "1,50,000",
+   "tag": "// 01 · usa",
+   "counter": {
+    "label": "USA",
+    "value": "1,50,000"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "indian students · usa · earlier",
+    "to": 150000,
+    "indian": true,
+    "sub": "used to go to the USA",
+    "trend": "down"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 2,
+   "start": 3.83,
+   "end": 9.28,
+   "duration": 5.45,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "but abhi visa uncertainty ki wajah se students ko kaafi difficulties face karni pad rahi hain.",
+   "headline": "Visa uncertainty hits hard",
+   "red_italic_word": "uncertainty",
+   "tag": "// 02 · usa today",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "usa today",
+    "items": [
+     "Visa uncertainty",
+     "Students face difficulties"
+    ],
+    "stamp": "UNCERTAIN"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 3,
+   "start": 9.28,
+   "end": 12.24,
+   "duration": 2.96,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Canada mein bhi almost 1,50,000 students jaate the,",
+   "headline": "Canada: 1,50,000 too",
+   "red_italic_word": "1,50,000",
+   "tag": "// 03 · canada",
+   "counter": {
+    "label": "CANADA",
+    "value": "1,50,000"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "indian students · canada · earlier",
+    "to": 150000,
+    "indian": true,
+    "sub": "almost this many went to Canada",
+    "trend": "down"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 4,
+   "start": 12.24,
+   "end": 15.96,
+   "duration": 3.72,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "lekin ab wahan bhi Indian students ki numbers decrease ho rahi hain.",
+   "headline": "Canada numbers are falling",
+   "red_italic_word": "falling",
+   "tag": "// 04 · canada today",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "indian students · canada · now",
+    "text": "DECREASING",
+    "sub": "fewer Indian students every year",
+    "trend": "down"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 5,
+   "start": 15.96,
+   "end": 18.93,
+   "duration": 2.97,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "UK abhi bhi ek popular destination bana hua hai.",
+   "headline": "UK is still popular",
+   "red_italic_word": "popular",
+   "tag": "// 05 · destinations",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "countries",
+   "p": {
+    "title": "where indian students go",
+    "rows": [
+     [
+      "USA",
+      "visa uncertainty",
+      "down"
+     ],
+     [
+      "CANADA",
+      "numbers decreasing",
+      "down"
+     ],
+     [
+      "UK",
+      "still popular",
+      "up"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 6,
+   "start": 18.93,
+   "end": 20.23,
+   "duration": 1.3,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "But what about Australia?",
+   "headline": "But what about Australia?",
+   "red_italic_word": "Australia?",
+   "tag": "// 06 · the big question",
+   "counter": {
+    "label": "NEXT",
+    "value": "AUSTRALIA"
+   },
+   "layout": "B",
+   "template": "question",
+   "p": {
+    "big": "?",
+    "chips": [
+     "Australia?",
+     "what about it"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 7,
+   "start": 20.23,
+   "end": 24.13,
+   "duration": 3.9,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Australia pehle Indian students ke liye fourth-largest study destination tha,",
+   "headline": "Australia was number four",
+   "red_italic_word": "four",
+   "tag": "// 07 · australia then",
+   "counter": {
+    "label": "RANK",
+    "value": "#4"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "study destination · indian students",
+    "to": 4,
+    "prefix": "#",
+    "sub": "fourth-largest study destination earlier",
+    "trend": "flat",
+    "icon": "globe"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 8,
+   "start": 24.13,
+   "end": 27.29,
+   "duration": 3.16,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "aur abhi iska demand multifold increase ho raha hai.",
+   "headline": "Demand is multifold up",
+   "red_italic_word": "multifold",
+   "tag": "// 08 · australia now",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "australia demand · now",
+    "text": "MULTIFOLD",
+    "sub": "demand is increasing fast",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 9,
+   "start": 27.29,
+   "end": 29.41,
+   "duration": 2.12,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "So, should you study in Australia in 2027?",
+   "headline": "Study in Australia in 2027?",
+   "red_italic_word": "2027?",
+   "tag": "// 09 · the question",
+   "counter": {
+    "label": "YEAR",
+    "value": "2027"
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "SHOULD YOU GO?",
+     "2027"
+    ],
+    "sub": "study in Australia in 2027",
+    "fast": true
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 10,
+   "start": 29.41,
+   "end": 32.2,
+   "duration": 2.79,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Wahan kya scope rehne wala hai? Let's talk about that.",
+   "headline": "What is the scope there?",
+   "red_italic_word": "scope",
+   "tag": "// 10 · scope",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "target",
+   "p": {
+    "label": "SCOPE",
+    "sub": "what scope will Australia have?"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 11,
+   "start": 32.2,
+   "end": 34.86,
+   "duration": 2.66,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Sabse pehle ek important baat samajhni hogi.",
+   "headline": "First, one key point",
+   "red_italic_word": "key",
+   "tag": "// 11 · point one",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "FIRST",
+     "KEY POINT"
+    ],
+    "sub": "an important thing to understand"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 12,
+   "start": 34.86,
+   "end": 39.39,
+   "duration": 4.53,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Aaj ke time pe har ek country apna visa process increasingly strict karti ja rahi hai.",
+   "headline": "Every country is getting strict",
+   "red_italic_word": "strict",
+   "tag": "// 12 · visa rules",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "gauge",
+   "p": {
+    "label": "visa process strictness",
+    "level": 0.85,
+    "tag": "STRICT",
+    "sub": "every country is tightening its visa process"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 13,
+   "start": 39.39,
+   "end": 45.3,
+   "duration": 5.91,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "UK mein post-study work visa ko 2 years se reduce karke 18 months karne ka decision announce kiya gaya hai,",
+   "headline": "UK: 2 years to 18 months",
+   "red_italic_word": "18",
+   "tag": "// 13 · uk",
+   "counter": {
+    "label": "UK",
+    "value": "PSW CUT"
+   },
+   "layout": "B",
+   "template": "oldnew",
+   "p": {
+    "old": [
+     "POST-STUDY WORK VISA",
+     [
+      "2 years",
+      "earlier"
+     ]
+    ],
+    "new": [
+     "ANNOUNCED",
+     [
+      "18 months",
+      "reduced"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 14,
+   "start": 45.3,
+   "end": 51.21,
+   "duration": 5.91,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "aur indefinite leave to remain ka period 5 years se 10 years karne ka proposal bhi discuss ho raha hai.",
+   "headline": "UK: 5 years to 10 years",
+   "red_italic_word": "10",
+   "tag": "// 14 · uk",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "oldnew",
+   "p": {
+    "old": [
+     "INDEFINITE LEAVE",
+     [
+      "5 years",
+      "today"
+     ]
+    ],
+    "new": [
+     "PROPOSAL",
+     [
+      "10 years",
+      "being discussed"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 15,
+   "start": 51.21,
+   "end": 56.04,
+   "duration": 4.83,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Canada bhi ab pehle jitne international students ko welcome nahi kar raha hai.",
+   "headline": "Canada is less welcoming",
+   "red_italic_word": "less",
+   "tag": "// 15 · canada",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "canada",
+    "items": [
+     "Fewer international students welcomed"
+    ],
+    "stamp": "LIMITED"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 16,
+   "start": 56.04,
+   "end": 59.08,
+   "duration": 3.04,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Europe mein bahut saare Indian students ja rahe hain,",
+   "headline": "Europe: many Indian students",
+   "red_italic_word": "many",
+   "tag": "// 16 · europe",
+   "counter": {
+    "label": "EUROPE",
+    "value": "MANY"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "indian students · europe",
+    "text": "MANY",
+    "sub": "a lot of Indian students are going",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 17,
+   "start": 59.08,
+   "end": 62.42,
+   "duration": 3.34,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "but wahan bhi immigration rules stricter hote ja rahe hain.",
+   "headline": "Europe rules are stricter",
+   "red_italic_word": "stricter",
+   "tag": "// 17 · europe",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "europe",
+    "items": [
+     "Immigration rules getting stricter"
+    ],
+    "stamp": "STRICTER"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 18,
+   "start": 62.42,
+   "end": 65.09,
+   "duration": 2.67,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "USA ka situation toh aapko already pata hai.",
+   "headline": "USA: you already know",
+   "red_italic_word": "know",
+   "tag": "// 18 · usa",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "quote",
+   "p": {
+    "text": "USA ka situation toh aapko already pata hai",
+    "hl": "already",
+    "label": "usa",
+    "sub": ""
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 19,
+   "start": 65.09,
+   "end": 69.8,
+   "duration": 4.71,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Ab agar Australia ki baat karein, toh wahan bhi government ensure karna chahti hai",
+   "headline": "Australia: genuine students only",
+   "red_italic_word": "genuine",
+   "tag": "// 19 · australia",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "AUSTRALIA TOO",
+     "GENUINE ONLY"
+    ],
+    "sub": "the government wants only genuine students"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 20,
+   "start": 69.8,
+   "end": 72.09,
+   "duration": 2.29,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "ki sirf genuine students hi country mein aayein.",
+   "headline": "Only genuine students",
+   "red_italic_word": "genuine",
+   "tag": "// 20 · australia",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "target",
+   "p": {
+    "label": "GENUINE",
+    "sub": "only genuine students should enter"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 21,
+   "start": 72.09,
+   "end": 76.74,
+   "duration": 4.65,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Iske liye Australia ke study visa process mein ek major change introduce hua hai,",
+   "headline": "A major visa change",
+   "red_italic_word": "major",
+   "tag": "// 21 · visa change",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "STUDY VISA",
+     "MAJOR CHANGE"
+    ],
+    "sub": "a major change in the Australian study visa process"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 22,
+   "start": 76.74,
+   "end": 81.01,
+   "duration": 4.27,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "which is the shift from Genuine Temporary Entrant to Genuine Student requirement.",
+   "headline": "GTE becomes Genuine Student",
+   "red_italic_word": "Genuine",
+   "tag": "// 22 · gte → gs",
+   "counter": {
+    "label": "SHIFT",
+    "value": "GTE→GS"
+   },
+   "layout": "B",
+   "template": "oldnew",
+   "p": {
+    "old": [
+     "BEFORE",
+     [
+      "Genuine",
+      "Temporary Entrant"
+     ]
+    ],
+    "new": [
+     "NOW",
+     [
+      "Genuine Student",
+      "requirement"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 23,
+   "start": 81.01,
+   "end": 84.79,
+   "duration": 3.78,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Ab Genuine Student requirement mein actually check kya kiya jaata hai?",
+   "headline": "What is actually checked?",
+   "red_italic_word": "checked?",
+   "tag": "// 23 · genuine student",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "question",
+   "p": {
+    "big": "?",
+    "chips": [
+     "Genuine Student",
+     "what is checked?"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 24,
+   "start": 84.79,
+   "end": 93.79,
+   "duration": 9.0,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Mainly teen important cheezein dekhi jaati hain: aapka educational background, aapke future career plans, aur jo course aap Australia mein pursue karne ja rahe ho.",
+   "headline": "Three things are checked",
+   "red_italic_word": "Three",
+   "tag": "// 24 · the 3 checks",
+   "counter": {
+    "label": "CHECKS",
+    "value": "3"
+   },
+   "layout": "D",
+   "template": "steps",
+   "p": {
+    "icons": [
+     "building",
+     "flag",
+     "cap"
+    ],
+    "items": [
+     [
+      "Education",
+      "your background"
+     ],
+     [
+      "Career plans",
+      "your future"
+     ],
+     [
+      "Course",
+      "what you pursue"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "c1",
+      "x": 96,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     },
+     {
+      "id": "c2",
+      "x": 510,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     },
+     {
+      "id": "c3",
+      "x": 924,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 25,
+   "start": 93.79,
+   "end": 97.59,
+   "duration": 3.8,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Ye teeno cheezein ek doosre ke saath properly align honi chahiye.",
+   "headline": "All three must align",
+   "red_italic_word": "align",
+   "tag": "// 25 · align them",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "flow",
+   "p": {
+    "nodes": [
+     [
+      "BACKGROUND",
+      "education",
+      "ok"
+     ],
+     [
+      "CAREER PLANS",
+      "future",
+      "ok"
+     ],
+     [
+      "COURSE",
+      "in Australia",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 26,
+   "start": 97.59,
+   "end": 102.36,
+   "duration": 4.77,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Pehle students different courses choose karke Australia jaane ki planning kar lete the,",
+   "headline": "Before: any course worked",
+   "red_italic_word": "any",
+   "tag": "// 26 · earlier",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "cards",
+   "p": {
+    "items": [
+     "Course A",
+     "Course B",
+     "Course C"
+    ],
+    "highlight": 1,
+    "chip": "different courses, easy planning"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 27,
+   "start": 102.36,
+   "end": 105.03,
+   "duration": 2.67,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "but ab visa assessment kaafi strict ho gaya hai.",
+   "headline": "Now assessment is strict",
+   "red_italic_word": "strict",
+   "tag": "// 27 · now",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "gauge",
+   "p": {
+    "label": "visa assessment",
+    "level": 0.9,
+    "tag": "STRICT",
+    "sub": "visa assessment has become much stricter"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 28,
+   "start": 105.03,
+   "end": 110.6,
+   "duration": 5.57,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Rejections increase hone ki wajah se Genuine Student requirement bahut important ho chuki hai.",
+   "headline": "Rejections are rising",
+   "red_italic_word": "Rejections",
+   "tag": "// 28 · why it matters",
+   "counter": {
+    "label": "REJECTIONS",
+    "value": "UP"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "visa rejections",
+    "text": "REJECTIONS",
+    "sub": "Genuine Student requirement is now very important",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 29,
+   "start": 110.6,
+   "end": 116.61,
+   "duration": 6.01,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Agar aapko is process mein help chahiye, toh kisi experienced consultant se guidance lena important hai,",
+   "headline": "Get experienced guidance",
+   "red_italic_word": "experienced",
+   "tag": "// 29 · need help?",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "quote",
+   "p": {
+    "text": "Take guidance from an experienced consultant",
+    "hl": "experienced",
+    "label": "need help?",
+    "sub": ""
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 30,
+   "start": 116.61,
+   "end": 125.04,
+   "duration": 8.43,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "jo aapka profile properly evaluate kar sake, university admission mein help kar sake aur visa application ko accurately prepare kar sake.",
+   "headline": "What a good consultant does",
+   "red_italic_word": "consultant",
+   "tag": "// 30 · what they do",
+   "counter": {
+    "label": "TASKS",
+    "value": "3"
+   },
+   "layout": "A",
+   "template": "checklist",
+   "p": {
+    "title": "a good consultant",
+    "items": [
+     [
+      "Evaluates your profile properly",
+      "ok"
+     ],
+     [
+      "Helps with university admission",
+      "ok"
+     ],
+     [
+      "Prepares your visa accurately",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 31,
+   "start": 125.04,
+   "end": 130.93,
+   "duration": 5.89,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Ek aur important baat, agar aap Australia ja rahe ho, toh university selection bahut carefully karna.",
+   "headline": "Choose your university carefully",
+   "red_italic_word": "carefully",
+   "tag": "// 31 · university",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "cards",
+   "p": {
+    "items": [
+     "University A",
+     "University B",
+     "University C"
+    ],
+    "highlight": 1,
+    "chip": "choose carefully"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 32,
+   "start": 130.93,
+   "end": 134.52,
+   "duration": 3.59,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Aapki university aur course ki credibility matter karti hai.",
+   "headline": "University + course credibility",
+   "red_italic_word": "credibility",
+   "tag": "// 32 · credibility",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "compare",
+   "p": {
+    "left": [
+     "UNIVERSITY",
+     "credibility",
+     "building"
+    ],
+    "right": [
+     "COURSE",
+     "credibility",
+     "clip"
+    ],
+    "symbol": "+",
+    "chips": []
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 33,
+   "start": 134.52,
+   "end": 139.17,
+   "duration": 4.65,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Sirf paisa bachane ke liye kisi bhi random university mein admission mat lena.",
+   "headline": "Don't pick a random university",
+   "red_italic_word": "random",
+   "tag": "// 33 · don't",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "don't do this",
+    "items": [
+     "Random university just to save money"
+    ],
+    "stamp": "DON'T"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 34,
+   "start": 139.17,
+   "end": 143.59,
+   "duration": 4.42,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Always focus on a good university and a course that supports your future career goals.",
+   "headline": "Good university, right course",
+   "red_italic_word": "right",
+   "tag": "// 34 · do this",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "equation",
+   "p": {
+    "a": "GOOD UNIVERSITY",
+    "b": "RIGHT COURSE",
+    "c": "CAREER GOALS"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 35,
+   "start": 143.59,
+   "end": 149.03,
+   "duration": 5.44,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Australia mein second major change student visa fees aur financial requirements ko lekar hai.",
+   "headline": "Second change: fees and funds",
+   "red_italic_word": "fees",
+   "tag": "// 35 · change #2",
+   "counter": {
+    "label": "CHANGE",
+    "value": "#2"
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "SECOND CHANGE",
+     "FEES + FUNDS"
+    ],
+    "sub": "student visa fees and financial requirements"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 36,
+   "start": 149.03,
+   "end": 156.09,
+   "duration": 7.06,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Student visa application fees increase hokar approximately 2,000 Australian dollars tak pahunch chuki hai.",
+   "headline": "Student visa fee: AUD 2,000",
+   "red_italic_word": "2,000",
+   "tag": "// 36 · visa fee",
+   "counter": {
+    "label": "VISA FEE",
+    "value": "AUD 2,000"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "student visa application fee · approx.",
+    "to": 2000,
+    "prefix": "AUD ",
+    "sub": "application fee has increased",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 37,
+   "start": 156.09,
+   "end": 162.49,
+   "duration": 6.4,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Iske saath living expenses ke liye bhi aapko approximately 29,000 Australian dollars ke funds demonstrate karne pad sakte hain.",
+   "headline": "Show funds: AUD 29,000",
+   "red_italic_word": "29,000",
+   "tag": "// 37 · living funds",
+   "counter": {
+    "label": "FUNDS",
+    "value": "AUD 29,000"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "funds to demonstrate · approx.",
+    "to": 29000,
+    "prefix": "AUD ",
+    "sub": "for living expenses",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 38,
+   "start": 162.49,
+   "end": 166.27,
+   "duration": 3.78,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "So, financial planning Australia jaane se pehle bahut important hai.",
+   "headline": "Plan your finances first",
+   "red_italic_word": "finances",
+   "tag": "// 38 · money first",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "quote",
+   "p": {
+    "text": "Financial planning before you fly is very important",
+    "hl": "Financial planning",
+    "label": "before you fly",
+    "sub": ""
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 39,
+   "start": 166.27,
+   "end": 170.61,
+   "duration": 4.34,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Australia education ke terms mein comparatively expensive country zaroor hai.",
+   "headline": "Australia is expensive",
+   "red_italic_word": "expensive",
+   "tag": "// 39 · the cost",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "gauge",
+   "p": {
+    "label": "cost of education",
+    "level": 0.85,
+    "tag": "EXPENSIVE",
+    "sub": "comparatively expensive in education terms"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 40,
+   "start": 170.61,
+   "end": 180.4,
+   "duration": 9.79,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "But agar aap investment aur returns compare karoge, toh Australia mein job opportunities, post-study work options aur permanent residency ke opportunities kaafi attractive hain.",
+   "headline": "But the returns are attractive",
+   "red_italic_word": "returns",
+   "tag": "// 40 · the returns",
+   "counter": {
+    "label": "RETURNS",
+    "value": "3"
+   },
+   "layout": "D",
+   "template": "steps",
+   "p": {
+    "icons": [
+     "bag",
+     "cal",
+     "flag"
+    ],
+    "items": [
+     [
+      "Jobs",
+      "job opportunities"
+     ],
+     [
+      "Post-study work",
+      "work options"
+     ],
+     [
+      "PR",
+      "permanent residency"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "c1",
+      "x": 96,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     },
+     {
+      "id": "c2",
+      "x": 510,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     },
+     {
+      "id": "c3",
+      "x": 924,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 41,
+   "start": 180.4,
+   "end": 186.35,
+   "duration": 5.95,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Salaries bhi UK aur kuch other popular study destinations ke comparison mein competitive ho sakti hain.",
+   "headline": "Salaries can be competitive",
+   "red_italic_word": "competitive",
+   "tag": "// 41 · salaries",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "compare",
+   "p": {
+    "left": [
+     "AUSTRALIA",
+     "salaries",
+     "coin"
+    ],
+    "right": [
+     "UK + OTHERS",
+     "salaries",
+     "coin"
+    ],
+    "symbol": "≈",
+    "chips": []
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 42,
+   "start": 186.35,
+   "end": 190.62,
+   "duration": 4.27,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Isi wajah se Australia mein overall expenditure bhi zyada hota hai.",
+   "headline": "Overall expenditure is higher",
+   "red_italic_word": "higher",
+   "tag": "// 42 · total cost",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "overall expenditure",
+    "text": "HIGHER",
+    "sub": "that is why the total spend is higher",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 43,
+   "start": 190.62,
+   "end": 194.39,
+   "duration": 3.77,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Especially agar aap 2-year master's degree pursue karne ja rahe ho,",
+   "headline": "A 2-year master's degree",
+   "red_italic_word": "2-year",
+   "tag": "// 43 · master's",
+   "counter": {
+    "label": "MASTER'S",
+    "value": "2 YRS"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "master's degree",
+    "to": 2,
+    "suffix": " YEARS",
+    "sub": "if you pursue a 2-year master's",
+    "trend": "flat",
+    "icon": "cap"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 44,
+   "start": 194.39,
+   "end": 198.92,
+   "duration": 4.53,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "toh tuition fees aur living expenses dono ko properly calculate karna padega.",
+   "headline": "Calculate tuition + living",
+   "red_italic_word": "Calculate",
+   "tag": "// 44 · do the maths",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "equation",
+   "p": {
+    "a": "TUITION FEES",
+    "b": "LIVING EXPENSES",
+    "c": "TOTAL COST"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 45,
+   "start": 198.92,
+   "end": 204.38,
+   "duration": 5.46,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Also, itni saari information share kar raha hoon aapke saath, ek subscribe toh banta hai na.",
+   "headline": "Subscribe!",
+   "red_italic_word": "Subscribe!",
+   "tag": "// 45 · quick ask",
+   "counter": {
+    "label": "SUBSCRIBE",
+    "value": "NOW"
+   },
+   "layout": "A",
+   "template": "cta",
+   "p": {
+    "kind": "sub",
+    "title": "itni saari information... ek subscribe toh banta hai na",
+    "sub": "subscribe to the channel"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 46,
+   "start": 204.38,
+   "end": 210.23,
+   "duration": 5.85,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Aapke future ke liye itni important information de raha hoon, toh channel ko subscribe karna mat bhoolna.",
+   "headline": "Don't forget to subscribe",
+   "red_italic_word": "subscribe",
+   "tag": "// 46 · don't forget",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "cta",
+   "p": {
+    "kind": "sub",
+    "dark": true,
+    "title": "Channel ko subscribe karna mat bhoolna",
+    "sub": "important info for your future"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 47,
+   "start": 210.23,
+   "end": 215.53,
+   "duration": 5.3,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Ab Australia ka next important update hai Ministerial Direction 115, yaani MD115.",
+   "headline": "Next update: MD115",
+   "red_italic_word": "MD115",
+   "tag": "// 47 · update",
+   "counter": {
+    "label": "UPDATE",
+    "value": "MD115"
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "NEXT UPDATE",
+     "MD115"
+    ],
+    "sub": "Ministerial Direction 115"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 48,
+   "start": 215.53,
+   "end": 220.98,
+   "duration": 5.45,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Indian students ke liye Australia ke student visa rejections kaafi concern ka topic ban chuke hain.",
+   "headline": "Rejections are a concern",
+   "red_italic_word": "concern",
+   "tag": "// 48 · md115",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "indian students",
+    "items": [
+     "Student visa rejections are a big concern"
+    ],
+    "stamp": "CONCERN"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 49,
+   "start": 220.98,
+   "end": 224.6,
+   "duration": 3.62,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Ab visa assessment mein mainly do factors important hone wale hain.",
+   "headline": "Two factors matter",
+   "red_italic_word": "Two",
+   "tag": "// 49 · visa assessment",
+   "counter": {
+    "label": "FACTORS",
+    "value": "2"
+   },
+   "layout": "B",
+   "template": "question",
+   "p": {
+    "big": "2",
+    "chips": [
+     "factors",
+     "in visa assessment"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 50,
+   "start": 224.6,
+   "end": 226.14,
+   "duration": 1.54,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "First, aapke country ka risk level,",
+   "headline": "Factor 1: country risk level",
+   "red_italic_word": "country",
+   "tag": "// 50 · factor 1",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "gauge",
+   "p": {
+    "label": "factor 1 · your country's risk level",
+    "level": 0.8,
+    "tag": "RISK",
+    "sub": "the risk level of your country"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 51,
+   "start": 226.14,
+   "end": 232.45,
+   "duration": 6.31,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "aur second, aap jis education provider ya university mein admission le rahe ho uski ranking aur risk profile.",
+   "headline": "Factor 2: provider risk profile",
+   "red_italic_word": "provider",
+   "tag": "// 51 · factor 2",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "cards",
+   "p": {
+    "items": [
+     "Provider A",
+     "Provider B",
+     "Provider C"
+    ],
+    "highlight": 1,
+    "chip": "ranking + risk profile"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 52,
+   "start": 232.45,
+   "end": 235.42,
+   "duration": 2.97,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "India ko high-risk category mein classify kiya gaya hai,",
+   "headline": "India: high-risk category",
+   "red_italic_word": "high-risk",
+   "tag": "// 52 · india",
+   "counter": {
+    "label": "INDIA",
+    "value": "HIGH RISK"
+   },
+   "layout": "A",
+   "template": "gauge",
+   "p": {
+    "label": "india · risk category",
+    "level": 0.95,
+    "tag": "HIGH",
+    "sub": "India is classified as high-risk"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 53,
+   "start": 235.42,
+   "end": 240.44,
+   "duration": 5.02,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "which means Indian students ko visa application prepare karte waqt extra care leni hogi.",
+   "headline": "So prepare with extra care",
+   "red_italic_word": "extra",
+   "tag": "// 53 · extra care",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "flow",
+   "p": {
+    "nodes": [
+     [
+      "PREPARE",
+      "visa application",
+      "ok"
+     ],
+     [
+      "EXTRA CARE",
+      "every detail",
+      "warn"
+     ],
+     [
+      "SUBMIT",
+      "when ready",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 54,
+   "start": 240.44,
+   "end": 244.96,
+   "duration": 4.52,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Lekin iska matlab ye nahi hai ki Australia jaana impossible ho gaya hai.",
+   "headline": "Impossible? No.",
+   "red_italic_word": "No.",
+   "tag": "// 54 · relax",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "IMPOSSIBLE?",
+     "NO"
+    ],
+    "sub": "Australia is still possible",
+    "fast": true
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 55,
+   "start": 244.96,
+   "end": 252.09,
+   "duration": 7.13,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Aapki university selection, academic background, financial documents aur overall profile bahut important hone wale hain.",
+   "headline": "What really matters",
+   "red_italic_word": "matters",
+   "tag": "// 55 · what matters",
+   "counter": {
+    "label": "MATTERS",
+    "value": "4"
+   },
+   "layout": "A",
+   "template": "tiles",
+   "p": {
+    "title": "what matters now",
+    "items": [
+     [
+      "University selection",
+      "building"
+     ],
+     [
+      "Academic background",
+      "cap"
+     ],
+     [
+      "Financial documents",
+      "doc"
+     ],
+     [
+      "Overall profile",
+      "person"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 56,
+   "start": 252.09,
+   "end": 258.35,
+   "duration": 6.26,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Especially ITRs, yaani Income Tax Returns, Australia ke visa process mein kaafi important role play kar sakte hain.",
+   "headline": "ITRs matter a lot",
+   "red_italic_word": "ITRs",
+   "tag": "// 56 · itr",
+   "counter": {
+    "label": "DOC",
+    "value": "ITR"
+   },
+   "layout": "B",
+   "template": "docs",
+   "p": {
+    "big": "ITR",
+    "sub": "Income Tax Returns play an important role",
+    "docs": [
+     "ITR",
+     "Income Tax Return",
+     "Financial proof"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 57,
+   "start": 258.35,
+   "end": 265.62,
+   "duration": 7.27,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "So, agar aap Australia ke liye planning kar rahe ho, toh apne financial documents pehle se properly maintain karo.",
+   "headline": "Keep documents ready",
+   "red_italic_word": "ready",
+   "tag": "// 57 · do this now",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "checklist",
+   "p": {
+    "title": "plan ahead",
+    "items": [
+     [
+      "Planning for Australia",
+      "ok"
+     ],
+     [
+      "Maintain financial documents",
+      "ok"
+     ],
+     [
+      "Keep them in order, early",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 58,
+   "start": 265.62,
+   "end": 270.0,
+   "duration": 4.38,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Ab baat karte hain Australia ke ek sabse attractive benefit ki, which is the post-study work visa.",
+   "headline": "The best benefit: post-study work",
+   "red_italic_word": "post-study",
+   "tag": "// 58 · top benefit",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "TOP BENEFIT",
+     "POST-STUDY WORK"
+    ],
+    "sub": "the post-study work visa"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 59,
+   "start": 270.0,
+   "end": 276.17,
+   "duration": 6.17,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Australia mein eligible master's graduates ko generally 2 to 3 years tak post-study work opportunities mil sakti hain,",
+   "headline": "Master's: 2 to 3 years",
+   "red_italic_word": "2",
+   "tag": "// 59 · work rights",
+   "counter": {
+    "label": "PSW",
+    "value": "2–3 YRS"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "post-study work · eligible master's graduates",
+    "text": "2–3 YEARS",
+    "sub": "generally, post-study work opportunities",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 60,
+   "start": 276.17,
+   "end": 279.14,
+   "duration": 2.97,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "depending on their qualification and eligibility.",
+   "headline": "Depends on your eligibility",
+   "red_italic_word": "eligibility",
+   "tag": "// 60 · conditions",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "checklist",
+   "p": {
+    "title": "it depends on",
+    "items": [
+     [
+      "Your qualification",
+      "w"
+     ],
+     [
+      "Your eligibility",
+      "w"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 61,
+   "start": 279.14,
+   "end": 286.55,
+   "duration": 7.41,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Agar aap regional areas mein study karne ja rahe ho, toh additional post-study work opportunities bhi mil sakti hain,",
+   "headline": "Regional areas: extra years",
+   "red_italic_word": "extra",
+   "tag": "// 61 · regional",
+   "counter": {
+    "label": "REGIONAL",
+    "value": "EXTRA"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "regional areas",
+    "text": "EXTRA TIME",
+    "sub": "additional post-study work opportunities",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 62,
+   "start": 286.55,
+   "end": 289.35,
+   "duration": 2.8,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "subject to the applicable visa conditions.",
+   "headline": "Subject to visa conditions",
+   "red_italic_word": "conditions",
+   "tag": "// 62 · fine print",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "regional areas",
+    "items": [
+     "Subject to applicable visa conditions"
+    ],
+    "stamp": "CONDITIONS",
+    "mark": "w"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 63,
+   "start": 289.35,
+   "end": 295.46,
+   "duration": 6.11,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Iska benefit ye hai ki aapko Australia mein work experience gain karne ka additional time milta hai.",
+   "headline": "More time to gain experience",
+   "red_italic_word": "experience",
+   "tag": "// 63 · the benefit",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "flow",
+   "p": {
+    "nodes": [
+     [
+      "STUDY",
+      "in Australia",
+      "ok"
+     ],
+     [
+      "WORK",
+      "extra time",
+      "ok"
+     ],
+     [
+      "EXPERIENCE",
+      "gained",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 64,
+   "start": 295.46,
+   "end": 300.9,
+   "duration": 5.44,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Regional areas abhi bhi develop ho rahe hain, aur wahan skilled professionals ki demand bhi hai.",
+   "headline": "Skilled people are in demand",
+   "red_italic_word": "demand",
+   "tag": "// 64 · demand",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "regional areas · skilled professionals",
+    "text": "IN DEMAND",
+    "sub": "regional areas are still developing",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 65,
+   "start": 300.9,
+   "end": 306.59,
+   "duration": 5.69,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "So, agar aap regional universities aur cities ko consider karte ho, toh ye aapke liye ek good opportunity ho sakti hai.",
+   "headline": "Consider regional universities",
+   "red_italic_word": "regional",
+   "tag": "// 65 · opportunity",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "target",
+   "p": {
+    "label": "REGIONAL",
+    "sub": "a good opportunity for you"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 66,
+   "start": 306.59,
+   "end": 311.02,
+   "duration": 4.43,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Ab baat karte hain ki Australia mein kis type ki degree pursue karni chahiye.",
+   "headline": "Which degree to pursue?",
+   "red_italic_word": "degree",
+   "tag": "// 66 · which degree",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "question",
+   "p": {
+    "big": "?",
+    "chips": [
+     "Which degree?",
+     "in Australia"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 67,
+   "start": 311.02,
+   "end": 315.88,
+   "duration": 4.86,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Overall, aapko Australia mein different fields mein kaafi achhe options mil sakte hain.",
+   "headline": "Many good options",
+   "red_italic_word": "options",
+   "tag": "// 67 · options",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "different fields",
+    "text": "OPTIONS",
+    "sub": "plenty of good options in different fields",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 68,
+   "start": 315.88,
+   "end": 321.25,
+   "duration": 5.37,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Whether you're planning for IT, Engineering, Business, Healthcare ya kisi aur specialization mein master's,",
+   "headline": "IT, Engineering, Business, Health",
+   "red_italic_word": "Health",
+   "tag": "// 68 · fields",
+   "counter": {
+    "label": "FIELDS",
+    "value": "4+"
+   },
+   "layout": "A",
+   "template": "tiles",
+   "p": {
+    "title": "popular fields",
+    "items": [
+     [
+      "IT",
+      "laptop"
+     ],
+     [
+      "Engineering",
+      "gear"
+     ],
+     [
+      "Business",
+      "bag"
+     ],
+     [
+      "Healthcare",
+      "heart"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 69,
+   "start": 321.25,
+   "end": 327.68,
+   "duration": 6.43,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "sabse important hai ki aapka course aapke previous education aur future career plans ke saath align hona chahiye.",
+   "headline": "Course must match your plans",
+   "red_italic_word": "match",
+   "tag": "// 69 · the rule",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "flow",
+   "p": {
+    "nodes": [
+     [
+      "PREVIOUS EDUCATION",
+      "your base",
+      "ok"
+     ],
+     [
+      "COURSE",
+      "must align",
+      "ok"
+     ],
+     [
+      "FUTURE CAREER",
+      "your goal",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 70,
+   "start": 327.68,
+   "end": 332.4,
+   "duration": 4.72,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Aap comment section mein bata sakte ho ki aap kis field mein career banana chahte ho,",
+   "headline": "Tell me in the comments",
+   "red_italic_word": "comments",
+   "tag": "// 70 · comments",
+   "counter": {
+    "label": "COMMENT",
+    "value": "BELOW"
+   },
+   "layout": "B",
+   "template": "poll",
+   "p": {
+    "q": [
+     "COMMENT",
+     "BELOW"
+    ],
+    "options": [
+     "Your field",
+     "Academic grades",
+     "Educational background"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 71,
+   "start": 332.4,
+   "end": 336.68,
+   "duration": 4.28,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "aapke academic grades kya hain, aur aapka educational background kya hai.",
+   "headline": "Share these three things",
+   "red_italic_word": "three",
+   "tag": "// 71 · tell me",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "checklist",
+   "p": {
+    "title": "comment these",
+    "items": [
+     [
+      "Which field?",
+      "q"
+     ],
+     [
+      "Your academic grades?",
+      "q"
+     ],
+     [
+      "Educational background?",
+      "q"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 72,
+   "start": 336.68,
+   "end": 342.57,
+   "duration": 5.89,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Isse aapko decide karne mein help milegi ki Australia aapke liye right destination hai ya nahi.",
+   "headline": "Right destination for you?",
+   "red_italic_word": "Right",
+   "tag": "// 72 · decide",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "compare",
+   "p": {
+    "left": [
+     "AUSTRALIA",
+     "right for you?",
+     "plane"
+    ],
+    "right": [
+     "DECIDE",
+     "with the help",
+     "check"
+    ],
+    "symbol": "?",
+    "chips": []
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 73,
+   "start": 342.57,
+   "end": 348.64,
+   "duration": 6.07,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Overall, agar aapke paas sufficient budget hai, toh Australia definitely consider karne layak option hai.",
+   "headline": "Budget + Australia = good",
+   "red_italic_word": "good",
+   "tag": "// 73 · verdict",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "equation",
+   "p": {
+    "a": "SUFFICIENT BUDGET",
+    "b": "AUSTRALIA",
+    "c": "WORTH CONSIDERING"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 74,
+   "start": 348.64,
+   "end": 355.85,
+   "duration": 7.21,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Yahan English-speaking environment hai, good universities hain, employment opportunities hain aur post-study work options bhi available hain.",
+   "headline": "Why Australia works",
+   "red_italic_word": "works",
+   "tag": "// 74 · the pros",
+   "counter": {
+    "label": "PROS",
+    "value": "4"
+   },
+   "layout": "A",
+   "template": "checklist",
+   "p": {
+    "title": "australia has",
+    "items": [
+     [
+      "English-speaking environment",
+      "ok"
+     ],
+     [
+      "Good universities",
+      "ok"
+     ],
+     [
+      "Employment opportunities",
+      "ok"
+     ],
+     [
+      "Post-study work options",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 75,
+   "start": 355.85,
+   "end": 361.61,
+   "duration": 5.76,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Lekin agar aapka budget limited hai, toh Germany ek amazing alternative ho sakta hai.",
+   "headline": "Limited budget? Try Germany",
+   "red_italic_word": "Germany",
+   "tag": "// 75 · alternative",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "compare",
+   "p": {
+    "left": [
+     "LIMITED BUDGET",
+     "tight money",
+     "coin"
+    ],
+    "right": [
+     "GERMANY",
+     "amazing alternative",
+     "flag"
+    ],
+    "symbol": "→",
+    "chips": []
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 76,
+   "start": 361.61,
+   "end": 367.0,
+   "duration": 5.39,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Europe mein bhi aapko bahut saare excellent educational opportunities mil jayenge.",
+   "headline": "Europe has excellent options",
+   "red_italic_word": "excellent",
+   "tag": "// 76 · europe",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "tiles",
+   "p": {
+    "title": "europe",
+    "items": [
+     [
+      "Excellent education",
+      "cap"
+     ],
+     [
+      "Many options",
+      "globe"
+     ],
+     [
+      "Opportunities",
+      "star"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 77,
+   "start": 367.0,
+   "end": 369.84,
+   "duration": 2.84,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Lekin ek important baat main hamesha students ko bolta hoon.",
+   "headline": "What I always tell students",
+   "red_italic_word": "always",
+   "tag": "// 77 · my advice",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "quote",
+   "p": {
+    "text": "Ek important baat jo main hamesha students ko bolta hoon",
+    "hl": "hamesha",
+    "label": "my advice",
+    "sub": ""
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 78,
+   "start": 369.84,
+   "end": 374.86,
+   "duration": 5.02,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Sirf paisa bachane ke liye apne life ke best opportunities compromise mat karo.",
+   "headline": "Don't trade your best chances",
+   "red_italic_word": "best",
+   "tag": "// 78 · think",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "scale",
+   "p": {
+    "left": "SAVING MONEY",
+    "right": "BEST OPPORTUNITIES",
+    "win": "right"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 79,
+   "start": 374.86,
+   "end": 378.59,
+   "duration": 3.73,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Master's degree probably aapki last academic degree ho sakti hai.",
+   "headline": "Master's may be your last degree",
+   "red_italic_word": "last",
+   "tag": "// 79 · think long-term",
+   "counter": {
+    "label": "MASTER'S",
+    "value": "LAST?"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "master's degree",
+    "text": "LAST DEGREE",
+    "sub": "probably your last academic degree",
+    "trend": "flat",
+    "icon": "cap"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 80,
+   "start": 378.59,
+   "end": 382.5,
+   "duration": 3.91,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Uske baad aap apne professional career mein enter karne wale ho.",
+   "headline": "Then you enter your career",
+   "red_italic_word": "career",
+   "tag": "// 80 · next",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "flow",
+   "p": {
+    "nodes": [
+     [
+      "MASTER'S",
+      "last degree",
+      "ok"
+     ],
+     [
+      "PROFESSIONAL CAREER",
+      "you enter",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 81,
+   "start": 382.5,
+   "end": 388.26,
+   "duration": 5.76,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "So, jis country mein aap study karne ja rahe ho, wahan ki language, culture aur career opportunities ko properly understand karna zaroori hai.",
+   "headline": "Understand the country first",
+   "red_italic_word": "country",
+   "tag": "// 81 · know where",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "tiles",
+   "p": {
+    "title": "understand properly",
+    "items": [
+     [
+      "Language",
+      "book"
+     ],
+     [
+      "Culture",
+      "globe"
+     ],
+     [
+      "Career opportunities",
+      "bag"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 82,
+   "start": 388.26,
+   "end": 391.52,
+   "duration": 3.26,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "For example, agar aap Germany jaana decide karte ho",
+   "headline": "Germany? Then language!",
+   "red_italic_word": "language!",
+   "tag": "// 82 · example",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "question",
+   "p": {
+    "big": "?",
+    "chips": [
+     "Going to Germany?",
+     "what about German?"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 83,
+   "start": 391.52,
+   "end": 394.53,
+   "duration": 3.01,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "but German language seekhne mein interest nahi lete,",
+   "headline": "No interest in German?",
+   "red_italic_word": "German?",
+   "tag": "// 83 · example",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "german language",
+    "items": [
+     "No interest in learning it"
+    ],
+    "stamp": "PROBLEM"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 84,
+   "start": 394.53,
+   "end": 398.09,
+   "duration": 3.56,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "toh future mein aapko difficulties face karni pad sakti hain.",
+   "headline": "Future difficulties",
+   "red_italic_word": "difficulties",
+   "tag": "// 84 · the result",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "paths",
+   "p": {
+    "a": [
+     "LEARN THE LANGUAGE",
+     "smoother path"
+    ],
+    "b": [
+     "SKIP THE LANGUAGE",
+     "difficulties ahead"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 85,
+   "start": 398.09,
+   "end": 404.28,
+   "duration": 6.19,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "But agar aap apni poori life English-speaking environment mein spend karna chahte ho,",
+   "headline": "A lifetime in English?",
+   "red_italic_word": "English?",
+   "tag": "// 85 · the other side",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "target",
+   "p": {
+    "label": "ENGLISH",
+    "sub": "your whole life in an English-speaking environment"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 86,
+   "start": 404.28,
+   "end": 407.49,
+   "duration": 3.21,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "toh Australia ek very good option ho sakta hai.",
+   "headline": "Australia: a very good option",
+   "red_italic_word": "very",
+   "tag": "// 86 · verdict",
+   "counter": {
+    "label": "AUSTRALIA",
+    "value": "GOOD"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "australia",
+    "text": "VERY GOOD",
+    "sub": "a very good option for you",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 87,
+   "start": 407.49,
+   "end": 412.01,
+   "duration": 4.52,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "At the same time, you need to understand that Australia is going to be expensive.",
+   "headline": "But it will be expensive",
+   "red_italic_word": "expensive",
+   "tag": "// 87 · reality",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "gauge",
+   "p": {
+    "label": "cost",
+    "level": 0.9,
+    "tag": "EXPENSIVE",
+    "sub": "Australia is going to be expensive"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 88,
+   "start": 412.01,
+   "end": 415.05,
+   "duration": 3.04,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Agar aap Australia mein study karne ka plan kar rahe ho,",
+   "headline": "Plan your journey",
+   "red_italic_word": "journey",
+   "tag": "// 88 · journey",
+   "counter": {
+    "label": "STEP",
+    "value": "1 / 5"
+   },
+   "layout": "E",
+   "template": "progress",
+   "p": {
+    "labels": [
+     "PLAN",
+     "SHORTLIST",
+     "ADMISSION",
+     "VISA",
+     "FLY"
+    ],
+    "active": 1,
+    "msg": [
+     "Plan it",
+     "step by step"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "top",
+      "x": 96,
+      "y": 340,
+      "w": 1000,
+      "h": 300
+     },
+     {
+      "id": "bottom",
+      "x": 96,
+      "y": 680,
+      "w": 1000,
+      "h": 320
+     },
+     {
+      "id": "chip",
+      "x": 1200,
+      "y": 330,
+      "w": 620,
+      "h": 200
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 89,
+   "start": 415.05,
+   "end": 418.77,
+   "duration": 3.72,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "toh experienced counsellors se proper guidance lena important hai.",
+   "headline": "Get proper guidance",
+   "red_italic_word": "guidance",
+   "tag": "// 89 · counsellors",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "quote",
+   "p": {
+    "text": "Experienced counsellors se proper guidance lena important hai",
+    "hl": "experienced",
+    "label": "counsellors",
+    "sub": ""
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 90,
+   "start": 418.77,
+   "end": 427.75,
+   "duration": 8.98,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Aap apni profile evaluate karwa sakte ho, suitable universities shortlist kar sakte ho aur admission aur visa process ke liye guidance le sakte ho.",
+   "headline": "Counsellors can help you",
+   "red_italic_word": "help",
+   "tag": "// 90 · how they help",
+   "counter": {
+    "label": "HELP",
+    "value": "3"
+   },
+   "layout": "A",
+   "template": "checklist",
+   "p": {
+    "title": "with a counsellor",
+    "items": [
+     [
+      "Evaluate your profile",
+      "ok"
+     ],
+     [
+      "Shortlist suitable universities",
+      "ok"
+     ],
+     [
+      "Guidance for admission + visa",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 91,
+   "start": 427.75,
+   "end": 433.25,
+   "duration": 5.5,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Lekin jab main kehta hoon ki Australia expensive hai, toh ek cheez hamesha yaad rakhna:",
+   "headline": "Expensive? Remember this",
+   "red_italic_word": "Remember",
+   "tag": "// 91 · remember",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "AUSTRALIA IS EXPENSIVE",
+     "REMEMBER THIS"
+    ],
+    "sub": "one thing, always"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 92,
+   "start": 433.25,
+   "end": 435.64,
+   "duration": 2.39,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "do not be penny-wise and dollar-foolish.",
+   "headline": "Don't be penny-wise",
+   "red_italic_word": "dollar-foolish",
+   "tag": "// 92 · golden rule",
+   "counter": {
+    "label": "RULE",
+    "value": "#1"
+   },
+   "layout": "A",
+   "template": "quote",
+   "p": {
+    "text": "Do not be penny-wise and dollar-foolish",
+    "hl": "dollar-foolish",
+    "label": "the golden rule",
+    "sub": ""
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 93,
+   "start": 435.64,
+   "end": 438.69,
+   "duration": 3.05,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Maine bahut saare students dekhe hain jo sirf 10-15 lakh rupees bachane ke liye",
+   "headline": "Saving only 10–15 lakh",
+   "red_italic_word": "10–15",
+   "tag": "// 93 · the trap",
+   "counter": {
+    "label": "SAVING",
+    "value": "10–15 L"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "rupees saved · students I have seen",
+    "text": "10–15 LAKH",
+    "sub": "saved by compromising on quality",
+    "trend": "down"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 94,
+   "start": 438.69,
+   "end": 441.0,
+   "duration": 2.31,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "apni university aur course quality compromise kar dete hain.",
+   "headline": "Quality gets compromised",
+   "red_italic_word": "compromised",
+   "tag": "// 94 · the cost",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "what they give up",
+    "items": [
+     "University quality",
+     "Course quality"
+    ],
+    "stamp": "COMPROMISED"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 95,
+   "start": 441.0,
+   "end": 445.58,
+   "duration": 4.58,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Unhe lagta hai ki agar woh kisi cheaper university mein admission le lenge,",
+   "headline": "A cheaper university?",
+   "red_italic_word": "cheaper",
+   "tag": "// 95 · the thought",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "cards",
+   "p": {
+    "items": [
+     "Cheaper uni",
+     "Cheapest uni",
+     "Cheap uni"
+    ],
+    "highlight": 1,
+    "chip": "they think it saves a lot"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 96,
+   "start": 445.58,
+   "end": 448.06,
+   "duration": 2.48,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "toh unka bahut paisa save ho jayega.",
+   "headline": "A lot of money saved?",
+   "red_italic_word": "saved?",
+   "tag": "// 96 · the thought",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "the belief",
+    "text": "SAVED?",
+    "sub": "they think a lot of money will be saved",
+    "trend": "up"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 97,
+   "start": 448.06,
+   "end": 456.91,
+   "duration": 8.85,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "But ek baar socho, agar aap wahi 10-15 lakh kisi achhi university mein, ek achhe course mein invest karte ho,",
+   "headline": "Invest it in a good course",
+   "red_italic_word": "Invest",
+   "tag": "// 97 · think again",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "flow",
+   "p": {
+    "nodes": [
+     [
+      "10–15 LAKH",
+      "same money",
+      "warn"
+     ],
+     [
+      "GOOD UNIVERSITY",
+      "good course",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 98,
+   "start": 456.91,
+   "end": 460.8,
+   "duration": 3.89,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "toh uska long-term return kitna zyada ho sakta hai.",
+   "headline": "Long-term return wins",
+   "red_italic_word": "return",
+   "tag": "// 98 · the maths",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "scale",
+   "p": {
+    "left": "SHORT-TERM SAVINGS",
+    "right": "LONG-TERM RETURNS",
+    "win": "right"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 99,
+   "start": 460.8,
+   "end": 467.01,
+   "duration": 6.21,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "A good university aur a good degree aapke career mein better opportunities create kar sakti hai.",
+   "headline": "Good uni + degree = better chances",
+   "red_italic_word": "better",
+   "tag": "// 99 · opportunities",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "equation",
+   "p": {
+    "a": "GOOD UNIVERSITY",
+    "b": "GOOD DEGREE",
+    "c": "BETTER OPPORTUNITIES"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 100,
+   "start": 467.01,
+   "end": 472.56,
+   "duration": 5.55,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Aapko better exposure, industry connections aur potentially higher-paying opportunities mil sakti hain.",
+   "headline": "Exposure, connections, pay",
+   "red_italic_word": "pay",
+   "tag": "// 100 · what you get",
+   "counter": {
+    "label": "BENEFITS",
+    "value": "3"
+   },
+   "layout": "D",
+   "template": "steps",
+   "p": {
+    "icons": [
+     "globe",
+     "bag",
+     "star"
+    ],
+    "items": [
+     [
+      "Exposure",
+      "better exposure"
+     ],
+     [
+      "Connections",
+      "industry"
+     ],
+     [
+      "Higher pay",
+      "potentially"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "c1",
+      "x": 96,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     },
+     {
+      "id": "c2",
+      "x": 510,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     },
+     {
+      "id": "c3",
+      "x": 924,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 101,
+   "start": 472.56,
+   "end": 477.02,
+   "duration": 4.46,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "So, yahan pe sirf short-term savings nahi, long-term returns bhi consider karne chahiye.",
+   "headline": "Think long-term, not short",
+   "red_italic_word": "long-term",
+   "tag": "// 101 · think",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "compare",
+   "p": {
+    "left": [
+     "SHORT-TERM",
+     "savings",
+     "coin"
+    ],
+    "right": [
+     "LONG-TERM",
+     "returns",
+     "star"
+    ],
+    "symbol": "+",
+    "chips": []
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 102,
+   "start": 477.02,
+   "end": 480.84,
+   "duration": 3.82,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Main ye nahi keh raha ki aap unnecessarily paisa spend karo.",
+   "headline": "I'm not saying waste money",
+   "red_italic_word": "waste",
+   "tag": "// 102 · not saying",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "to be clear",
+    "items": [
+     "Spend money unnecessarily"
+    ],
+    "stamp": "NOT THIS"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 103,
+   "start": 480.84,
+   "end": 483.97,
+   "duration": 3.13,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Obviously, expenses control karna bahut important hai.",
+   "headline": "Control your expenses",
+   "red_italic_word": "Control",
+   "tag": "// 103 · yes, but",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "quote",
+   "p": {
+    "text": "Expenses control karna bahut important hai",
+    "hl": "important",
+    "label": "obviously",
+    "sub": ""
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 104,
+   "start": 483.97,
+   "end": 487.95,
+   "duration": 3.98,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "But expenses save karne ke chakkar mein apne future ke saath compromise mat karo.",
+   "headline": "Don't compromise your future",
+   "red_italic_word": "future",
+   "tag": "// 104 · careful",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "scale",
+   "p": {
+    "left": "EXPENSES SAVED",
+    "right": "YOUR FUTURE",
+    "win": "right"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 105,
+   "start": 487.95,
+   "end": 491.96,
+   "duration": 4.01,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Aaj se 10 saal baad shayad ye 10-15 lakh aapke liye utna significant amount na ho,",
+   "headline": "In 10 years, a small amount",
+   "red_italic_word": "10",
+   "tag": "// 105 · 10 years later",
+   "counter": {
+    "label": "LATER",
+    "value": "10 YRS"
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "10 years from today",
+    "to": 10,
+    "suffix": " YEARS",
+    "sub": "10–15 lakh may not feel so significant",
+    "trend": "flat",
+    "icon": "clock"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 106,
+   "start": 491.96,
+   "end": 495.78,
+   "duration": 3.82,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "but aaj liya hua ek wrong educational decision aapko long-term affect kar sakta hai.",
+   "headline": "A wrong decision stays with you",
+   "red_italic_word": "wrong",
+   "tag": "// 106 · today's choice",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "flow",
+   "p": {
+    "nodes": [
+     [
+      "WRONG DECISION",
+      "taken today",
+      "warn"
+     ],
+     [
+      "LONG-TERM EFFECT",
+      "on your career",
+      "bad"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 107,
+   "start": 495.78,
+   "end": 497.26,
+   "duration": 1.48,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "So, think about your future.",
+   "headline": "Think about your future",
+   "red_italic_word": "future",
+   "tag": "// 107 · think",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "THINK",
+     "YOUR FUTURE"
+    ],
+    "sub": "your decision, your life",
+    "fast": true
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 108,
+   "start": 497.26,
+   "end": 502.94,
+   "duration": 5.68,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Aapki life bahut lambi hai, aur aapke paas apna career build karne ke liye bahut saara time hai.",
+   "headline": "Life is long, time is plenty",
+   "red_italic_word": "plenty",
+   "tag": "// 108 · perspective",
+   "counter": {
+    "label": "LIFE",
+    "value": "LONG"
+   },
+   "layout": "D",
+   "template": "steps",
+   "p": {
+    "icons": [
+     "person",
+     "bag",
+     "clock"
+    ],
+    "items": [
+     [
+      "Life",
+      "very long"
+     ],
+     [
+      "Career",
+      "build it"
+     ],
+     [
+      "Time",
+      "plenty"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "c1",
+      "x": 96,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     },
+     {
+      "id": "c2",
+      "x": 510,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     },
+     {
+      "id": "c3",
+      "x": 924,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 109,
+   "start": 502.94,
+   "end": 507.22,
+   "duration": 4.28,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Please make decisions that create better opportunities for you.",
+   "headline": "Create better opportunities",
+   "red_italic_word": "better",
+   "tag": "// 109 · decide well",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "target",
+   "p": {
+    "label": "BETTER",
+    "sub": "make decisions that create better opportunities"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 110,
+   "start": 507.22,
+   "end": 514.03,
+   "duration": 6.81,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Lekin main ye bhi understand karta hoon ki har student ke liye Australia afford karna possible nahi hota.",
+   "headline": "Not everyone can afford it",
+   "red_italic_word": "afford",
+   "tag": "// 110 · honestly",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "australia · affordability",
+    "text": "NOT FOR ALL",
+    "sub": "every student cannot afford Australia",
+    "trend": "flat",
+    "icon": "coin"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 111,
+   "start": 514.03,
+   "end": 516.93,
+   "duration": 2.9,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Aur un students ke liye Germany ek amazing option hai,",
+   "headline": "For them, Germany is amazing",
+   "red_italic_word": "Germany",
+   "tag": "// 111 · germany",
+   "counter": {
+    "label": "GERMANY",
+    "value": "AMAZING"
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "ALTERNATIVE",
+     "GERMANY"
+    ],
+    "sub": "an amazing option"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 112,
+   "start": 516.93,
+   "end": 524.14,
+   "duration": 7.21,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "jahan public universities mein comparatively low tuition fees ke saath education pursue karne ke opportunities mil sakti hain.",
+   "headline": "Public universities, low fees",
+   "red_italic_word": "low",
+   "tag": "// 112 · why germany",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "checklist",
+   "p": {
+    "title": "germany offers",
+    "items": [
+     [
+      "Public universities",
+      "ok"
+     ],
+     [
+      "Comparatively low tuition fees",
+      "ok"
+     ],
+     [
+      "Quality education opportunities",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 113,
+   "start": 524.14,
+   "end": 526.18,
+   "duration": 2.04,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "Agar aap Germany mein study karna chahte ho,",
+   "headline": "Studying in Germany?",
+   "red_italic_word": "Germany?",
+   "tag": "// 113 · germany",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "B",
+   "template": "question",
+   "p": {
+    "big": "?",
+    "chips": [
+     "Germany?",
+     "I have it covered"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 114,
+   "start": 526.18,
+   "end": 528.65,
+   "duration": 2.47,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "toh maine already ek complete video banaya hai",
+   "headline": "Watch my Germany video",
+   "red_italic_word": "Germany",
+   "tag": "// 114 · watch next",
+   "counter": {
+    "label": "NEXT",
+    "value": "VIDEO"
+   },
+   "layout": "A",
+   "template": "cta",
+   "p": {
+    "kind": "video",
+    "title": "Complete Germany video",
+    "sub": "already made · link on screen"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  },
+  {
+   "id": 115,
+   "start": 528.65,
+   "end": 533.99,
+   "duration": 5.34,
+   "timing": "aligned to the dub (word-level)",
+   "voiceover": "jisme explain kiya hai ki German university applications kaise start karni hain.",
+   "headline": "How to start applications",
+   "red_italic_word": "start",
+   "tag": "// 115 · germany",
+   "counter": {
+    "label": "RUNTIME",
+    "clock": true
+   },
+   "layout": "A",
+   "template": "stat",
+   "p": {
+    "label": "german university applications",
+    "text": "HOW TO START",
+    "sub": "explained step by step in that video",
+    "trend": "flat",
+    "icon": "play"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "shapes": [
+    "rest",
+    "mbp",
+    "ee",
+    "ah",
+    "oh",
+    "fv",
+    "th",
+    "grin"
+  ],
+  "viseme_map": {
+    "sil": "rest",
+    "M": "mbp",
+    "B": "mbp",
+    "P": "mbp",
+    "E": "ee",
+    "I": "ee",
+    "S": "ee",
+    "T": "ee",
+    "K": "ee",
+    "N": "ee",
+    "A": "ah",
+    "H": "ah",
+    "O": "oh",
+    "U": "oh",
+    "W": "oh",
+    "Q": "oh",
+    "F": "fv",
+    "V": "fv",
+    "L": "th",
+    "TH": "th",
+    "smile": "grin"
+  },
+  "viewBox": "0 0 600 640",
+  "anchor": "centre x=300, y~345; replace <g id=\"mouth\"> in a pose svg"
+}

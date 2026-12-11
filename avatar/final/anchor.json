@@ -1,0 +1,55 @@
+{
+  "canvas": [
+    640,
+    520
+  ],
+  "anchor_bottom_centre": [
+    320,
+    520
+  ],
+  "figure_height_px": 480,
+  "scale_px_per_svg_unit": 0.9125,
+  "sticker_px": 8,
+  "poses": [
+    {
+      "name": "idle",
+      "figure_top_px": 40.5,
+      "figure_bottom_px": 520.0
+    },
+    {
+      "name": "open_hands",
+      "figure_top_px": 40.5,
+      "figure_bottom_px": 520.0
+    },
+    {
+      "name": "point_right",
+      "figure_top_px": 40.5,
+      "figure_bottom_px": 520.0
+    },
+    {
+      "name": "point_up",
+      "figure_top_px": 40.5,
+      "figure_bottom_px": 520.0
+    },
+    {
+      "name": "shrug",
+      "figure_top_px": 40.5,
+      "figure_bottom_px": 520.0
+    },
+    {
+      "name": "thumbs_up",
+      "figure_top_px": 40.5,
+      "figure_bottom_px": 520.0
+    }
+  ],
+  "mouths": [
+    "ah",
+    "ee",
+    "fv",
+    "grin",
+    "mbp",
+    "oh",
+    "rest",
+    "th"
+  ]
+}

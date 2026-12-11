@@ -1,0 +1,90 @@
+{
+  "voice": "Rishi",
+  "total": 52.137,
+  "lines": [
+    {
+      "id": 1,
+      "start": 0.3,
+      "end": 5.514,
+      "text": "I'm Vinoth. Studying in Australia in 2027? Watch this before you pay.",
+      "file": "audio/lines/line_01.wav"
+    },
+    {
+      "id": 2,
+      "start": 5.734,
+      "end": 9.004,
+      "text": "First, the student visa starts from twenty-five hundred dollars.",
+      "file": "audio/lines/line_02.wav"
+    },
+    {
+      "id": 3,
+      "start": 9.224,
+      "end": 13.078,
+      "text": "Second, show twenty-nine thousand seven hundred ten for a year's living costs.",
+      "file": "audio/lines/line_03.wav"
+    },
+    {
+      "id": 4,
+      "start": 13.298,
+      "end": 15.897,
+      "text": "Third, health cover is compulsory for your whole stay.",
+      "file": "audio/lines/line_04.wav"
+    },
+    {
+      "id": 5,
+      "start": 16.117,
+      "end": 19.25,
+      "text": "You might think there's a hard cap that blocks you. There isn't.",
+      "file": "audio/lines/line_05.wav"
+    },
+    {
+      "id": 6,
+      "start": 19.77,
+      "end": 25.494,
+      "text": "The two ninety-five thousand planning level only sets processing priority, for applications from outside Australia.",
+      "file": "audio/lines/line_06.wav"
+    },
+    {
+      "id": 7,
+      "start": 25.714,
+      "end": 30.282,
+      "text": "You must be a genuine student. Why this course, why this college, how it helps you.",
+      "file": "audio/lines/line_07.wav"
+    },
+    {
+      "id": 8,
+      "start": 30.502,
+      "end": 33.428,
+      "text": "You can work forty-eight hours a fortnight while classes run.",
+      "file": "audio/lines/line_08.wav"
+    },
+    {
+      "id": 9,
+      "start": 34.098,
+      "end": 38.924,
+      "text": "Applying from inside Australia? Certain applications now carry an extra onshore charge.",
+      "file": "audio/lines/line_09.wav"
+    },
+    {
+      "id": 10,
+      "start": 39.144,
+      "end": 43.45,
+      "text": "Add it all up before any deposit: tuition, living, flights, health cover.",
+      "file": "audio/lines/line_10.wav"
+    },
+    {
+      "id": 11,
+      "start": 43.67,
+      "end": 45.847,
+      "text": "And hold a valid Confirmation of Enrolment.",
+      "file": "audio/lines/line_11.wav"
+    },
+    {
+      "id": 12,
+      "start": 46.417,
+      "end": 51.237,
+      "text": "Rules change, so confirm on the Home Affairs site. Comment AUSTRALIA for my checklist.",
+      "file": "audio/lines/line_12.wav"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+/* Fonts: drop Space Grotesk / Instrument Serif / JetBrains Mono / Anton .ttf|.woff2 files into design/fonts and they are used automatically. */
+@font-face{font-family:"Space Grotesk";font-weight:300 700;src:local("Space Grotesk"),url("../../design/fonts/SpaceGrotesk.ttf"),url("../../design/fonts/SpaceGrotesk.woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:local("Instrument Serif Italic"),url("../../design/fonts/InstrumentSerif-Italic.ttf"),url("../../design/fonts/InstrumentSerif-Italic.woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;src:local("JetBrains Mono"),url("../../design/fonts/JetBrainsMono.ttf"),url("../../design/fonts/JetBrainsMono.woff2")}
+@font-face{font-family:"Anton";src:local("Anton"),url("../../design/fonts/Anton-Regular.ttf"),url("../../design/fonts/Anton-Regular.woff2")}
+:root{--paper:#F4F2EE;--ink:#100C0C;--ui:#181818;--red:#FC381C;--grey:#86847E;--ghost:#B6B4B0;--white:#FCFCFC;--teal:#1F6F6B;--green:#36D881;
+ --sans:"Space Grotesk","Avenir Next","Helvetica Neue",Arial,sans-serif;--serif:"Instrument Serif","Baskerville","Georgia",serif;--mono:"JetBrains Mono","Menlo","Courier New",monospace;--cond:"Anton","Avenir Next Condensed","Arial Narrow",sans-serif}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--paper) radial-gradient(circle,rgba(132,130,126,.34) 1.15px,transparent 1.5px) 0 0/9px 9px;font-family:var(--sans);color:var(--ink)}
+#scenes,.scene{position:absolute;inset:0}
+.scene{display:none}
+.tag,.counter{position:absolute;top:54px;font:500 28px/1 var(--mono);letter-spacing:.04em;color:var(--grey);white-space:nowrap}
+.tag{left:96px}.counter{right:96px;text-transform:uppercase;letter-spacing:.1em}
+.counter b{font-weight:600;color:#6c6a65;margin-left:.5em}
+.headline{position:absolute;left:96px;top:104px;width:1120px;font:700 96px/1.04 var(--sans);letter-spacing:-.02em}
+.headline .w{display:inline-block;margin-right:.26em;will-change:transform,opacity}
+.headline .w.red{font:italic 400 1.14em/.9 var(--serif);color:var(--red);letter-spacing:-.01em}
+.card{position:absolute;box-sizing:border-box;background:var(--white);border:5px solid #120E0A;border-radius:44px}
+.shadow{position:absolute;border-radius:44px;background:radial-gradient(circle,#1A1A1E 2.7px,transparent 3.1px) 0 0/10px 10px;-webkit-mask-image:linear-gradient(135deg,transparent 0,#000 38%,#000 100%);opacity:.9}
+.mono{font-family:var(--mono)}
+.chip{position:absolute;box-sizing:border-box;background:var(--red);color:#fff;border-radius:999px;font:700 34px/1 var(--sans);padding:16px 30px;border:4px solid #120E0A;white-space:nowrap}
+.dots3{position:absolute;left:36px;top:32px;display:flex;gap:12px}.dots3 i{width:16px;height:16px;border-radius:50%;background:#D8D6D1;border:2px solid #120E0A}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font:500 26px/1.3 var(--mono);color:var(--grey)}
+#avatar{position:absolute;left:1310px;top:560px;width:640px;height:520px;transform-origin:320px 520px}
+#avatar img,#avatar svg{position:absolute;left:0;top:0;width:640px;height:520px;display:none}
+#wipe{position:absolute;inset:0}
+.m{font-family:var(--mono)}.s{font-family:var(--sans)}
+.abs{position:absolute}
+.lbl{position:absolute;font:500 24px/1 var(--mono);color:var(--grey);letter-spacing:.04em}
+.big{position:absolute;font:700 64px/1 var(--sans);letter-spacing:-.02em}
+.row{position:absolute;box-sizing:border-box;border:3px solid #120E0A;background:#EDEBE6;border-radius:14px}
+.bar{position:absolute;box-sizing:border-box;border:4px solid #120E0A;border-radius:999px;background:#EDEBE6;overflow:hidden}
+.bar>i{position:absolute;left:0;top:0;bottom:0;background:var(--red)}
+.pill{position:absolute;box-sizing:border-box;border:4px solid #120E0A;border-radius:999px;font:700 30px/1 var(--sans);padding:14px 26px;white-space:nowrap;background:var(--white)}

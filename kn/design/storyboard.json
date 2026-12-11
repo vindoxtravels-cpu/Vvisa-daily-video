@@ -1,0 +1,2158 @@
+{
+ "meta": {
+  "frame": [
+   1920,
+   1080
+  ],
+  "fps": 30,
+  "total_seconds": 213.14,
+  "timing_source": "kn/audio/dub_original.mp3 (silence-aligned boundaries)",
+  "language": "Kannada (Kanglish, Latin script)",
+  "notes": [
+   "Source: script/script_final copy.txt (copy in kn/script_kn_source.txt). On-screen figures/dates are taken verbatim from that script and are NOT fact-checked.",
+   "Captions are the Kanglish words in Latin script as written in the script.",
+   "Brand: V-Visa logo from ~/Desktop/V-VISA/Logo (copied to kn/assets)."
+  ]
+ },
+ "layouts": {
+  "A": [
+   {
+    "id": "main",
+    "x": 96,
+    "y": 340,
+    "w": 1200,
+    "h": 640
+   }
+  ],
+  "B": [
+   {
+    "id": "left",
+    "x": 96,
+    "y": 360,
+    "w": 580,
+    "h": 600
+   },
+   {
+    "id": "right",
+    "x": 720,
+    "y": 360,
+    "w": 580,
+    "h": 600
+   }
+  ],
+  "C": [
+   {
+    "id": "card",
+    "x": 96,
+    "y": 360,
+    "w": 860,
+    "h": 620
+   },
+   {
+    "id": "banner",
+    "x": 1000,
+    "y": 340,
+    "w": 824,
+    "h": 250
+   }
+  ],
+  "D": [
+   {
+    "id": "c1",
+    "x": 96,
+    "y": 420,
+    "w": 380,
+    "h": 520
+   },
+   {
+    "id": "c2",
+    "x": 510,
+    "y": 420,
+    "w": 380,
+    "h": 520
+   },
+   {
+    "id": "c3",
+    "x": 924,
+    "y": 420,
+    "w": 380,
+    "h": 520
+   }
+  ],
+  "E": [
+   {
+    "id": "top",
+    "x": 96,
+    "y": 340,
+    "w": 1000,
+    "h": 300
+   },
+   {
+    "id": "bottom",
+    "x": 96,
+    "y": 680,
+    "w": 1000,
+    "h": 320
+   },
+   {
+    "id": "chip",
+    "x": 1200,
+    "y": 330,
+    "w": 620,
+    "h": 200
+   }
+  ],
+  "G": [
+   {
+    "id": "card",
+    "x": 96,
+    "y": 330,
+    "w": 1080,
+    "h": 560
+   },
+   {
+    "id": "side",
+    "x": 1220,
+    "y": 330,
+    "w": 604,
+    "h": 250
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "section": "THE HOOK",
+   "start": 0.0,
+   "end": 7.11,
+   "duration": 7.11,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Degree complete. Australia dream. Admission kooda sikthu. Aadre… future plan ideya?",
+   "headline": "Australia dream, plan ideya?",
+   "red_italic_word": "plan",
+   "tag": "// 01 · the hook",
+   "counter": {
+    "label": "YEAR",
+    "value": "2027"
+   },
+   "layout": "A",
+   "template": "hero",
+   "p": {},
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.3,
+     "cue": "pop"
+    },
+    {
+     "at": 0.55,
+     "cue": "pop"
+    },
+    {
+     "at": 1.75,
+     "cue": "click"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 7.11
+   }
+  },
+  {
+   "id": 2,
+   "section": "THE HOOK",
+   "start": 7.11,
+   "end": 12.26,
+   "duration": 5.15,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Australia hogodu easy antha ankondiddira? Aadre alli reach aadmele enu?",
+   "headline": "Reach aadmele enu?",
+   "red_italic_word": "enu",
+   "tag": "// 02 · the question",
+   "counter": {
+    "label": "EASY?",
+    "value": "???"
+   },
+   "layout": "B",
+   "template": "question",
+   "p": {
+    "big": "?",
+    "chips": [
+     "Easy?",
+     "Then what?"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 0.7,
+     "cue": "pop"
+    },
+    {
+     "at": 1.4,
+     "cue": "pop"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 12.26
+   }
+  },
+  {
+   "id": 3,
+   "section": "THE HOOK",
+   "start": 12.26,
+   "end": 20.38,
+   "duration": 8.12,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Proper course selection illa. Career direction illa. Visa rules bagge complete information illa.",
+   "headline": "Three things missing",
+   "red_italic_word": "missing",
+   "tag": "// 03 · what's missing",
+   "counter": {
+    "label": "MISSING",
+    "from_": 0,
+    "to": 3,
+    "steps": true
+   },
+   "layout": "A",
+   "template": "checklist",
+   "p": {
+    "title": "before you fly",
+    "items": [
+     [
+      "Proper course selection",
+      "x"
+     ],
+     [
+      "Career direction",
+      "x"
+     ],
+     [
+      "Visa rules information",
+      "x"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 0.9,
+     "cue": "stamp-soft"
+    },
+    {
+     "at": 1.7,
+     "cue": "stamp-soft"
+    },
+    {
+     "at": 2.5,
+     "cue": "stamp-soft"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 20.38
+   }
+  },
+  {
+   "id": 4,
+   "section": "THE HOOK",
+   "start": 20.38,
+   "end": 29.75,
+   "duration": 9.37,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Ondu wrong decision… nimma foreign dream na expensive mistake aagi madbahudu. So, 2027 alli Australia hogodakku munche… idanna tilkolli!",
+   "headline": "One wrong decision, costly mistake",
+   "red_italic_word": "costly",
+   "tag": "// 04 · the risk",
+   "counter": {
+    "label": "DREAM",
+    "value": "AT RISK"
+   },
+   "layout": "A",
+   "template": "flow",
+   "p": {
+    "nodes": [
+     [
+      "DREAM",
+      "foreign degree",
+      "ok"
+     ],
+     [
+      "WRONG DECISION",
+      "one bad choice",
+      "warn"
+     ],
+     [
+      "EXPENSIVE MISTAKE",
+      "time + money",
+      "bad"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 5,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.2,
+     "cue": "pop"
+    },
+    {
+     "at": 2.4,
+     "cue": "pop"
+    },
+    {
+     "at": 3.6,
+     "cue": "stamp"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 29.75
+   }
+  },
+  {
+   "id": 5,
+   "section": "THE REALITY",
+   "start": 29.75,
+   "end": 39.29,
+   "duration": 9.54,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Prati student gu ondu dream irutte. Olley university. International exposure. Matte graduation aadmele successful career.",
+   "headline": "Every student has a dream",
+   "red_italic_word": "dream",
+   "tag": "// 05 · the dream",
+   "counter": {
+    "label": "GOALS",
+    "from_": 0,
+    "to": 3,
+    "steps": true
+   },
+   "layout": "D",
+   "template": "steps",
+   "p": {
+    "items": [
+     [
+      "University",
+      "olley university"
+     ],
+     [
+      "Exposure",
+      "international"
+     ],
+     [
+      "Career",
+      "after graduation"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "c1",
+      "x": 96,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     },
+     {
+      "id": "c2",
+      "x": 510,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     },
+     {
+      "id": "c3",
+      "x": 924,
+      "y": 420,
+      "w": 380,
+      "h": 520
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 3,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "pop"
+    },
+    {
+     "at": 0.24,
+     "cue": "pop"
+    },
+    {
+     "at": 0.38,
+     "cue": "pop"
+    },
+    {
+     "at": 1.2,
+     "cue": "pop"
+    },
+    {
+     "at": 2.2,
+     "cue": "pop"
+    },
+    {
+     "at": 3.2,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 39.29
+   }
+  },
+  {
+   "id": 6,
+   "section": "THE REALITY",
+   "start": 39.29,
+   "end": 42.36,
+   "duration": 3.07,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Aadre Australia reach aagodu matra success alla.",
+   "headline": "Reaching Australia isn't success",
+   "red_italic_word": "success",
+   "tag": "// 06 · reality check",
+   "counter": {
+    "label": "LANDED",
+    "value": "≠ DONE"
+   },
+   "layout": "B",
+   "template": "compare",
+   "p": {
+    "left": [
+     "REACHED",
+     "Australia",
+     "plane"
+    ],
+    "right": [
+     "SUCCESS",
+     "career + plan",
+     "star"
+    ],
+    "symbol": "≠",
+    "chips": []
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 3,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 1.6,
+     "cue": "stamp"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 42.36
+   }
+  },
+  {
+   "id": 7,
+   "section": "THE REALITY",
+   "start": 42.36,
+   "end": 52.33,
+   "duration": 9.97,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Course select madiddira? University bagge research madiddira? Living expenses calculate madiddira? Graduation aadmele enu madbeku antha plan ideya?",
+   "headline": "Have you planned it?",
+   "red_italic_word": "planned",
+   "tag": "// 07 · ask yourself",
+   "counter": {
+    "label": "QUESTIONS",
+    "from_": 0,
+    "to": 4,
+    "steps": true
+   },
+   "layout": "A",
+   "template": "checklist",
+   "p": {
+    "title": "honest check",
+    "items": [
+     [
+      "Course selected?",
+      "q"
+     ],
+     [
+      "University researched?",
+      "q"
+     ],
+     [
+      "Living expenses calculated?",
+      "q"
+     ],
+     [
+      "Post-study plan ready?",
+      "q"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 3,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 2.5,
+     "cue": "pop"
+    },
+    {
+     "at": 4.2,
+     "cue": "pop"
+    },
+    {
+     "at": 5.8,
+     "cue": "pop"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 52.33
+   }
+  },
+  {
+   "id": 8,
+   "section": "THE REALITY",
+   "start": 52.33,
+   "end": 55.42,
+   "duration": 3.09,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Because admission is just the beginning.",
+   "headline": "Admission is just the beginning",
+   "red_italic_word": "beginning",
+   "tag": "// 08 · the beginning",
+   "counter": {
+    "label": "STEP",
+    "value": "1 / 5"
+   },
+   "layout": "E",
+   "template": "progress",
+   "p": {
+    "labels": [
+     "ADMISSION",
+     "VISA",
+     "ARRIVE",
+     "STUDY",
+     "CAREER"
+    ],
+    "active": 1
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "top",
+      "x": 96,
+      "y": 340,
+      "w": 1000,
+      "h": 300
+     },
+     {
+      "id": "bottom",
+      "x": 96,
+      "y": 680,
+      "w": 1000,
+      "h": 320
+     },
+     {
+      "id": "chip",
+      "x": 1200,
+      "y": 330,
+      "w": 620,
+      "h": 200
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "pop"
+    },
+    {
+     "at": 1.0,
+     "cue": "sweep"
+    },
+    {
+     "at": 2.0,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 55.42
+   }
+  },
+  {
+   "id": 9,
+   "section": "COURSE SELECTION",
+   "start": 55.42,
+   "end": 61.33,
+   "duration": 5.91,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Australia alli course selection andre just admission goskara alla. It's about your future.",
+   "headline": "Course choice is your future",
+   "red_italic_word": "future",
+   "tag": "// 09 · course selection",
+   "counter": {
+    "label": "COURSE",
+    "value": "→ FUTURE"
+   },
+   "layout": "A",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "ADMISSION",
+     "FUTURE"
+    ],
+    "sub": "course selection isn't just for admission"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 3,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.8,
+     "cue": "sweep"
+    },
+    {
+     "at": 2.1,
+     "cue": "stamp-soft"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 61.33
+   }
+  },
+  {
+   "id": 10,
+   "section": "COURSE SELECTION",
+   "start": 61.33,
+   "end": 68.59,
+   "duration": 7.26,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Nimma previous education, select madiruva course mattu future career goals ivella logically connect agirbeku.",
+   "headline": "Connect the dots",
+   "red_italic_word": "dots",
+   "tag": "// 10 · connect it",
+   "counter": {
+    "label": "LINKS",
+    "from_": 0,
+    "to": 3,
+    "steps": true
+   },
+   "layout": "A",
+   "template": "flow",
+   "p": {
+    "nodes": [
+     [
+      "EDUCATION",
+      "previous studies",
+      "ok"
+     ],
+     [
+      "COURSE",
+      "what you select",
+      "ok"
+     ],
+     [
+      "CAREER GOAL",
+      "where you're headed",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 3,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 2.4,
+     "cue": "pop"
+    },
+    {
+     "at": 3.8,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 68.59
+   }
+  },
+  {
+   "id": 11,
+   "section": "COURSE SELECTION",
+   "start": 68.59,
+   "end": 79.07,
+   "duration": 10.48,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Genuine Student requirement alli kooda Australia yaake, ee course yaake, mattu nimma future plans enu antha explain madbekagutte.",
+   "headline": "Genuine Student: explain why",
+   "red_italic_word": "why",
+   "tag": "// 11 · genuine student",
+   "counter": {
+    "label": "WHY",
+    "from_": 0,
+    "to": 3,
+    "steps": true
+   },
+   "layout": "B",
+   "template": "form",
+   "p": {
+    "title": "GENUINE STUDENT",
+    "prompts": [
+     "Why Australia?",
+     "Why this course?",
+     "What are your future plans?"
+    ],
+    "answers": [
+     "Study quality + exposure.",
+     "It fits my background.",
+     "Career goal after graduation."
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 0.8,
+     "cue": "type-tick"
+    },
+    {
+     "at": 2.6,
+     "cue": "type-tick"
+    },
+    {
+     "at": 4.4,
+     "cue": "type-tick"
+    },
+    {
+     "at": 6.2,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 79.07
+   }
+  },
+  {
+   "id": 12,
+   "section": "COURSE SELECTION",
+   "start": 79.07,
+   "end": 85.63,
+   "duration": 6.56,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Random course selection? Proper explanation illa? Idu avoid madbekada risk.",
+   "headline": "Random choice is a risk",
+   "red_italic_word": "risk",
+   "tag": "// 12 · avoid this",
+   "counter": {
+    "label": "RISK",
+    "value": "HIGH"
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "red flags",
+    "items": [
+     "Random course selection",
+     "No proper explanation"
+    ],
+    "stamp": "RISK"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 5,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 1.8,
+     "cue": "pop"
+    },
+    {
+     "at": 2.8,
+     "cue": "stamp"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 85.63
+   }
+  },
+  {
+   "id": 13,
+   "section": "COURSE SELECTION",
+   "start": 85.63,
+   "end": 90.13,
+   "duration": 4.5,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Course na purpose jothe select madi.",
+   "headline": "Pick a course with purpose",
+   "red_italic_word": "purpose",
+   "tag": "// 13 · the fix",
+   "counter": {
+    "label": "AIM",
+    "value": "PURPOSE"
+   },
+   "layout": "B",
+   "template": "target",
+   "p": {
+    "label": "PURPOSE",
+    "sub": "select the course with a purpose"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.4,
+     "cue": "pop"
+    },
+    {
+     "at": 1.7,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 90.13
+   }
+  },
+  {
+   "id": 14,
+   "section": "THE BIG CHANGE 2027",
+   "start": 90.13,
+   "end": 101.41,
+   "duration": 11.28,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Iga 2027 ra important changes bagge maatadona. Australia student visa system alli university athava education provider change madodakke major changes bartive.",
+   "headline": "2027: big changes coming",
+   "red_italic_word": "changes",
+   "tag": "// 14 · what's new",
+   "counter": {
+    "label": "YEAR",
+    "value": "2027"
+   },
+   "layout": "B",
+   "template": "calendar",
+   "p": {
+    "from_": "2026",
+    "to": "2027",
+    "chips": [
+     "student visa",
+     "provider change"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 1.8,
+     "cue": "click"
+    },
+    {
+     "at": 2.6,
+     "cue": "pop"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 101.41
+   }
+  },
+  {
+   "id": 15,
+   "section": "THE BIG CHANGE 2027",
+   "start": 101.41,
+   "end": 109.11,
+   "duration": 7.7,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Iga, June 30, 2027 tanaka, most non-school students provider change madbekandre principal course alli 12 months complete madirbeku.",
+   "headline": "Until June 30, 2027",
+   "red_italic_word": "2027",
+   "tag": "// 15 · until 30 june",
+   "counter": {
+    "label": "MONTHS",
+    "value": "12"
+   },
+   "layout": "A",
+   "template": "timeline",
+   "p": {
+    "months": 12,
+    "end": "30 JUN 2027",
+    "note": "12 months in your principal course before a provider change"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 0.9,
+     "cue": "tick-run"
+    },
+    {
+     "at": 6.0,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 109.11
+   }
+  },
+  {
+   "id": 16,
+   "section": "THE BIG CHANGE 2027",
+   "start": 109.11,
+   "end": 115.19,
+   "duration": 6.08,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Aadre July 1, 2027 inda new Student visa Transfer Stream introduce agalide.",
+   "headline": "New Transfer Stream",
+   "red_italic_word": "Transfer",
+   "tag": "// 16 · from 1 july",
+   "counter": {
+    "label": "FROM",
+    "value": "1 JUL 2027"
+   },
+   "layout": "B",
+   "template": "oldnew",
+   "p": {
+    "old": [
+     "UNTIL 30 JUN 2027",
+     [
+      "12 months rule",
+      "provider change"
+     ]
+    ],
+    "new": [
+     "FROM 1 JUL 2027",
+     [
+      "Student visa",
+      "Transfer Stream"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.2,
+     "cue": "sweep"
+    },
+    {
+     "at": 2.0,
+     "cue": "stamp"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 115.19
+   }
+  },
+  {
+   "id": 17,
+   "section": "THE BIG CHANGE 2027",
+   "start": 115.19,
+   "end": 124.26,
+   "duration": 9.07,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Andre enu? Nimma university change madbeku andre, new transfer visa grant aada mele matra hosa provider jothe studies start madbahudu.",
+   "headline": "Visa granted first, then switch",
+   "red_italic_word": "first,",
+   "tag": "// 17 · how it works",
+   "counter": {
+    "label": "STEP",
+    "from_": 0,
+    "to": 3,
+    "steps": true
+   },
+   "layout": "A",
+   "template": "flow",
+   "p": {
+    "nodes": [
+     [
+      "APPLY",
+      "transfer visa",
+      "ok"
+     ],
+     [
+      "GRANTED",
+      "visa approved",
+      "ok"
+     ],
+     [
+      "START",
+      "new provider",
+      "lock"
+     ]
+    ],
+    "gated": true
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.2,
+     "cue": "pop"
+    },
+    {
+     "at": 2.8,
+     "cue": "ding"
+    },
+    {
+     "at": 3.6,
+     "cue": "unlock-click"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 124.26
+   }
+  },
+  {
+   "id": 18,
+   "section": "THE BIG CHANGE 2027",
+   "start": 124.26,
+   "end": 132.9,
+   "duration": 8.64,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "So, university choose madodakku munche proper research madi. Because later nimma decision change madodu complicated agbahudu.",
+   "headline": "Research before you choose",
+   "red_italic_word": "Research",
+   "tag": "// 18 · research first",
+   "counter": {
+    "label": "OPTIONS",
+    "from_": 0,
+    "to": 3,
+    "steps": true
+   },
+   "layout": "A",
+   "template": "cards",
+   "p": {
+    "items": [
+     "University A",
+     "University B",
+     "University C"
+    ],
+    "highlight": 1,
+    "chip": "changing later = complicated"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 1.2,
+     "cue": "pop"
+    },
+    {
+     "at": 1.4,
+     "cue": "pop"
+    },
+    {
+     "at": 3.4,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 132.9
+   }
+  },
+  {
+   "id": 19,
+   "section": "THE GRADUATION QUESTION",
+   "start": 132.9,
+   "end": 138.95,
+   "duration": 6.05,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Iga innondu important question. Graduation aadmele Australia alli eshtu time irbahudu?",
+   "headline": "How long can you stay?",
+   "red_italic_word": "stay",
+   "tag": "// 19 · after graduation",
+   "counter": {
+    "label": "STAY",
+    "value": "? YEARS"
+   },
+   "layout": "B",
+   "template": "question",
+   "p": {
+    "big": "?",
+    "chips": [
+     "after graduation",
+     "how long?"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 0.7,
+     "cue": "pop"
+    },
+    {
+     "at": 1.5,
+     "cue": "pop"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 138.95
+   }
+  },
+  {
+   "id": 20,
+   "section": "THE GRADUATION QUESTION",
+   "start": 138.95,
+   "end": 148.11,
+   "duration": 9.16,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Eligible Indian graduates ge Temporary Graduate visa under generally: Bachelor's degree – 2 years. Master's degree – 3 years. Research Master's – 3 years. PhD – 4 years.",
+   "headline": "Temporary Graduate visa",
+   "red_italic_word": "Graduate",
+   "tag": "// 20 · stay duration",
+   "counter": {
+    "label": "YEARS",
+    "from_": 0,
+    "to": 4,
+    "steps": true
+   },
+   "layout": "A",
+   "template": "bars",
+   "p": {
+    "title": "temporary graduate visa · eligible indian graduates",
+    "rows": [
+     [
+      "Bachelor's degree",
+      2
+     ],
+     [
+      "Master's degree",
+      3
+     ],
+     [
+      "Research Master's",
+      3
+     ],
+     [
+      "PhD",
+      4
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 2.5,
+     "cue": "pop"
+    },
+    {
+     "at": 4.6,
+     "cue": "pop"
+    },
+    {
+     "at": 6.8,
+     "cue": "pop"
+    },
+    {
+     "at": 9.0,
+     "cue": "pop"
+    },
+    {
+     "at": 10.5,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 148.11
+   }
+  },
+  {
+   "id": 21,
+   "section": "THE GRADUATION QUESTION",
+   "start": 148.11,
+   "end": 155.18,
+   "duration": 7.07,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Aadre ivu automatic guarantees alla. Eligibility conditions apply agutte.",
+   "headline": "Not automatic",
+   "red_italic_word": "automatic",
+   "tag": "// 21 · fine print",
+   "counter": {
+    "label": "STATUS",
+    "value": "CONDITIONS"
+   },
+   "layout": "A",
+   "template": "stamp",
+   "p": {
+    "title": "graduate visa",
+    "items": [
+     "Eligibility conditions apply",
+     "No automatic guarantee"
+    ],
+    "stamp": "CONDITIONS APPLY"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 1.8,
+     "cue": "pop"
+    },
+    {
+     "at": 2.8,
+     "cue": "stamp"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 155.18
+   }
+  },
+  {
+   "id": 22,
+   "section": "THE GRADUATION QUESTION",
+   "start": 155.18,
+   "end": 167.26,
+   "duration": 12.08,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Matte ondu important vishaya… Degree sikthu andre job guarantee antha alla. Nimma skills, experience mattu career planning tumba important.",
+   "headline": "Degree is not a job guarantee",
+   "red_italic_word": "job",
+   "tag": "// 22 · degree vs job",
+   "counter": {
+    "label": "MATTERS",
+    "value": "SKILLS"
+   },
+   "layout": "B",
+   "template": "compare",
+   "p": {
+    "left": [
+     "DEGREE",
+     "completed",
+     "cap"
+    ],
+    "right": [
+     "JOB",
+     "not guaranteed",
+     "bag"
+    ],
+    "symbol": "≠",
+    "chips": [
+     "skills",
+     "experience",
+     "career planning"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 1.6,
+     "cue": "stamp"
+    },
+    {
+     "at": 3.2,
+     "cue": "pop"
+    },
+    {
+     "at": 3.8,
+     "cue": "pop"
+    },
+    {
+     "at": 4.4,
+     "cue": "pop"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 167.26
+   }
+  },
+  {
+   "id": 23,
+   "section": "THE SOLUTION",
+   "start": 167.26,
+   "end": 171.56,
+   "duration": 4.3,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "So, Australia hogodu wrong decision aa? Definitely alla.",
+   "headline": "Wrong decision? No.",
+   "red_italic_word": "No.",
+   "tag": "// 23 · the answer",
+   "counter": {
+    "label": "WRONG?",
+    "value": "NO"
+   },
+   "layout": "E",
+   "template": "bigword",
+   "p": {
+    "words": [
+     "WRONG DECISION?",
+     "NO"
+    ],
+    "sub": "definitely not",
+    "fast": true
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "top",
+      "x": 96,
+      "y": 340,
+      "w": 1000,
+      "h": 300
+     },
+     {
+      "id": "bottom",
+      "x": 96,
+      "y": 680,
+      "w": 1000,
+      "h": 320
+     },
+     {
+      "id": "chip",
+      "x": 1200,
+      "y": 330,
+      "w": 620,
+      "h": 200
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 3,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "pop"
+    },
+    {
+     "at": 1.0,
+     "cue": "sweep"
+    },
+    {
+     "at": 1.6,
+     "cue": "unlock-click"
+    },
+    {
+     "at": 1.9,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 171.56
+   }
+  },
+  {
+   "id": 24,
+   "section": "THE SOLUTION",
+   "start": 171.56,
+   "end": 176.24,
+   "duration": 4.68,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Aadre proper planning illade hogodu matra wrong decision agbahudu.",
+   "headline": "No plan is the real mistake",
+   "red_italic_word": "mistake",
+   "tag": "// 24 · plan or not",
+   "counter": {
+    "label": "PATH",
+    "value": "CHOOSE"
+   },
+   "layout": "A",
+   "template": "paths",
+   "p": {
+    "a": [
+     "WITH A PLAN",
+     "clear path to your goal"
+    ],
+    "b": [
+     "NO PLAN",
+     "wrong decision"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.2,
+     "cue": "sweep"
+    },
+    {
+     "at": 2.4,
+     "cue": "ding"
+    },
+    {
+     "at": 3.0,
+     "cue": "stamp-soft"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 176.24
+   }
+  },
+  {
+   "id": 25,
+   "section": "THE SOLUTION",
+   "start": 176.24,
+   "end": 181.84,
+   "duration": 5.6,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Right university. Right course. Right documentation. Matte right guidance.",
+   "headline": "Four things to get right",
+   "red_italic_word": "right",
+   "tag": "// 25 · the checklist",
+   "counter": {
+    "label": "RIGHT",
+    "from_": 0,
+    "to": 4,
+    "steps": true
+   },
+   "layout": "A",
+   "template": "checklist",
+   "p": {
+    "title": "get these right",
+    "items": [
+     [
+      "Right university",
+      "ok"
+     ],
+     [
+      "Right course",
+      "ok"
+     ],
+     [
+      "Right documentation",
+      "ok"
+     ],
+     [
+      "Right guidance",
+      "ok"
+     ]
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "point_right",
+   "music_intensity": 3,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 2.2,
+     "cue": "pop"
+    },
+    {
+     "at": 3.4,
+     "cue": "pop"
+    },
+    {
+     "at": 4.6,
+     "cue": "pop"
+    },
+    {
+     "at": 5.4,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 181.84
+   }
+  },
+  {
+   "id": 26,
+   "section": "THE SOLUTION",
+   "start": 181.84,
+   "end": 188.3,
+   "duration": 6.46,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Ee journey alli V-Visa moolaka study-abroad guidance mattu application support bagge explore madbahudu.",
+   "headline": "Explore guidance with V-Visa",
+   "red_italic_word": "V-Visa",
+   "tag": "// 26 · with v-visa",
+   "counter": {
+    "label": "SUPPORT",
+    "value": "2 WAYS"
+   },
+   "layout": "A",
+   "template": "brand",
+   "p": {
+    "chips": [
+     "Study-abroad guidance",
+     "Application support"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "open_hands",
+   "music_intensity": 3,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.1,
+     "cue": "pop"
+    },
+    {
+     "at": 1.9,
+     "cue": "pop"
+    },
+    {
+     "at": 2.8,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 188.3
+   }
+  },
+  {
+   "id": 27,
+   "section": "THE SOLUTION",
+   "start": 188.3,
+   "end": 192.85,
+   "duration": 4.55,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Because dream idre saalalla… adakke proper plan kooda irbeku.",
+   "headline": "Dream needs a plan",
+   "red_italic_word": "plan",
+   "tag": "// 27 · dream + plan",
+   "counter": {
+    "label": "FORMULA",
+    "value": "D + P"
+   },
+   "layout": "A",
+   "template": "equation",
+   "p": {
+    "a": "DREAM",
+    "b": "PLAN",
+    "c": "READY"
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "main",
+      "x": 96,
+      "y": 340,
+      "w": 1200,
+      "h": 640
+     }
+    ]
+   },
+   "pose": "idle",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 2.0,
+     "cue": "pop"
+    },
+    {
+     "at": 3.0,
+     "cue": "ding"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 192.85
+   }
+  },
+  {
+   "id": 28,
+   "section": "THE ENDING",
+   "start": 192.85,
+   "end": 202.95,
+   "duration": 10.1,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Iga nimma hatra ondu question… Australia yaake hogbeku antha ankondiddira? Education goskara, career goskara, athava international exposure goskara?",
+   "headline": "Why Australia?",
+   "red_italic_word": "Why",
+   "tag": "// 28 · your answer",
+   "counter": {
+    "label": "CHOOSE",
+    "value": "1 OF 3"
+   },
+   "layout": "B",
+   "template": "poll",
+   "p": {
+    "options": [
+     "Education",
+     "Career",
+     "International exposure"
+    ]
+   },
+   "graphic": {
+    "zones": [
+     {
+      "id": "left",
+      "x": 96,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     },
+     {
+      "id": "right",
+      "x": 720,
+      "y": 360,
+      "w": 580,
+      "h": 600
+     }
+    ]
+   },
+   "pose": "thumbs_up",
+   "music_intensity": 4,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "card-slide"
+    },
+    {
+     "at": 1.0,
+     "cue": "pop"
+    },
+    {
+     "at": 1.9,
+     "cue": "pop"
+    },
+    {
+     "at": 2.8,
+     "cue": "pop"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 202.95
+   }
+  },
+  {
+   "id": 29,
+   "section": "THE ENDING",
+   "start": 202.95,
+   "end": 213.14,
+   "duration": 10.19,
+   "timing": "from the Kannada dub (silence-aligned)",
+   "voiceover": "Comments alli heli. Matte innashtu study-abroad updates goskara V-Visa follow madi. Study abroad smart aagi madi. Blind aagi alla!",
+   "headline": "Study abroad smart, not blind",
+   "red_italic_word": "smart",
+   "tag": "// 29 · v-visa",
+   "counter": {
+    "label": "FOLLOW",
+    "value": "V-VISA"
+   },
+   "layout": "G",
+   "template": "endcard",
+   "p": {},
+   "graphic": {
+    "zones": [
+     {
+      "id": "card",
+      "x": 96,
+      "y": 330,
+      "w": 1080,
+      "h": 560
+     },
+     {
+      "id": "side",
+      "x": 1220,
+      "y": 330,
+      "w": 604,
+      "h": 250
+     }
+    ]
+   },
+   "pose": "shrug",
+   "music_intensity": 5,
+   "sfx": [
+    {
+     "at": 0.1,
+     "cue": "pop"
+    },
+    {
+     "at": 0.6,
+     "cue": "pop"
+    },
+    {
+     "at": 1.2,
+     "cue": "bubble-pop"
+    },
+    {
+     "at": 2.0,
+     "cue": "pop"
+    },
+    {
+     "at": 3.0,
+     "cue": "click"
+    }
+   ],
+   "transition_out": {
+    "type": "halftone-dot wipe",
+    "seconds": 0.4,
+    "centred_on": 213.14
+   }
+  }
+ ]
+}

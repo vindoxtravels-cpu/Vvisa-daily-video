@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640">
+  <title>Vinoth avatar — open hands (original character)</title>
+  <defs>
+    <style>
+      .o{stroke:#2A2024;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+      .skin{fill:#E0AA84}
+      .skin-d{fill:#C98F68}
+      .jacket{fill:#1F6F6B}
+      .jacket-d{fill:#175653}
+    </style>
+  </defs>
+
+  <!-- arms -->
+  <g id="arm"><path d="M205 520 L112 580 L100 470" fill="none" stroke="#2A2024" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/><path d="M205 520 L112 580 L100 470" fill="none" stroke="#1F6F6B" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><rect class="o" fill="#FBFAF7" x="68" y="458" width="64" height="26" transform="rotate(-6 100 470)"/><g transform="translate(100 462) rotate(-6)"><rect class="o skin" x="-30" y="-86" width="14" height="50" rx="7" transform="translate(0,6)"/><rect class="o skin" x="-15" y="-86" width="14" height="58" rx="7" transform="translate(0,0)"/><rect class="o skin" x="0" y="-86" width="14" height="58" rx="7" transform="translate(0,0)"/><rect class="o skin" x="15" y="-86" width="14" height="50" rx="7" transform="translate(0,6)"/><rect class="o skin" x="-34" y="-42" width="68" height="54" rx="24"/><ellipse class="o skin" cx="-34" cy="-14" rx="12" ry="22" transform="rotate(35 -34 -14)"/></g><path d="M395 520 L488 580 L500 470" fill="none" stroke="#2A2024" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/><path d="M395 520 L488 580 L500 470" fill="none" stroke="#1F6F6B" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><rect class="o" fill="#FBFAF7" x="468" y="458" width="64" height="26" transform="rotate(6 500 470)"/><g transform="translate(500 462) rotate(6)"><rect class="o skin" x="-30" y="-86" width="14" height="50" rx="7" transform="translate(0,6)"/><rect class="o skin" x="-15" y="-86" width="14" height="58" rx="7" transform="translate(0,0)"/><rect class="o skin" x="0" y="-86" width="14" height="58" rx="7" transform="translate(0,0)"/><rect class="o skin" x="15" y="-86" width="14" height="50" rx="7" transform="translate(0,6)"/><rect class="o skin" x="-34" y="-42" width="68" height="54" rx="24"/><ellipse class="o skin" cx="-34" cy="-14" rx="12" ry="22" transform="rotate(35 -34 -14)"/></g></g>
+
+  <!-- torso -->
+  <g id="body">
+    <path class="o jacket" d="M118 640 C118 530 150 458 240 432 L360 432 C450 458 482 530 482 640 Z"/>
+    <path class="jacket-d" d="M370 436 C440 462 470 530 470 640 L430 640 C432 560 410 490 370 436 Z" opacity=".55"/>
+    <!-- tee + V neck -->
+    <path class="o" fill="#FBFAF7" d="M255 432 L300 520 L345 432 Z"/>
+    <!-- jacket lapels -->
+    <path class="o jacket" d="M240 432 L300 530 L262 640 L230 640 C226 560 226 490 240 432 Z"/>
+    <path class="o jacket" d="M360 432 L300 530 L338 640 L370 640 C374 560 374 490 360 432 Z"/>
+    <!-- brand pin (the one red accent) -->
+    <circle class="o" cx="398" cy="520" r="14" fill="#FC381C"/>
+    <path d="M391 520 H405" stroke="#FBFAF7" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- neck -->
+  <path class="o skin" d="M268 350 L268 440 Q300 470 332 440 L332 350 Z"/>
+  <path class="skin-d" d="M270 400 Q300 430 330 400 L332 440 Q300 470 268 440 Z" opacity=".7"/>
+
+
+  <!-- left arm resting (viewer's right) -->
+  <path d="M440 520 Q470 600 458 640" fill="none" stroke="#2A2024" stroke-width="4" stroke-linecap="round" opacity=".0"/>
+
+  <!-- head -->
+  <g id="head">
+    <ellipse class="o skin" cx="212" cy="278" rx="17" ry="28"/>
+    <ellipse class="o skin" cx="388" cy="278" rx="17" ry="28"/>
+    <path class="o skin" d="M208 262 C208 180 250 150 300 150 C350 150 392 180 392 262 C392 330 352 372 300 372 C248 372 208 330 208 262 Z"/>
+    <!-- soft shading -->
+    <path class="skin-d" d="M352 200 C384 232 392 300 360 346 C380 330 392 300 392 262 C392 230 376 208 352 200 Z" opacity=".6"/>
+    <ellipse cx="248" cy="316" rx="20" ry="11" fill="#F08A7A" opacity=".35"/>
+    <ellipse cx="352" cy="316" rx="20" ry="11" fill="#F08A7A" opacity=".35"/>
+
+    <!-- hair -->
+    <path class="o" fill="#1B1618" d="M204 262 C190 170 236 118 306 118 C372 118 412 160 398 262 C392 224 376 200 346 192 C318 214 262 214 236 196 C216 212 208 236 204 262 Z"/>
+    <path class="o" fill="#1B1618" d="M268 132 C292 112 334 112 356 130 C326 124 296 124 268 132 Z"/>
+    <path d="M250 150 C276 134 312 130 340 138" fill="none" stroke="#4A3C44" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+
+    <!-- brows -->
+    <path d="M246 244 Q266 232 286 242" fill="none" stroke="#1B1618" stroke-width="7" stroke-linecap="round"/>
+    <path d="M314 242 Q334 232 354 244" fill="none" stroke="#1B1618" stroke-width="7" stroke-linecap="round"/>
+    <!-- eyes (looking at viewer) -->
+    <ellipse cx="266" cy="272" rx="12" ry="14" fill="#FFFFFF" stroke="#2A2024" stroke-width="3"/>
+    <ellipse cx="334" cy="272" rx="12" ry="14" fill="#FFFFFF" stroke="#2A2024" stroke-width="3"/>
+    <circle cx="267" cy="274" r="7" fill="#2A2024"/><circle cx="335" cy="274" r="7" fill="#2A2024"/>
+    <circle cx="270" cy="271" r="2.4" fill="#fff"/><circle cx="338" cy="271" r="2.4" fill="#fff"/>
+    <!-- nose -->
+    <path d="M296 286 Q286 312 298 318 Q308 320 312 316" fill="none" stroke="#2A2024" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+
+    <!-- mouth (swap this group for visemes in avatar/mouths) -->
+    <g id="mouth">
+      <path class="o" fill="#7A2A33" d="M264 332 Q300 372 336 332 Q300 344 264 332 Z"/>
+      <path fill="#FFFFFF" d="M270 334 Q300 346 330 334 Q300 342 270 334 Z"/>
+      <path d="M300 352 Q312 350 322 344 Q308 360 300 352 Z" fill="#E8697A"/>
+    </g>
+  </g>
+</svg>
