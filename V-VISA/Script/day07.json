@@ -1,0 +1,82 @@
+{
+ "day": 7,
+ "date": "2026-11-10",
+ "country_focus": "General (UK, USA, Canada, Australia, Germany)",
+ "theme": "IELTS/PTE/TOEFL",
+ "topic": "IELTS vs PTE vs TOEFL - which English test fits you",
+ "hook_text": "IELTS, PTE or TOEFL? There is no single winner.",
+ "script": [
+  {
+   "time": "0-3",
+   "voiceover": "(opener)",
+   "on_screen_text": "DAY 07 of knowing study visa",
+   "visual": "Odometer digits 01 to 07"
+  },
+  {
+   "time": "3-8",
+   "voiceover": "IELTS, PTE or TOEFL? There is no single winner.",
+   "on_screen_text": "IELTS, PTE or TOEFL? / NO SINGLE WINNER",
+   "visual": "Three exam cards drop in, red ? and stamp"
+  },
+  {
+   "time": "8-14",
+   "voiceover": "The right test is the one your university and your visa route accept, so check both on official websites first.",
+   "on_screen_text": "university and visa route",
+   "visual": "Two toggles switch on; official-website URL types"
+  },
+  {
+   "time": "14-25",
+   "voiceover": "Many students pick whatever their friends took. Others book the exam before checking the requirement, and then have to retake it. That wastes time and money.",
+   "on_screen_text": "friends, retake, time and money",
+   "visual": "Group chat, exam booking card with red cross and RETAKE stamp, clock and coin"
+  },
+  {
+   "time": "25-27",
+   "voiceover": "So follow three steps.",
+   "on_screen_text": "3 steps",
+   "visual": "Dial locks on 3"
+  },
+  {
+   "time": "27-58",
+   "voiceover": "First check what is accepted. Second match the test to your style. Third practise that exact format with timed mock tests.",
+   "on_screen_text": "STEP 1/2/3",
+   "visual": "Checklist, three doors reveal person/computer/computer, timer ring and mock sheet"
+  },
+  {
+   "time": "58-64",
+   "voiceover": "Rules and score needs change, so check official sources for current details.",
+   "on_screen_text": "official sources",
+   "visual": "Browser window, Current details highlighted"
+  },
+  {
+   "time": "64-70",
+   "voiceover": "Don't pick the popular test. Pick the right test.",
+   "on_screen_text": "popular vs right",
+   "visual": "Balance scale tips to right test, confetti"
+  },
+  {
+   "time": "70-75",
+   "voiceover": "Not sure which one fits you? DM START or visit V Visa dot in.",
+   "on_screen_text": "DM START vvisa.in",
+   "visual": "Phone DM chat, DM START button"
+  }
+ ],
+ "video_generation_prompts": [],
+ "voiceover_full": "IELTS, PTE or TOEFL? There is no single winner. The right test is the one your university and your visa route accept, so check both on official websites first. Many students pick whatever their friends took. Others book the exam before checking the requirement, and then have to retake it. That wastes time and money. So follow three steps. First, check what is accepted. Look at your course page and the official immigration website. Second, match the test to your style. IELTS has a speaking test with a real person. PTE is fully on a computer. TOEFL is computer based too. Third, practise that exact format with timed mock tests before you book. Rules and score needs change, so check official sources for current details. Don't pick the popular test. Pick the right test. Not sure which one fits you? DM START or visit V Visa dot in.",
+ "music_mood": "upbeat light electronic, ducked under voice",
+ "caption": "Day 7 of knowing study visa 📝 IELTS, PTE or TOEFL? There is no single winner.\n\nThe right test is the one your university and your visa route accept. Follow 3 steps:\n1️⃣ Check what is accepted → your course page and the official immigration website\n2️⃣ Match the test to your style → IELTS has a speaking test with a real person, PTE is fully on a computer, TOEFL is computer-based too\n3️⃣ Practise that exact format → timed mock tests before you book\n\nRules and score needs change, so check official sources for current details.\n\nDon't pick the popular test. Pick the right test.\n💬 Not sure which one fits you? DM \"START\" to V-Visa or visit vvisa.in\n\nGeneral guidance only. Rules change, so confirm with official sources or talk to our counsellors.\n\n#studyabroad #studyvisa #ielts #pte #toefl #indianstudents #visatips #vvisa",
+ "hashtags": [
+  "#studyabroad",
+  "#studyvisa",
+  "#ielts",
+  "#pte",
+  "#toefl",
+  "#indianstudents",
+  "#visatips",
+  "#vvisa"
+ ],
+ "cta": "DM START or visit vvisa.in",
+ "alt_text": "Animated explainer comparing three English tests for study abroad: check what is accepted, match the test to your style, practise the exact format.",
+ "cover_text": "Day 7 of knowing study visa",
+ "confidence_check": "Evergreen: acceptance depends on the university and visa route; IELTS speaking is with a human examiner, PTE is computer-based, TOEFL iBT is computer-based. No scores, fees or dates stated; points to official sources."
+}

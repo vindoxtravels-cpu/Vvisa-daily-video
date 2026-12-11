@@ -1,0 +1,17 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Poppins','Inter',sans-serif}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;opacity:0}
+.bgfx{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute}
+.logo{position:absolute;left:44px;top:46px;height:72px;background:#fff;border-radius:22px;padding:4px 10px;display:flex;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:50}
+.logo img{height:64px;display:block}
+.tag{position:absolute;right:44px;top:62px;z-index:50;font:600 26px 'Poppins';letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.cap{position:absolute;left:60px;right:60px;z-index:40;font-weight:700;line-height:1.14;letter-spacing:-.015em}
+.cap .w{display:inline-block;white-space:pre;transform-origin:50% 80%}
+.card{position:absolute;border-radius:44px}
+.emoji{font-family:'Noto Color Emoji',sans-serif;line-height:1}
+.prop{position:absolute;left:0;right:0}
+.sq{position:absolute}
+.tag{color:#8a9a92}
+.th-char .tag{color:#8C94A3}

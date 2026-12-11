@@ -1,0 +1,271 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf);font-weight:800}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf);font-weight:900}
+@font-face{font-family:L;src:url(file:///usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf);font-style:italic}
+@font-face{font-family:M;src:url(file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf);font-weight:400}
+@font-face{font-family:M;src:url(file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf);font-weight:700}
+:root{--acc:#ff6a1a;--ind:#1c1257;--gold:#ffc94a;--grn:#1fbf75;--red:#ff3d57}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#140c3c}
+body{font-family:I,sans-serif;color:#fff}
+.a{position:absolute}.mono{font-family:M}
+#bg{position:absolute;inset:0}
+#beam{position:absolute;left:-60px;top:-80px;width:1200px;height:1800px;transform-origin:50% 0;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,240,210,.42),rgba(255,220,180,.10) 60%,rgba(255,220,180,0));filter:blur(14px);mix-blend-mode:screen}
+#lamp{position:absolute;left:470px;top:-40px;width:140px;height:70px;border-radius:0 0 70px 70px;background:radial-gradient(ellipse at 50% 0,#fff8e6,#ffd28a 40%,rgba(255,200,120,0) 72%)}
+#dust{position:absolute;inset:0}
+#dust i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3d6}
+#desk{position:absolute;left:-40px;width:1160px;top:1690px;height:300px;border-radius:40px 40px 0 0;background:linear-gradient(180deg,rgba(10,6,40,.75),rgba(5,3,25,.95));border-top:4px solid rgba(255,200,140,.35)}
+#vign{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,0) 45%,rgba(5,2,25,.55) 100%)}
+.sc{position:absolute;inset:0;display:none}
+#logoTL{position:absolute;left:56px;top:46px;width:236px;height:86px;background:#fff;border-radius:43px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:55;display:flex;align-items:center;justify-content:center}
+#logoTL img{width:190px}
+#hdr{position:absolute;right:60px;top:72px;font-family:M;font-size:24px;letter-spacing:2px;z-index:55;display:flex;gap:14px;align-items:center;color:#fff}
+#hdr .pill{border:2px solid currentColor;border-radius:20px;padding:6px 16px}
+#hdr .dot{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+#ladder{position:absolute;left:60px;top:166px;width:960px;height:64px;z-index:50;display:flex;gap:14px}
+#ladder div{flex:1;height:58px;border-radius:29px;border:3px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font-family:M;font-weight:700;font-size:26px;color:rgba(255,255,255,.75);background:rgba(20,10,60,.35)}
+#title{position:absolute;left:60px;top:262px;width:960px;z-index:30;font-weight:900;font-size:84px;line-height:1.04;letter-spacing:-2.5px;text-shadow:0 6px 24px rgba(10,4,40,.45)}
+#title .w{display:inline-block;margin-right:.22em}
+#title .x{color:var(--gold)}
+#cap{position:absolute;left:52px;top:1390px;width:580px;z-index:45;font-weight:700;font-size:46px;line-height:1.34}
+#cap .w{display:inline-block;padding:0 8px;border-radius:10px;margin-right:2px}
+.card{position:absolute;border-radius:30px;background:#fff;color:var(--ind);box-shadow:0 30px 70px rgba(10,4,40,.45)}
+.bub{position:absolute;border-radius:36px;padding:28px 34px;box-shadow:0 30px 70px rgba(10,4,40,.45)}
+.bub.off{background:#fff;color:var(--ind);border-bottom-left-radius:8px}
+.bub.stu{background:var(--acc);color:#fff;border-bottom-right-radius:8px}
+.lbl{font-family:M;font-size:22px;letter-spacing:2px;opacity:.7;margin-bottom:10px}
+.btxt{font-weight:800;font-size:46px;line-height:1.18}
+.stamp{position:absolute;font-weight:900;font-size:84px;letter-spacing:4px;border:8px solid currentColor;border-radius:18px;padding:6px 26px;opacity:0;background:rgba(255,255,255,.08)}
+.row{display:flex;align-items:center;gap:24px;height:120px;padding:0 34px;font-size:44px;font-weight:800;border-bottom:3px solid #eee8ff}
+.row:last-child{border-bottom:none}
+.ic{width:72px;height:72px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:42px;flex:none}
+.qc{position:absolute;left:90px;width:900px;height:116px;border-radius:26px;background:#fff;color:var(--ind);display:flex;align-items:center;gap:24px;padding:0 26px;font-weight:800;font-size:40px;box-shadow:0 20px 50px rgba(10,4,40,.4);overflow:hidden}
+.qn{width:76px;height:76px;border-radius:20px;background:var(--ind);color:var(--gold);font-family:M;font-weight:700;font-size:34px;display:flex;align-items:center;justify-content:center;flex:none}
+.tile{position:absolute;width:290px;height:330px;border-radius:30px;background:#fff;color:var(--ind);box-shadow:0 30px 60px rgba(10,4,40,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font-weight:800;font-size:38px;line-height:1.1;padding:20px}
+.tile .em{font-size:96px}
+.chipb{position:absolute;border-radius:60px;padding:22px 44px;font-weight:900;font-size:54px;background:#fff;color:var(--ind);box-shadow:0 20px 50px rgba(10,4,40,.4);white-space:nowrap}
+#av{position:absolute;right:16px;bottom:30px;width:520px;height:620px;z-index:25;transform-origin:70% 100%}
+#av img{position:absolute;bottom:0;right:0;display:none;filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))}
+#iris{position:absolute;inset:0;z-index:70;pointer-events:none;display:none}
+#cv{position:absolute;inset:0;z-index:28;pointer-events:none}
+</style></head><body>
+<div id="bg"></div>
+<div id="beam"></div><div id="lamp"></div>
+<div id="dust"></div>
+<div id="vign"></div>
+<div id="desk"></div>
+<div id="title"></div>
+<div id="ladder"><div id="l0">Q1</div><div id="l1">Q2</div><div id="l2">Q3</div><div id="l3">Q4</div><div id="l4">Q5</div></div>
+
+<!-- INTRO -->
+<div class="sc" id="s0">
+  <div class="a mono" id="i_day" style="left:0;width:1080px;top:500px;text-align:center;font-size:46px;letter-spacing:20px;color:#ffe2b8">DAY</div>
+  <div class="a" id="i_num" style="left:0;width:1080px;top:560px;text-align:center;font-weight:900;font-size:440px;letter-spacing:-20px;line-height:1;text-shadow:0 20px 60px rgba(10,4,40,.5)"><span style="display:inline-block">0</span><span style="display:inline-block;color:var(--gold)">4</span></div>
+  <div class="a" id="i_sub" style="left:0;width:1080px;top:1050px;text-align:center;font-size:64px;letter-spacing:-1px"><span class="iw">of</span> <span class="iw">knowing</span> <span class="iw" style="font-family:L;font-style:italic;color:var(--gold)">study visa</span></div>
+  <div class="a" id="i_tag" style="left:0;width:1080px;top:1170px;text-align:center"><span style="display:inline-block;font-family:M;font-weight:700;font-size:32px;background:#fff;color:var(--ind);border-radius:40px;padding:12px 28px">VISA INTERVIEW · 5 QUESTIONS</span></div>
+</div>
+
+<!-- S1 hook -->
+<div class="sc" id="s1">
+  <div class="bub off" id="b1" style="left:70px;top:560px;width:800px"><div class="lbl">🎙 VISA OFFICER</div><div class="btxt" id="b1t"></div></div>
+  <div class="bub stu" id="b2" style="left:250px;top:850px;width:760px"><div class="lbl" style="opacity:.85">🎓 YOU</div><div class="btxt" id="b2t"></div></div>
+  <div class="stamp" id="st1" style="left:110px;top:1080px;color:#ff4d6a;transform:rotate(-8deg)">REHEARSED</div>
+  <div class="stamp" id="st2" style="left:560px;top:1200px;color:var(--gold);transform:rotate(6deg)">UNSURE?</div>
+</div>
+
+<!-- S2 five questions -->
+<div class="sc" id="s2"><div id="qlist"></div></div>
+
+<!-- Q scenes shared officer bubble -->
+<div class="sc" id="s3">
+  <div class="bub off" id="q1b" style="left:70px;top:560px;width:860px"><div class="lbl">🎙 OFFICER ASKS</div><div class="btxt" id="q1t"></div></div>
+  <div class="card" id="q1a" style="left:70px;top:830px;width:940px;height:400px;padding:20px 0">
+    <div class="row" id="q1r0"><span class="ic" style="background:var(--grn)">✓</span>Course structure</div>
+    <div class="row" id="q1r1"><span class="ic" style="background:var(--grn)">✓</span>Career outcomes</div>
+    <div class="row" id="q1r2" style="position:relative"><span class="ic" style="background:var(--red)">✕</span><span>"It's popular"</span><span id="q1strike" style="position:absolute;left:130px;top:58px;height:7px;background:var(--red);border-radius:4px;width:0"></span></div>
+  </div>
+</div>
+<div class="sc" id="s4">
+  <div class="bub off" id="q2b" style="left:70px;top:560px;width:900px"><div class="lbl">🎙 OFFICER ASKS</div><div class="btxt" id="q2t"></div></div>
+  <div class="card" id="q2n1" style="left:70px;top:850px;width:420px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:40px;gap:14px;padding:20px"><span style="font-size:84px">📚</span>What the course teaches</div>
+  <div class="card" id="q2n2" style="left:590px;top:850px;width:420px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:40px;gap:14px;padding:20px"><span style="font-size:84px">🧭</span>Your background</div>
+  <svg class="a" id="q2svg" style="left:0;top:0" width="1080" height="1400"><path id="q2line" d="M490 1000 C 540 920, 540 1080, 590 1000" stroke="#ffc94a" stroke-width="12" fill="none" stroke-linecap="round"/></svg>
+  <div class="a" id="q2m" style="left:380px;top:1185px;width:320px;text-align:center"><span style="display:inline-block;background:var(--grn);color:#fff;font-weight:900;font-size:40px;border-radius:40px;padding:12px 30px">LINKED ✓</span></div>
+</div>
+<div class="sc" id="s5">
+  <div class="bub off" id="q3b" style="left:70px;top:560px;width:860px"><div class="lbl">🎙 OFFICER ASKS</div><div class="btxt" id="q3t"></div></div>
+  <div class="tile" id="q3a" style="left:60px;top:850px"><span class="em">🎓</span>Tuition</div>
+  <div class="tile" id="q3b2" style="left:395px;top:850px"><span class="em">🏠</span>Living costs</div>
+  <div class="tile" id="q3c" style="left:730px;top:850px"><span class="em">🤝</span>Who's funding you</div>
+</div>
+<div class="sc" id="s6">
+  <div class="bub off" id="q4b" style="left:70px;top:560px;width:860px"><div class="lbl">🎙 OFFICER ASKS</div><div class="btxt" id="q4t"></div></div>
+  <svg class="a" style="left:0;top:0" width="1080" height="1400"><line id="q4line" x1="130" y1="880" x2="130" y2="1210" stroke="#ffc94a" stroke-width="10" stroke-linecap="round"/></svg>
+  <div id="q4p"></div>
+</div>
+<div class="sc" id="s7">
+  <div class="bub off" id="q5b" style="left:70px;top:560px;width:860px"><div class="lbl">🎙 OFFICER ASKS</div><div class="btxt" id="q5t"></div></div>
+  <div class="chipb" id="q5c0" style="left:80px;top:860px">⏱ Short</div>
+  <div class="chipb" id="q5c1" style="left:450px;top:860px">🤝 Honest</div>
+  <div class="chipb" id="q5c2" style="left:80px;top:1010px;background:var(--gold)">🎯 Connected to your plan</div>
+  <svg class="a" id="q5ring" style="left:330px;top:1150px" width="200" height="200"><circle cx="100" cy="100" r="80" stroke="rgba(255,255,255,.25)" stroke-width="16" fill="none"/><circle id="q5arc" cx="100" cy="100" r="80" stroke="#ffc94a" stroke-width="16" fill="none" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="502.6" stroke-dashoffset="0"/><text id="q5sec" x="100" y="116" text-anchor="middle" font-family="M" font-weight="700" font-size="46" fill="#fff">60</text></svg>
+</div>
+<div class="sc" id="s8">
+  <div class="card" id="mic" style="left:70px;top:560px;width:940px;height:260px;display:flex;align-items:center;gap:30px;padding:0 40px">
+    <div style="font-size:110px">🎤</div><div id="wave" style="display:flex;align-items:center;gap:10px;height:180px"></div>
+  </div>
+  <div class="a" id="loud" style="left:70px;top:850px"><span style="display:inline-block;background:var(--grn);color:#fff;font-weight:900;font-size:44px;border-radius:40px;padding:12px 30px">✓ Out loud</span></div>
+  <div class="a" id="head" style="left:430px;top:850px"><span style="display:inline-block;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.6);color:#fff;font-weight:800;font-size:44px;border-radius:40px;padding:10px 30px;text-decoration:line-through;text-decoration-thickness:5px">In your head</span></div>
+  <div class="a" id="breath" style="left:70px;top:990px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffe2b8,#ff9a5a 60%,rgba(255,154,90,0) 72%);display:flex;align-items:center;justify-content:center;color:var(--ind);font-weight:900;font-size:40px">calm</div>
+  <div class="card" id="script" style="left:380px;top:990px;width:620px;height:250px;padding:30px;transform:rotate(3deg)">
+    <div class="mono" style="font-size:22px;color:#8a7fb8">my_answers.txt</div>
+    <div style="font-family:L;font-style:italic;font-size:34px;line-height:1.35;margin-top:14px;color:#3b2f78">"I want to study in this country because it is the best…"</div>
+    <div id="sx" style="position:absolute;left:20px;top:115px;height:10px;background:var(--red);border-radius:5px;width:0;transform:rotate(-6deg)"></div>
+    <div id="sxl" class="a" style="right:24px;bottom:18px;color:var(--red);font-weight:900;font-size:30px;opacity:0">DON'T MEMORISE</div>
+  </div>
+</div>
+<div class="sc" id="s9">
+  <div class="card" id="cta" style="left:70px;top:560px;width:940px;height:690px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center">
+    <div class="mono" style="font-size:28px;letter-spacing:3px;color:#8a7fb8">FREE MOCK INTERVIEW PREP</div>
+    <div style="font-weight:900;font-size:76px;line-height:1.02;letter-spacing:-2px">Walk in<br><span style="color:var(--acc)">ready.</span></div>
+    <div id="cbtn" style="background:var(--acc);color:#fff;font-weight:900;font-size:64px;border-radius:70px;padding:24px 56px;box-shadow:0 20px 40px rgba(255,106,26,.45)">DM "START"</div>
+    <div style="display:flex;align-items:center;gap:20px;font-weight:800;font-size:40px">to <img src="assets/logo.png" style="height:70px"></div>
+    <div class="mono" style="font-size:34px;font-weight:700">vvisa.in · by mittoX</div>
+  </div>
+</div>
+
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="cap"></div>
+<div id="logoTL"><img src="assets/logo.png"></div>
+<div id="hdr"><span class="dot"></span><span id="hl">DAY 04</span><span class="pill" id="hr">STUDY VISA</span></div>
+<div id="av"></div>
+<div id="iris"></div>
+
+<script src="words.js"></script>
+<script>
+let _sd=4040;Math.random=function(){_sd=(_sd*16807)%2147483647;return (_sd-1)/2147483646};
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const k=(t,a,b)=>cl((t-a)/(b-a));
+const oc=x=>1-Math.pow(1-x,3);
+const ob=x=>{const c1=1.8,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const el=x=>x===0||x===1?x:Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1;
+const ioc=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,p)=>a+(b-a)*p;
+const INTRO=3.0;
+function T(e,o){const x=o.x||0,y=o.y||0,s=o.s==null?1:o.s,r=o.r||0;e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;if(o.o!=null)e.style.opacity=o.o}
+// new animation set: elastic side-slide, spotlight-flicker, typewriter bubbles, iris wipe
+function slideIn(e,t,t0,dir=1,d=.7){const p=k(t,t0,t0+d);T(e,{x:(1-el(p))*900*dir,o:p>0?1:0});return p}
+function bubble(e,t,t0,d=.5){const p=k(t,t0,t0+d);e.style.transformOrigin='0% 100%';T(e,{s:lerp(.2,1,el(p)),o:cl(p*3)});return p}
+function flick(e,t,t0,d=.5){const p=k(t,t0,t0+d);const f=p<1?(Math.floor(p*12)%3==1?.25:1):1;e.style.opacity=p>0?f*cl(p*2):0;T(e,{y:(1-oc(p))*40});return p}
+function type(e,txt,t,t0,cps=34){const n=Math.floor(cl((t-t0)*cps,0,txt.length));e.innerHTML=txt.slice(0,n)+(n<txt.length&&n>0?'<span style="color:#ff6a1a">▍</span>':'')}
+function stamp(e,t,t0,r){const p=k(t,t0,t0+.2);e.style.opacity=p>0?1:0;e.style.transform=`rotate(${r}deg) scale(${lerp(2.6,1,oc(p))})`}
+
+const SC=[['s1',0,'dusk'],['s2',9.9,'amber'],['s3',15.1,'coral'],['s4',23.75,'plum'],['s5',31.2,'coral'],['s6',38.95,'plum'],['s7',45.65,'coral'],['s8',52.25,'amber'],['s9',59.3,'brand']];
+const PAL={
+ dusk:['#ff8a3d','#d9436b','#3a1a72','#140c3c'],
+ amber:['#ffb347','#e2574c','#45207a','#170d45'],
+ coral:['#ff7b54','#c2387f','#2d1c70','#100b36'],
+ plum:['#f2994a','#9b3fb5','#2a1d78','#0e0b3a'],
+ brand:['#ff6a1a','#8a35c9','#1d3bc9','#0a1a5c']};
+const TITLES=[[0.0,'Visa interview: |5 questions'],[3.12,'Not a lack |of answers…'],[6.65,'Rehearsed? |Unsure?'],[10.03,'5 questions |every officer asks'],
+ [15.24,'Q1 · Why this |country?'],[23.89,'Q2 · Why this |uni & course?'],[31.34,'Q3 · How will |you pay?'],[39.07,'Q4 · After you |graduate?'],[45.77,'Q5 · About |yourself'],
+ [52.37,'Practise |out loud.'],[55.29,'Stay calm. |Don\'t memorise.'],[59.43,'Mock interview |first?']];
+const QS=['Why this country?','Why this university and course?','How will you pay for it?','What will you do after you graduate?','Tell me about yourself.'];
+// dust
+for(let i=0;i<46;i++){const s=document.createElement('i');s.dataset.x=320+Math.random()*440;s.dataset.y=Math.random()*1700;s.dataset.v=20+Math.random()*50;s.dataset.p=Math.random()*6;s.dataset.sz=2+Math.random()*5;$('dust').appendChild(s)}
+function sceneAt(t){let s=0;for(let i=0;i<SC.length;i++)if(t>=SC[i][1])s=i;return s}
+let curP='';
+function background(pal,t,on=1){if(curP!==pal){curP=pal;const c=PAL[pal];$('bg').style.background=`linear-gradient(180deg,${c[0]} 0%,${c[1]} 28%,${c[2]} 62%,${c[3]} 100%)`}
+  $('beam').style.transform=`rotate(${Math.sin(t*.45)*7}deg)`;$('beam').style.opacity=on*(.85+.15*Math.sin(t*2.3));$('lamp').style.opacity=on;
+  [...$('dust').children].forEach(s=>{const sw=Math.sin(t*.45)*7*Math.PI/180;let y=(+s.dataset.y-t*s.dataset.v)%1700;if(y<0)y+=1700;const x=540+(+s.dataset.x-540)*(y/1500)+Math.sin(t+ +s.dataset.p)*20-Math.sin(sw)*y;
+    s.style.left=x+'px';s.style.top=y+'px';s.style.width=s.style.height=s.dataset.sz+'px';s.style.opacity=on*(.25+.6*Math.abs(Math.sin(t*1.2+ +s.dataset.p)))*(y/1700)})}
+let curTitle=null;
+function title(t){let cur=null;for(const x of TITLES)if(t>=x[0])cur=x;const e=$('title');
+  if(cur!==curTitle){curTitle=cur;e.innerHTML='';if(cur&&cur[1]){cur[1].split('|').forEach((part,pi)=>{part.trim().split(' ').forEach(w=>{const s=document.createElement('span');s.className='w'+(pi>0?' x':'');s.textContent=w;e.appendChild(s)});if(pi==0)e.appendChild(document.createElement('br'))})}}
+  if(!cur)return;[...e.querySelectorAll('.w')].forEach((s,i)=>{const p=k(t,cur[0]+i*.07,cur[0]+i*.07+.4);s.style.opacity=p;s.style.transform=`translateX(${(1-el(p))*-80}px) skewX(${(1-p)*-14}deg)`})}
+// captions
+const G=[];{let g=[],ch=0;WORDS.forEach((w,i)=>{g.push(i);ch+=w[0].length+1;const nx=WORDS[i+1];if(/[.?!,:]$/.test(w[0])&&ch>12||ch>24||!nx){G.push(g);g=[];ch=0}})}
+const GT=G.map((g,i)=>({g,t0:WORDS[g[0]][1]-.1,t1:G[i+1]?WORDS[G[i+1][0]][1]-.12:WORDS[g[g.length-1]][2]+.8}));
+let curG=-2;
+function caps(t){const cap=$('cap');const gi=GT.findIndex(x=>t>=x.t0&&t<x.t1);
+  if(gi!==curG){curG=gi;cap.innerHTML='';if(gi>=0)GT[gi].g.forEach(i=>{const s=document.createElement('span');s.className='w';s.textContent=WORDS[i][0];s.dataset.i=i;cap.appendChild(s);cap.appendChild(document.createTextNode(' '))})}
+  if(gi<0)return;const pin=oc(k(t,GT[gi].t0,GT[gi].t0+.2));cap.style.opacity=pin;cap.style.transform=`translateY(${(1-pin)*24}px)`;
+  cap.querySelectorAll('.w').forEach(s=>{const i=+s.dataset.i,w=WORDS[i];const on=t>=w[1]-.05;const nx=WORDS[i+1];const act=on&&(!nx||t<nx[1]-.05||t<w[2]);
+    s.style.background=act?'var(--acc)':'rgba(20,10,60,.72)';s.style.color='#fff';s.style.opacity=on?1:0;s.style.transform=act?'scale(1.06)':'none'})}
+// avatars (all PNGs from Avatars/: wa0-4 + sticker sheet cells)
+const AVN=['hello','wa2','facepalm','wa0','wa1','idea','shocked','fists','question','ok','cross','wa4','laptop','sweat','checklist','binoculars','pointyou','heart','wink','cool','megaphone','shush','wa3','celebrate','laugh'];
+AVN.forEach(n=>{const im=document.createElement('img');im.id='av_'+n;im.src=`assets/${n.startsWith('wa')?n:'st_'+n}.png`;
+  if(n.startsWith('wa'))im.style.height='560px';else im.style.width='440px';$('av').appendChild(im)});
+const AV=[[0,'hello'],[3.12,'wa2'],[5.57,'facepalm'],[6.65,'wa0'],[8.75,'wa1'],[10.03,'idea'],[12.27,'shocked'],[13.39,'fists'],[15.24,'question'],[18.05,'ok'],[21.44,'cross'],[23.89,'wa4'],[27.54,'laptop'],[31.34,'sweat'],[34.27,'checklist'],[39.07,'binoculars'],[42.62,'pointyou'],[44.21,'heart'],[45.77,'wink'],[48.77,'cool'],[52.37,'megaphone'],[55.29,'shush'],[56.44,'cross'],[59.43,'wa3'],[62.46,'celebrate'],[64.14,'laugh']];
+function avatar(t,intro){let cur=AV[0];if(!intro)for(const a of AV)if(t>=a[0])cur=a;
+  AVN.forEach(n=>$('av_'+n).style.display=n==cur[1]?'block':'none');
+  const p=k(t,cur[0],cur[0]+.35);return !intro&&cur[0]>0&&p<1?Math.sin(p*Math.PI):0}
+// iris wipe transition
+const IRC=['#fff1e0','#ffc94a','#ff6a1a'];
+function iris(T0){const cuts=[INTRO,...SC.slice(1).map(s=>s[1]+INTRO)];const e=$('iris');e.style.display='none';
+  cuts.forEach((c,ci)=>{const p=(T0-(c-.38))/.76;if(p<=0||p>=1)return;e.style.display='block';const col=IRC[ci%3];
+    if(p<.5){const r=lerp(0,1500,ioc(p*2));e.style.background=`radial-gradient(circle at 540px 760px,${col} ${r}px,rgba(0,0,0,0) ${r+2}px)`}
+    else{const r=lerp(0,1500,ioc((p-.5)*2));e.style.background=`radial-gradient(circle at 540px 760px,rgba(0,0,0,0) ${r}px,${col} ${r+2}px)`}})}
+// confetti for CTA
+const cv=$('cv').getContext('2d');const CF=[...Array(110)].map((_,i)=>({x:540+(Math.random()-.5)*300,y:820,vx:(Math.random()-.5)*1400,vy:-500-Math.random()*1200,c:['#ff6a1a','#ffc94a','#1fbf75','#fff','#8a35c9'][i%5],r:Math.random()*6,s:8+Math.random()*12}));
+function confetti(t,t0,dur){cv.clearRect(0,0,1080,1920);const d=t-t0;if(d<0||d>dur)return;CF.forEach(p=>{const x=p.x+p.vx*d,y=p.y+p.vy*d+900*d*d;cv.save();cv.translate(x,y);cv.rotate(p.r+d*8);cv.globalAlpha=cl(1-(d-dur+.6)/.6);cv.fillStyle=p.c;cv.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cv.restore()})}
+
+function s1(t){bubble($('b1'),t,0.3);type($('b1t'),'So… why do you want to study abroad?',t,0.5);
+  bubble($('b2'),t,3.3);$('b2').style.transformOrigin='100% 100%';type($('b2t'),'Umm… because it is my… dream… and…',t,3.6,16);
+  stamp($('st1'),t,8.05,-8);stamp($('st2'),t,8.75,6);
+  const sh=t>8.05&&t<8.5?Math.sin(t*80)*8:0;$('b2').style.marginLeft=sh+'px'}
+$('qlist').innerHTML=QS.map((q,i)=>`<div class="qc" id="qc${i}" style="top:${540+i*134}px"><span class="qn">Q${i+1}</span><span>${q}</span><span id="qg${i}" style="position:absolute;top:0;left:-200px;width:120px;height:116px;background:linear-gradient(90deg,rgba(255,201,74,0),rgba(255,201,74,.55),rgba(255,201,74,0));transform:skewX(-20deg)"></span></div>`).join('');
+function s2(t){QS.forEach((q,i)=>{slideIn($('qc'+i),t,10.3+i*.38,i%2?1:-1);$('qg'+i).style.left=lerp(-200,1100,k(t,13.6+i*.12,14.4+i*.12))+'px'})}
+function qscene(n,t,t0){bubble($(`q${n}b`),t,t0+.1);type($(`q${n}t`),QS[n-1],t,t0+.3,30)}
+function s3(t){qscene(1,t,15.1);flick($('q1a'),t,17.9);[18.55,20.85,22.0].forEach((a,i)=>slideIn($('q1r'+i),t,a,-1,.6));$('q1strike').style.width=lerp(0,420,oc(k(t,22.45,22.9)))+'px'}
+function s4(t){qscene(2,t,23.75);slideIn($('q2n1'),t,27.6,-1);slideIn($('q2n2'),t,29.9,1);
+  const p=oc(k(t,29.3,30.2));const L=$('q2line');const len=L.getTotalLength();L.style.strokeDasharray=len;L.style.strokeDashoffset=len*(1-p);
+  const m=k(t,30.4,30.9);$('q2m').style.opacity=m;$('q2m').style.transform=`scale(${el(m)})`}
+function s5(t){qscene(3,t,31.2);[['q3a',34.6],['q3b2',35.55],['q3c',37.4]].forEach(([id,a],i)=>{const p=k(t,a,a+.55);T($(id),{y:(1-el(p))*500,r:(1-p)*[-12,8,-6][i],o:p>0?1:0})});
+  const c=$('q3c');if(t>38)c.style.boxShadow=`0 0 0 ${6+4*Math.sin(t*6)}px #ffc94a,0 30px 60px rgba(10,4,40,.45)`;else c.style.boxShadow=''}
+const Q4=[['🎓','Graduate',40.4],['💼','A real career plan',42.9],['🏠','Ties back home',44.2]];
+$('q4p').innerHTML=Q4.map((x,i)=>`<div class="a" id="q4i${i}" style="left:70px;top:${850+i*150}px;display:flex;align-items:center;gap:26px"><span style="width:120px;height:120px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:64px;box-shadow:0 14px 30px rgba(10,4,40,.4)">${x[0]}</span><span style="font-weight:900;font-size:50px;text-shadow:0 4px 18px rgba(10,4,40,.5)">${x[1]}</span></div>`).join('');
+function s6(t){qscene(4,t,38.95);const L=$('q4line');const p=k(t,40.4,44.6);L.setAttribute('y2',880+330*oc(p));L.style.opacity=t>40.3?1:0;Q4.forEach((x,i)=>bubble($('q4i'+i),t,x[2]))}
+function s7(t){qscene(5,t,45.65);[49.1,49.65,50.25].forEach((a,i)=>{const e=$('q5c'+i);const p=k(t,a,a+.5);e.style.transformOrigin='50% 50%';T(e,{s:el(p),r:(1-p)*20,o:p>0?1:0})});
+  const rp=k(t,48.7,52.2);$('q5ring').style.opacity=k(t,48.6,48.9);$('q5arc').setAttribute('stroke-dashoffset',502.6*rp);$('q5sec').textContent=Math.max(0,Math.ceil(60*(1-rp)))}
+$('wave').innerHTML=[...Array(26)].map((_,i)=>`<i id="wv${i}" style="display:block;width:14px;border-radius:7px;background:#ff6a1a"></i>`).join('');
+function s8(t){flick($('mic'),t,52.35);
+  const act=WORDS.some(w=>t>=w[1]&&t<=w[2]+.03);
+  for(let i=0;i<26;i++){const h=act?30+130*Math.abs(Math.sin(t*13+i*1.7)*Math.sin(t*5.3+i*.6)):12+6*Math.sin(t*3+i);$('wv'+i).style.height=h+'px'}
+  bubble($('loud'),t,52.9);flick($('head'),t,53.75);
+  const b=k(t,55.2,55.6);const br=1+.12*Math.sin((t-55.3)*2.6);$('breath').style.opacity=b;$('breath').style.transform=`scale(${b*br})`;
+  slideIn($('script'),t,56.6,1);const sp=oc(k(t,57.9,58.4));$('sx').style.width=lerp(0,560,sp)+'px';$('sxl').style.opacity=k(t,58.3,58.5)}
+function s9(t){const p=k(t,59.4,60.1);const c=$('cta');c.style.transformOrigin='50% 50%';T(c,{s:lerp(.3,1,el(p)),r:(1-p)*-8,o:p>0?1:0});
+  const b=$('cbtn');b.style.transform=`scale(${t>62.4?1+.06*Math.sin((t-62.4)*7):1})`}
+const FN=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
+
+function ladder(t,intr){const L=$('ladder');const show=!intr&&t>=10.3;L.style.opacity=show?k(t,10.3,10.8):0;
+  const qs=[15.1,23.75,31.2,38.95,45.65,52.25];
+  for(let i=0;i<5;i++){const e=$('l'+i);const active=t>=qs[i]&&t<qs[i+1];const done=t>=qs[i+1];
+    e.style.background=active?'#ff6a1a':done?'rgba(31,191,117,.9)':'rgba(20,10,60,.35)';e.style.borderColor=active?'#ff6a1a':done?'rgba(31,191,117,1)':'rgba(255,255,255,.45)';e.style.color=active||done?'#fff':'rgba(255,255,255,.75)';
+    e.textContent=done?'✓ Q'+(i+1):'Q'+(i+1);e.style.transform=active?`scale(${1.06+.03*Math.sin(t*5)})`:'scale(1)'}}
+
+function intro(T0){[...document.querySelectorAll('.sc')].forEach(e=>e.style.display='none');$('s0').style.display='block';
+  const on=T0<.15?0:T0<.5?(Math.floor(T0*28)%2?1:.2):1;background('dusk',T0,on);
+  $('title').innerHTML='';curTitle=null;$('cap').innerHTML='';curG=-2;
+  $('i_day').style.opacity=k(T0,.5,.8);$('i_day').style.letterSpacing=lerp(60,20,oc(k(T0,.5,1)))+'px';
+  [...$('i_num').children].forEach((c,i)=>{const p=k(T0,.6+i*.2,.6+i*.2+.45);c.style.opacity=p;c.style.filter=`blur(${(1-p)*30}px)`;c.style.transform=`scale(${lerp(3.2,1,oc(p))})`});
+  [...document.querySelectorAll('.iw')].forEach((w,i)=>{const p=k(T0,1.3+i*.18,1.6+i*.18);w.style.display='inline-block';w.style.opacity=p;w.style.transform=`translateY(${(1-el(p))*40}px)`});
+  const tp=k(T0,1.9,2.4);$('i_tag').style.opacity=tp;$('i_tag').style.transform=`scale(${el(tp)})`}
+
+window.renderFull=function(T0){const intr=T0<INTRO;const t=T0-INTRO;
+  if(intr)intro(T0);else{$('s0').style.display='none';const si=sceneAt(t);SC.forEach((s,i)=>$(s[0]).style.display=i==si?'block':'none');background(SC[si][2],t);FN[si](t);title(t);caps(t)}
+  ladder(t,intr);
+  $('hr').textContent=intr?'STUDY VISA':'V-VISA';
+  const sq=avatar(intr?0:t,intr);const pin=el(k(T0,.6,1.4));
+  $('av').style.transform=`translateY(${(1-pin)*700+Math.sin(T0*2.2)*6}px) rotate(${sq*-4}deg) scale(${1+sq*.06})`;
+  const lp=oc(k(T0,.1,.5));$('logoTL').style.transform=`translateX(${(1-lp)*-320}px)`;
+  if(!intr)confetti(t,59.5,2.6);else cv.clearRect(0,0,1080,1920);
+  iris(T0)};
+</script></body></html>

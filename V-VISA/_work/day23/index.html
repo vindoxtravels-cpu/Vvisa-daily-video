@@ -1,0 +1,446 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'SO';font-weight:700;src:url(fonts/sora-latin-700-normal.woff2)}
+@font-face{font-family:'SO';font-weight:800;src:url(fonts/sora-latin-800-normal.woff2)}
+@font-face{font-family:'RU';font-weight:700;src:url(fonts/rubik-latin-700-normal.woff2)}
+@font-face{font-family:'RU';font-weight:800;src:url(fonts/rubik-latin-800-normal.woff2)}
+@font-face{font-family:'RU';font-weight:900;src:url(fonts/rubik-latin-900-normal.woff2)}
+@font-face{font-family:'JB';font-weight:700;src:url(fonts/jetbrains-mono-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111419}
+body{font-family:'RU','DejaVu Sans',sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+.world{position:absolute;inset:0;overflow:hidden}
+.w-paper{background:linear-gradient(170deg,#F7F4FC 0%,#EAE4F5 55%,#DCD3EE 100%)}
+.w-pcb{background:radial-gradient(ellipse at 70% 20%,#222832 0%,#13171D 50%,#07090C 100%)}
+.w-cta{background:linear-gradient(160deg,#3BE8A6 0%,#19C37D 50%,#0B8352 100%)}
+.deco{position:absolute;inset:0}
+#nw{position:absolute;inset:0;display:none;z-index:40}
+#edge{position:absolute;inset:0;display:none;z-index:41}
+#logo{position:absolute;left:36px;top:46px;z-index:90;background:#fff;border-radius:26px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#logo img{height:64px;display:block}
+#head{position:absolute;left:0;right:0;top:190px;z-index:30;text-align:center;font-family:'SO';font-weight:800;font-size:92px;line-height:1.12}
+#scenes{position:absolute;inset:0;z-index:20}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.card{position:absolute;background:#FFFFFF;border-radius:24px;box-shadow:0 16px 36px rgba(30,20,60,.20)}
+.dcard{position:absolute;background:linear-gradient(180deg,#232A35,#171B22);border:3px solid rgba(255,176,0,.45);border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.so{font-family:'SO';font-weight:800}
+.ru{font-family:'RU';font-weight:900}
+.lbl{font-family:'JB';font-weight:700;letter-spacing:3px;font-size:26px}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;font-family:'RU';font-weight:900;border-radius:999px;padding:10px 32px;box-shadow:0 10px 22px rgba(0,0,0,.22);white-space:nowrap}
+.stamp{position:absolute;font-family:'RU';font-weight:900;border:8px solid;border-radius:14px;padding:0 24px;letter-spacing:2px;white-space:nowrap;background:rgba(255,255,255,.93)}
+#cap{position:absolute;left:40px;right:40px;top:1290px;height:250px;z-index:50;display:flex;align-items:center;justify-content:center}
+#capbox{background:#FFFFFF;border-radius:20px;padding:34px 40px 28px 62px;box-shadow:0 14px 34px rgba(10,10,30,.35);text-align:center;font-weight:800;font-size:52px;line-height:1.32;color:#14161B;max-width:1000px;position:relative}
+#capbox:before{content:'';position:absolute;left:0;top:0;bottom:0;width:22px;border-radius:20px 0 0 20px;background:repeating-linear-gradient(135deg,#FF3B4E 0 14px,#FFB000 14px 28px)}
+#capbox .ln{display:block;white-space:nowrap}
+.w{position:relative;display:inline-block;white-space:pre}
+.wi{display:inline-block;transform-origin:0% 100%}
+.hg{position:relative;display:inline-block;white-space:pre}
+.hg svg{position:absolute;left:-4px;bottom:-8px;overflow:visible}
+#capbox .dtag{position:absolute;left:36px;top:-30px;background:#14161B;color:#FFB000;font-family:'JB';font-weight:700;font-size:30px;padding:4px 18px;border-radius:10px;letter-spacing:3px;border:3px solid #FFB000}
+#av{position:absolute;right:16px;bottom:34px;width:380px;height:400px;z-index:55}
+#av img{position:absolute;bottom:0;left:50%;max-width:350px;max-height:350px;transform-origin:50% 100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.30))}
+#shield{position:absolute;left:0;bottom:0;width:380px;height:400px;display:none}
+#prog{position:absolute;left:24px;top:1600px;width:680px;height:250px;z-index:45}
+#op{position:absolute;inset:0;z-index:70}
+</style></head><body><div id="stage">
+<div class="world w-paper" id="wA"><div class="deco" id="decoA"></div></div>
+<div id="nw"><div class="world" id="nww"><div class="deco" id="nwd"></div></div></div>
+<svg id="edge" width="1080" height="1920"></svg>
+<div id="scenes"></div>
+<div id="head"></div>
+<svg id="prog" viewBox="0 0 680 250"></svg>
+<div id="cap"><div id="capbox"></div></div>
+<div id="av"><svg id="shield" viewBox="0 0 380 400"></svg></div>
+<div id="logo"><img src="logo.png"></div>
+<div id="op"></div>
+</div>
+<script src="words.js"></script>
+<script>
+const OP=3.0;
+const $=id=>document.getElementById(id);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry32(2323);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const pr=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const ei=x=>x*x*x;
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const spring=(p,z=6,f=3.2)=>p<=0?0:p>=1?1:1-Math.exp(-z*p)*Math.cos(f*Math.PI*p);
+const CHs=window.CH; const C=i=>CHs[i].ks+OP; const W=(i,k)=>CHs[i].wt[Math.min(k,CHs[i].wt.length-1)]+OP; const KE=i=>CHs[i].ke+OP;
+const VEND=KE(CHs.length-1); const DUR=Math.ceil((VEND+1.8)*30)/30; window.DUR=DUR;
+const EVT=[];const EV=(t,k)=>EVT.push([+t.toFixed(3),k]);window.EVT=EVT;
+const INK='#14161B',RED='#FF3B4E',AMB='#FFB000',GRN='#19C37D',CYAN='#4FD6FF',VIO='#6B4FD8',GRY='#7C7890',LIL='#EDE8F7';
+// ---------- worlds + deco ----------
+const WC={paper:'w-paper',pcb:'w-pcb',cta:'w-cta'};
+// circuit traces: seeded orthogonal polylines with vias
+const TRACES=[...Array(16)].map(()=>{let x=Math.round(R()*12)*90,y=Math.round(R()*21)*90;const pts=[[x,y]];let L=0;for(let k=0;k<5;k++){if(k%2===0)x+=(R()<.5?-1:1)*(2+Math.floor(R()*4))*90;else y+=(R()<.5?-1:1)*(2+Math.floor(R()*4))*90;const[px,py]=pts[pts.length-1];L+=Math.abs(x-px)+Math.abs(y-py);pts.push([x,y])}return{pts,L,v:120+R()*160,ph:R()*2000,c:R()<.75?AMB:CYAN}});
+function along(tr,d){d=((d%tr.L)+tr.L)%tr.L;for(let k=1;k<tr.pts.length;k++){const[a,b]=tr.pts[k-1],[c,e]=tr.pts[k];const s=Math.abs(c-a)+Math.abs(e-b);if(d<=s){const f=s?d/s:0;return[a+(c-a)*f,b+(e-b)*f]}d-=s}return tr.pts[tr.pts.length-1]}
+const CHIPS=[...Array(5)].map(()=>({x:80+R()*900,y:150+R()*1650,w:90+R()*80,h:60+R()*50}));
+const WAVES=[...Array(26)].map((_,k)=>({y:k*76+20,a:6+R()*6,f:.010+R()*.006,v:(k%2?1:-1)*(20+R()*25)}));
+const MICRO=[...Array(12)].map(()=>({x:R()*1080,y:R()*1920,v:10+R()*14,s:.7+R()*.5,r:-12+R()*24}));
+const HEXR=[...Array(6)].map((_,k)=>k);
+const SHLD=[...Array(10)].map(()=>({x:R()*1080,y:R()*1920,s:.5+R()*.7,v:40+R()*50,ph:R()*6}));
+function hexPath(cx,cy,r){let d='';for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);d+=(k?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}return d+'Z'}
+function deco(w,t){let s='<svg width="1080" height="1920" style="position:absolute;inset:0">';
+ if(w==='pcb'){
+  s+='<g fill="rgba(255,176,0,.07)">';for(let x=45;x<1080;x+=90)for(let y=45;y<1920;y+=90)s+=`<circle cx="${x}" cy="${y}" r="3"/>`;s+='</g>';
+  for(const c of CHIPS){s+=`<rect x="${c.x.toFixed(0)}" y="${c.y.toFixed(0)}" width="${c.w.toFixed(0)}" height="${c.h.toFixed(0)}" rx="6" fill="rgba(255,255,255,.035)" stroke="rgba(255,176,0,.16)" stroke-width="3"/>`;for(let k=1;k<5;k++){const xx=c.x+k*c.w/5;s+=`<line x1="${xx.toFixed(0)}" y1="${(c.y-12).toFixed(0)}" x2="${xx.toFixed(0)}" y2="${c.y.toFixed(0)}" stroke="rgba(255,176,0,.18)" stroke-width="4"/><line x1="${xx.toFixed(0)}" y1="${(c.y+c.h).toFixed(0)}" x2="${xx.toFixed(0)}" y2="${(c.y+c.h+12).toFixed(0)}" stroke="rgba(255,176,0,.18)" stroke-width="4"/>`}}
+  for(const tr of TRACES){s+=`<polyline points="${tr.pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${tr.c}" stroke-opacity=".16" stroke-width="5" stroke-linejoin="round"/>`;const[a,b]=tr.pts[0],[c,e]=tr.pts[tr.pts.length-1];s+=`<circle cx="${a}" cy="${b}" r="9" fill="none" stroke="${tr.c}" stroke-opacity=".3" stroke-width="4"/><circle cx="${c}" cy="${e}" r="9" fill="none" stroke="${tr.c}" stroke-opacity=".3" stroke-width="4"/>`;
+   const[px,py]=along(tr,tr.ph+t*tr.v);s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="16" fill="${tr.c}" opacity=".18"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="${tr.c}" opacity=".85"/>`}
+ }else if(w==='paper'){
+  WAVES.forEach((wv,k)=>{let d='';for(let x=-40;x<=1120;x+=20){const y=wv.y+wv.a*Math.sin((x+t*wv.v)*wv.f*6.28/6);d+=(x<0?'M':'L')+x+' '+y.toFixed(1)}s+=`<path d="${d}" fill="none" stroke="${k%3?VIO:CYAN}" stroke-opacity=".10" stroke-width="2"/>`});
+  for(const m of MICRO){const y=((m.y-t*m.v)%2000+2000)%2000-40;s+=`<text x="${m.x.toFixed(0)}" y="${y.toFixed(0)}" transform="rotate(${m.r.toFixed(1)} ${m.x.toFixed(0)} ${y.toFixed(0)})" font-family="JB" font-weight="700" font-size="${(22*m.s).toFixed(0)}" fill="${VIO}" opacity=".13" letter-spacing="4">VERIFY • VERIFY</text>`}
+  // holographic foil seal, slowly rotating
+  const rot=t*14;s+=`<defs><linearGradient id="holo" gradientTransform="rotate(${(rot*2%360).toFixed(1)} .5 .5)"><stop offset="0" stop-color="#FF8FD8"/><stop offset=".25" stop-color="#8FD8FF"/><stop offset=".5" stop-color="#B8FF8F"/><stop offset=".75" stop-color="#FFE38F"/><stop offset="1" stop-color="#FF8FD8"/></linearGradient></defs>`;
+  s+=`<g transform="translate(900 1520) rotate(${rot.toFixed(1)})" opacity=".30"><circle r="190" fill="url(#holo)"/>`;for(let k=0;k<24;k++){const a=k*15*Math.PI/180;s+=`<line x1="${(Math.cos(a)*120).toFixed(1)}" y1="${(Math.sin(a)*120).toFixed(1)}" x2="${(Math.cos(a)*180).toFixed(1)}" y2="${(Math.sin(a)*180).toFixed(1)}" stroke="#fff" stroke-width="6"/>`}s+=`<circle r="110" fill="none" stroke="#fff" stroke-width="8"/></g>`;
+ }else{
+  for(let k=0;k<5;k++){const r=((t*130+k*170)%850);s+=`<path d="${hexPath(540,820,r)}" fill="none" stroke="#fff" stroke-opacity="${(.25*(1-r/850)).toFixed(3)}" stroke-width="10"/>`}
+  for(const b of SHLD){const y=((b.y-t*b.v)%2050+2050)%2050-60,x=b.x+Math.sin(t*.9+b.ph)*26;s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.sin(t+b.ph)*14).toFixed(1)}) scale(${b.s.toFixed(2)})" opacity=".35"><path d="M0 -50 L42 -36 V0 C42 28 22 46 0 54 C-22 46 -42 28 -42 0 V-36Z" fill="none" stroke="#fff" stroke-width="6"/><path d="M-16 2 L-4 14 L18 -10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`}
+ }
+ return s+'</svg>'}
+function setWorld(el,w){el.className='world '+WC[w]}
+// ---------- motion helpers (day 23 set) ----------
+// SLINGSHOT: pulls back a little the opposite way, then fires in from off-side with stretch + overshoot
+function sling(el,t,a,d=.7,dir=1,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=1;let x,sx=1;
+ if(p<.22){const q=p/.22;x=dir*(-900-40*Math.sin(q*Math.PI/2));el.style.opacity=0;}
+ else{const q=(p-.22)/.78;x=dir*-900*(1-spring(q,5.2,2.6));sx=1+.25*Math.max(0,1-q*3)}
+ el.style.transformOrigin=dir>0?'100% 50%':'0% 50%';el.style.transform=`translateX(${x.toFixed(1)}px) rotate(${rot}deg) scaleX(${sx.toFixed(3)})`}
+// TILE-ASSEMBLE: revealed in a 5x5 grid of squares that pop in a seeded order
+const TORD=(()=>{const r=mulberry32(5);const a=[...Array(25).keys()];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})();
+function tiles(el,t,a,d=.6,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=1;el.style.transform=`rotate(${rot}deg)`;if(p>=1){el.style.clipPath='none';return}
+ const w=el.offsetWidth,h=el.offsetHeight,cw=w/5,ch=h/5;let dd='';TORD.forEach((ix,o)=>{const q=cl(p*1.6-o/25*.9);if(q<=0)return;const s=eb(cl(q*1.4));const cx=(ix%5+.5)*cw,cy=(Math.floor(ix/5)+.5)*ch,hw=cw/2*s+1,hh=ch/2*s+1;dd+=`M${(cx-hw).toFixed(1)} ${(cy-hh).toFixed(1)}H${(cx+hw).toFixed(1)}V${(cy+hh).toFixed(1)}H${(cx-hw).toFixed(1)}Z`});
+ el.style.clipPath=dd?`path('${dd}')`:'inset(50%)'}
+// CARD-LIFT: rises off a flat table (rotateX from lying down) while its shadow grows
+function lift3d(el,t,a,d=.75,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=cl(p*4);const q=spring(p,5,2.2);
+ el.style.transformOrigin='50% 100%';el.style.transform=`perspective(1200px) rotateX(${(78*(1-q)).toFixed(2)}deg) rotate(${rot}deg)`}
+// SEAL-PRESS: stamp slams down with a holographic shimmer sweep
+function press(el,t,a,d=.45,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=cl(p*3);const s=1+1.2*(1-eo(p))-.06*Math.sin(Math.PI*cl((p-.6)/.4));el.style.transform=`rotate(${rot}deg) scale(${s.toFixed(3)})`}
+const TICK=(c=GRN,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${c}"/><path d="M17 33 L28 44 L48 22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CROSS=(c=RED,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${c}"/><path d="M20 20 L44 44 M44 20 L20 44" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`;
+const FLAG=(c=RED,s=80)=>`<svg width="${s}" height="${s}" viewBox="0 0 80 80"><rect x="12" y="6" width="7" height="70" rx="3" fill="${INK}"/><path d="M19 8 C34 2 46 16 66 8 V40 C46 48 34 34 19 40Z" fill="${c}"/></svg>`;
+const ICON={
+ bank:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M8 40 L55 12 L102 40Z" fill="${c}"/><rect x="14" y="44" width="82" height="8" fill="${c}"/>${[22,42,62,80].map(x=>`<rect x="${x}" y="56" width="10" height="34" fill="${c}"/>`).join('')}<rect x="10" y="92" width="90" height="10" rx="2" fill="${c}"/></svg>`,
+ shield:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M55 8 L94 22 V52 C94 76 76 94 55 102 C34 94 16 76 16 52 V22Z" fill="${c}"/><path d="M36 54 L50 68 L76 40" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ mail:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><rect x="10" y="24" width="90" height="64" rx="10" fill="${c}"/><path d="M14 30 L55 62 L96 30" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>`,
+ globe:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><circle cx="55" cy="55" r="42" fill="none" stroke="${c}" stroke-width="8"/><ellipse cx="55" cy="55" rx="18" ry="42" fill="none" stroke="${c}" stroke-width="6"/><path d="M15 42 H95 M15 68 H95" stroke="${c}" stroke-width="6"/></svg>`,
+ lens:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><circle cx="46" cy="46" r="30" fill="rgba(255,255,255,.35)" stroke="${c}" stroke-width="10"/><path d="M68 68 L98 98" stroke="${c}" stroke-width="14" stroke-linecap="round"/></svg>`,
+ clock:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><circle cx="55" cy="58" r="40" fill="none" stroke="${c}" stroke-width="9"/><path d="M55 34 V58 L72 68" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><rect x="45" y="6" width="20" height="10" rx="4" fill="${c}"/></svg>`,
+ doc:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M22 8 H70 L90 28 V102 H22Z" fill="#fff" stroke="${c}" stroke-width="7" stroke-linejoin="round"/><path d="M70 8 V28 H90" fill="none" stroke="${c}" stroke-width="7"/>${[44,58,72,86].map(y=>`<rect x="34" y="${y}" width="44" height="6" rx="3" fill="${c}" opacity=".5"/>`).join('')}</svg>`,
+ pen:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M20 90 L30 62 L80 12 L98 30 L48 80Z" fill="${c}"/><path d="M20 90 L30 62 L48 80Z" fill="#F3D9A6"/></svg>`
+};
+// ---------- scenes ----------
+const SC=[];
+function scene(t0,world,head,html,upd){const d=document.createElement('div');d.className='scene';d.innerHTML=html;$('scenes').appendChild(d);const o={t0,world,head,el:d,upd,q:s=>d.querySelector(s),qa:s=>d.querySelectorAll(s)};SC.push(o);return o}
+
+// S1 hook (paper): three "too good" ads, then SCAM alarm
+const S1=C(0)-.05;
+scene(S1,'paper',[['Too good ',INK],['to be true?',RED]],`
+<div class="card" id="a1" style="left:60px;top:390px;width:470px;height:360px;padding:26px;background:linear-gradient(160deg,#FFF3B8,#FFD84D);border:5px solid ${INK}">
+ <div class="lbl" style="color:${INK}">LIMITED OFFER!!</div>
+ <div class="ru" style="font-size:82px;color:${RED};line-height:1;margin-top:18px">100%</div>
+ <div class="ru" style="font-size:44px;color:${INK};line-height:1.05">VISA<br>GUARANTEED</div>
+ <div class="abs" style="right:20px;bottom:18px">${ICON.shield(GRN,96)}</div></div>
+<div class="card" id="a2" style="left:560px;top:420px;width:460px;height:330px;padding:26px;background:${INK};border:5px solid ${VIO}">
+ <div class="lbl" style="color:${CYAN}">PSST… DM ME</div>
+ <div style="font-size:120px;line-height:1.1;margin-top:6px">🔑</div>
+ <div class="ru" style="font-size:52px;color:#fff;line-height:1.05">SECRET<br>SHORTCUT</div></div>
+<div class="card" id="a3" style="left:120px;top:790px;width:840px;height:300px;padding:26px 34px;border:5px solid ${RED}">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div class="ru" style="font-size:62px;color:${RED}">PAY TODAY!</div><div class="lbl" style="font-size:30px;color:${GRY}">ONLY 2 SEATS LEFT</div></div>
+ <div style="display:flex;gap:20px;margin-top:24px;align-items:center">${ICON.clock(RED,110)}<div id="cd" class="so" style="font-size:110px;color:${INK};letter-spacing:4px">00:59:59</div></div></div>
+<div class="stamp" id="scam" style="left:250px;top:620px;color:${RED};border-color:${RED};font-size:150px;transform:rotate(-8deg)">SCAM</div>`,(t,s)=>{
+ tiles(s.q('#a1'),t,S1+.1,.6,-3);
+ sling(s.q('#a2'),t,W(0,3)-.3,.75,1,3);
+ lift3d(s.q('#a3'),t,W(0,6)-.25,.75);
+ const sec=Math.max(0,3599-Math.floor(Math.max(0,t-W(0,6))*7));s.q('#cd').textContent=`00:${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+ s.q('#cd').style.color=Math.floor(t*4)%2?RED:INK;
+ press(s.q('#scam'),t,W(0,17)-.15,.45,-8);
+});
+EV(S1+.1,'pop');EV(W(0,3)-.3,'whoosh');EV(W(0,6)-.25,'card');for(let k=0;k<6;k++)EV(W(0,7)+k*.35,'tick');EV(W(0,17)-.15,'stamp');
+
+// S2 four red flags (pcb): scanner sweeps over 4 flag tiles
+const S2=C(1)-.3;
+const FL=[['GUARANTEE','🛡️'],['FAKE DOCS','📄'],['WRONG ACCOUNT','💸'],['PRESSURE','⏰']];
+scene(S2,'pcb',[['4 ',AMB],['red flags','#fff']],`
+<div class="dcard" id="sd" style="left:70px;top:390px;width:940px;height:780px;padding:26px 34px">
+ <div style="display:flex;justify-content:space-between"><div class="lbl" style="color:${AMB}">SCAM DETECTOR · v23</div><div class="lbl" id="scn" style="color:${CYAN}">SCANNING…</div></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px">${FL.map(([n,e],k)=>`<div class="ft" style="height:300px;border-radius:22px;background:rgba(255,255,255,.06);border:4px solid rgba(255,59,78,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative"><div class="so" style="position:absolute;left:20px;top:12px;font-size:44px;color:${RED}">${k+1}</div>${FLAG(RED,110)}<div class="ru" style="font-size:${n.length>10?36:44}px;color:#fff">${n}</div></div>`).join('')}</div>
+ <div id="bar" class="abs" style="left:20px;width:900px;height:8px;border-radius:4px;background:${CYAN};box-shadow:0 0 30px 8px rgba(79,214,255,.6)"></div></div>`,(t,s)=>{
+ lift3d(s.q('#sd'),t,S2+.15,.7);
+ s.qa('.ft').forEach((e,k)=>tiles(e,t,W(1,2)-.2+k*.22,.55));
+ const bp=pr(t,W(1,2)-.2,2.2);const b=s.q('#bar');b.style.opacity=bp>0&&bp<1?1:0;b.style.top=(100+640*Math.sin(bp*Math.PI)).toFixed(1)+'px';
+ s.q('#scn').textContent=t>W(1,6)?'4 FLAGS FOUND':'SCANNING…';s.q('#scn').style.color=t>W(1,6)?RED:CYAN;
+});
+EV(S2+.15,'card');FL.forEach((_,k)=>EV(W(1,2)-.2+k*.22,'pop'));EV(W(1,2)-.2,'whoosh');EV(W(1,6),'ding');
+
+// S3 flag 1 guarantee (paper)
+const S3=C(2)-.3;
+scene(S3,'paper',[['Flag 1 · ',RED],['Guarantee',INK]],`
+<div class="card" id="fy" style="left:70px;top:390px;width:440px;height:420px;padding:24px;background:linear-gradient(160deg,#FFF3B8,#FFD84D);border:5px solid ${INK}">
+ <div class="lbl" style="color:${INK}">AGENT FLYER</div>
+ <div class="ru" style="font-size:56px;color:${RED};line-height:1.05;margin-top:22px">VISA<br>100%<br>GUARANTEED</div>
+ <svg id="xx" class="abs" style="left:0;top:0" width="440" height="420"></svg></div>
+<div class="card" id="wd" style="left:540px;top:390px;width:470px;height:420px;padding:24px 28px">
+ <div class="lbl" style="color:${GRY}">WHO DECIDES?</div>
+ ${[['AGENT',0],['FRIEND',0],['RELATIVE ABROAD',0]].map(([n])=>`<div class="wr" style="display:flex;align-items:center;justify-content:space-between;margin-top:26px;height:70px;padding:0 10px;border-radius:14px;background:${LIL}"><div class="ru" style="font-size:${n.length>8?32:42}px;color:${INK}">${n}</div>${CROSS(RED,52)}</div>`).join('')}</div>
+<div class="card" id="em" style="left:70px;top:850px;width:940px;height:330px;padding:26px 34px;border:6px solid ${GRN};display:flex;align-items:center;gap:30px">
+ ${ICON.shield(GRN,180)}<div><div class="lbl" style="color:${GRN}">THE ONLY ONES WHO DECIDE</div><div class="ru" style="font-size:58px;color:${INK};line-height:1.1;margin-top:10px">Embassy /<br>Immigration officers</div></div></div>`,(t,s)=>{
+ sling(s.q('#fy'),t,S3+.1,.75,1,-3);
+ const xp=pr(t,W(2,6)-.1,.45),xq=pr(t,W(2,6)+.15,.45);s.q('#xx').innerHTML=`<path d="M30 30 L410 390" stroke="${RED}" stroke-width="22" stroke-linecap="round" stroke-dasharray="560" stroke-dashoffset="${(560*(1-eo(xp))).toFixed(1)}"/><path d="M410 30 L30 390" stroke="${RED}" stroke-width="22" stroke-linecap="round" stroke-dasharray="560" stroke-dashoffset="${(560*(1-eo(xq))).toFixed(1)}"/>`;
+ tiles(s.q('#wd'),t,W(2,7)-.2,.55);
+ s.qa('.wr').forEach((e,k)=>{const a=W(2,8)+k*.25;e.style.opacity=t>=a?1:0;e.style.transform=`translateX(${(40*(1-spring(pr(t,a,.5),6,3))).toFixed(1)}px)`});
+ lift3d(s.q('#em'),t,W(2,12)-.3,.75);
+});
+EV(S3+.1,'whoosh');EV(W(2,6)-.1,'stamp');EV(W(2,7)-.2,'pop');[0,1,2].forEach(k=>EV(W(2,8)+k*.25,'tick'));EV(W(2,12)-.3,'card');EV(W(2,15),'ding');
+
+// S4 flag 2 fake docs (pcb)
+const S4=C(3)-.3;
+scene(S4,'pcb',[['Flag 2 · ',RED],['Fake documents','#fff']],`
+<div class="card" id="bs" style="left:70px;top:390px;width:450px;height:470px;padding:24px 28px">
+ <div style="display:flex;align-items:center;gap:14px">${ICON.bank(INK,70)}<div class="lbl" style="color:${GRY};font-size:22px">BANK STATEMENT</div></div>
+ ${['01/05','01/06','01/07'].map(d=>`<div style="display:flex;justify-content:space-between;margin-top:22px"><div class="lbl" style="color:${GRY};font-size:24px">${d}</div><div style="width:200px;height:14px;border-radius:7px;background:#E4E0EE;margin-top:8px"></div></div>`).join('')}
+ <div style="margin-top:26px;height:5px;background:${INK}"></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><div class="ru" style="font-size:30px;color:${INK}">BALANCE</div><div id="bal" class="so" style="font-size:36px;color:${INK};white-space:nowrap">₹ 2,140</div></div>
+ <div class="chip" id="ed" style="left:250px;top:396px;background:${RED};color:#fff;font-size:30px;padding:4px 20px;transform:rotate(-4deg)">EDITED</div></div>
+<div class="card" id="ol" style="left:560px;top:390px;width:450px;height:470px;padding:24px 28px">
+ <div class="lbl" style="color:${GRY};font-size:22px">OFFER LETTER</div>
+ <div class="so" style="font-size:40px;color:${INK};margin-top:14px;line-height:1.1">"University<br>of Somewhere"</div>
+ ${[0,1,2,3].map(k=>`<div style="height:12px;border-radius:6px;background:#E4E0EE;margin-top:20px;width:${[360,330,370,250][k]}px"></div>`).join('')}
+ <div class="chip" id="tag" style="left:150px;top:350px;background:${AMB};color:${INK};font-size:34px;padding:6px 24px;transform:rotate(6deg)">🏷 BOUGHT · ₹₹₹</div></div>
+<div class="stamp" id="rf" style="left:110px;top:910px;color:${RED};border-color:${RED};font-size:78px;transform:rotate(-5deg)">REFUSED</div>
+<div class="dcard" id="ban" style="left:560px;top:900px;width:450px;height:280px;padding:22px 26px;border-color:${RED}">
+ <div class="lbl" style="color:${RED}">IN SOME COUNTRIES</div>
+ <div style="display:flex;align-items:center;gap:18px;margin-top:14px"><svg width="120" height="140" viewBox="0 0 120 140"><path d="M28 60 V40 C28 10 92 10 92 40 V60" fill="none" stroke="${RED}" stroke-width="12"/><rect x="12" y="60" width="96" height="74" rx="12" fill="${RED}"/><circle cx="60" cy="94" r="10" fill="#fff"/></svg><div class="ru" style="font-size:56px;color:#fff;line-height:1.05">BANNED<br><span style="color:${AMB}">FOR YEARS</span></div></div></div>`,(t,s)=>{
+ sling(s.q('#bs'),t,S4+.1,.75,1);
+ const ep=pr(t,W(3,6),1.0);const v=ep<=0?2140:ep>=1?4850000:Math.floor(2140+mulberry32(Math.floor(t*30))()*4850000);s.q('#bal').textContent='₹ '+v.toLocaleString('en-IN');s.q('#bal').style.color=ep>0&&ep<1?RED:INK;
+ press(s.q('#ed'),t,W(3,8),.45,-4);
+ sling(s.q('#ol'),t,W(3,10)-.4,.75,-1);press(s.q('#tag'),t,W(3,12),.45,6);
+ press(s.q('#rf'),t,W(3,17)-.1,.45,-5);
+ lift3d(s.q('#ban'),t,W(3,22)-.3,.75);
+});
+EV(S4+.1,'whoosh');for(let k=0;k<6;k++)EV(W(3,6)+k*.16,'tick');EV(W(3,8),'stamp');EV(W(3,10)-.4,'whoosh');EV(W(3,12),'coin');EV(W(3,17)-.1,'stamp');EV(W(3,22)-.3,'card');
+
+// S5 flag 3 wrong account (paper): two payment routes
+const S5=C(4)-.3;
+scene(S5,'paper',[['Flag 3 · ',RED],['Wrong account',INK]],`
+<div class="card" id="ok" style="left:60px;top:390px;width:470px;height:600px;padding:24px 28px;border-top:16px solid ${GRN}">
+ <div class="lbl" style="color:${GRN}">OFFICIAL ROUTE</div>
+ <div style="display:flex;flex-direction:column;gap:18px;margin-top:22px">
+  <div class="rt" style="display:flex;align-items:center;gap:16px;height:96px;border-radius:16px;background:#E8F8F0;padding:0 16px">${ICON.globe(GRN,72)}<div class="ru" style="font-size:36px;color:${INK};line-height:1.05">Official visa<br>website</div></div>
+  <div class="lbl" style="text-align:center;color:${GRY}">OR</div>
+  <div class="rt" style="display:flex;align-items:center;gap:16px;height:96px;border-radius:16px;background:#E8F8F0;padding:0 16px">${ICON.bank(GRN,72)}<div class="ru" style="font-size:36px;color:${INK};line-height:1.05">Visa<br>centre</div></div></div>
+ <div id="rc" class="abs" style="left:60px;top:440px;width:350px;height:130px;background:#fff;border:4px dashed ${GRN};border-radius:12px;display:flex;align-items:center;justify-content:center;gap:14px">${TICK(GRN,60)}<div class="ru" style="font-size:44px;color:${GRN}">RECEIPT</div></div></div>
+<div class="card" id="bad" style="left:560px;top:390px;width:460px;height:600px;padding:24px 28px;border-top:16px solid ${RED}">
+ <div class="lbl" style="color:${RED}">NEVER</div>
+ <div style="margin-top:22px;border-radius:18px;background:${INK};padding:22px;color:#fff">
+  <div class="lbl" style="color:${AMB};font-size:22px">PAY TO</div>
+  <div class="so" style="font-size:38px;margin-top:8px">Mr. R. Kumar</div>
+  <div class="lbl" style="color:rgba(255,255,255,.6);font-size:22px;margin-top:6px">personal a/c ••••4821</div>
+  <div class="ru" style="font-size:46px;color:${AMB};margin-top:16px">"Visa fee" ₹₹₹</div></div>
+ <div class="chip" id="nr" style="left:60px;top:400px;background:${LIL};color:${INK};font-size:34px;box-shadow:none">✗ no receipt</div>
+ <svg id="xb" class="abs" style="left:0;top:0" width="460" height="600"></svg></div>
+<div class="stamp" id="pa" style="left:90px;top:1050px;color:${RED};border-color:${RED};font-size:52px;transform:rotate(-4deg)">PERSONAL ACCOUNT = RED FLAG</div>`,(t,s)=>{
+ lift3d(s.q('#ok'),t,S5+.1,.7);
+ s.qa('.rt').forEach((e,k)=>tiles(e,t,[W(4,13),W(4,17)][k]-.25,.5));
+ sling(s.q('#rc'),t,W(4,21)-.2,.7,-1);
+ sling(s.q('#bad'),t,W(4,22)-.5,.75,1);
+ press(s.q('#nr'),t,W(4,23)+.2,.45,-3);
+ const xp=pr(t,W(4,23)+.1,.5);s.q('#xb').innerHTML=xp>0?`<path d="M40 120 L420 560 M420 120 L40 560" stroke="${RED}" stroke-width="18" stroke-linecap="round" stroke-dasharray="590" stroke-dashoffset="${(590*(1-eo(xp))).toFixed(1)}" opacity=".85"/>`:'';
+ press(s.q('#pa'),t,W(4,24)-.1,.45,-4);
+});
+EV(S5+.1,'card');EV(W(4,13)-.25,'pop');EV(W(4,17)-.25,'pop');EV(W(4,21)-.2,'ding');EV(W(4,22)-.5,'whoosh');EV(W(4,23)+.2,'pop');EV(W(4,23)+.1,'whoosh');EV(W(4,24)-.1,'stamp');
+// the stamp sits lower: clamp to fit (left adjusted later)
+
+// S6 flag 4 pressure (pcb)
+const S6=C(5)-.3;
+scene(S6,'pcb',[['Flag 4 · ',RED],['Pressure','#fff']],`
+<div class="card" id="ch" style="left:70px;top:390px;width:560px;height:300px;padding:20px 24px;background:#E7FFDB">
+ <div class="lbl" style="color:#2A7A2A;font-size:22px">"Admissions Agent" · online</div>
+ <div style="margin-top:14px;background:#fff;border-radius:20px 20px 20px 6px;padding:16px 20px;font-weight:800;font-size:36px;color:${INK}">Only 2 seats left!! 🔥<br>Pay TODAY or lose it 😱</div>
+ <div id="tm" class="ru abs" style="right:20px;bottom:16px;font-size:30px;color:${RED}"></div></div>
+<div class="abs" id="clk" style="left:690px;top:400px">${ICON.clock(RED,280)}</div>
+<div class="card" id="dl" style="left:70px;top:730px;width:440px;height:440px;padding:24px 26px">
+ <div class="lbl" style="color:${GRY};font-size:22px">YOUR OFFER LETTER</div>
+ ${[0,1,2].map(k=>`<div style="height:12px;border-radius:6px;background:#E4E0EE;margin-top:20px;width:${[360,330,300][k]}px"></div>`).join('')}
+ <div id="dh" style="position:relative;margin-top:28px;padding:10px 14px;border-radius:12px"><div id="hl" class="abs" style="left:0;top:0;bottom:0;width:0;border-radius:12px;background:rgba(25,195,125,.28)"></div><div class="ru" style="position:relative;font-size:38px;color:${INK}">Accept by: <span style="color:${GRN}">dd/mm</span></div></div>
+ <div class="chip" id="rd" style="left:60px;top:340px;background:${GRN};color:#fff;font-size:34px">✓ REAL DEADLINE</div></div>
+<div class="card" id="ml" style="left:540px;top:730px;width:470px;height:440px;padding:24px 26px">
+ <div style="display:flex;align-items:center;gap:14px">${ICON.mail(VIO,70)}<div class="lbl" style="color:${GRY};font-size:22px">INBOX</div></div>
+ <div class="lbl" style="font-size:22px;color:${GRY};margin-top:20px">FROM</div>
+ <div class="so" id="frm" style="font-size:29px;color:${INK};margin-top:6px;padding:6px 8px;border-radius:10px">visa.office.help<br>@gmail.com</div>
+ <div class="ru" style="font-size:34px;color:${INK};margin-top:18px">"Pay visa fee here…"</div>
+ <div class="chip" id="fe" style="left:70px;top:350px;background:${RED};color:#fff;font-size:34px">⚑ FREE EMAIL</div></div>`,(t,s)=>{
+ sling(s.q('#ch'),t,S6+.1,.7,1);
+ const tk=Math.max(0,59-Math.floor(Math.max(0,t-S6)*3));s.q('#tm').textContent=`⏱ 00:${String(tk).padStart(2,'0')}`;
+ const cp=pr(t,W(5,4)-.2,.6);const ck=s.q('#clk');ck.style.opacity=cp>0?1:0;ck.style.transform=`scale(${(spring(cp,5,3)).toFixed(3)}) rotate(${(cp>0?6*Math.sin(t*28)*(t<W(5,9)?1:0):0).toFixed(2)}deg)`;
+ lift3d(s.q('#dl'),t,W(5,10)-.3,.7);s.q('#hl').style.width=(100*eo(pr(t,W(5,12),.5))).toFixed(1)+'%';press(s.q('#rd'),t,W(5,14),.45,-3);
+ tiles(s.q('#ml'),t,W(5,17)-.2,.55);
+ const fp=t>=W(5,23);s.q('#frm').style.background=fp?'rgba(255,59,78,.18)':'transparent';s.q('#frm').style.color=fp?RED:INK;
+ press(s.q('#fe'),t,W(5,24),.45,-4);
+});
+EV(S6+.1,'whoosh');EV(W(5,4)-.2,'pop');for(let k=0;k<5;k++)EV(W(5,4)+k*.3,'tick');EV(W(5,10)-.3,'card');EV(W(5,14),'ding');EV(W(5,17)-.2,'pop');EV(W(5,24),'stamp');
+
+// S7 check before you pay (paper)
+const S7=C(6)-.3;
+const CHK=[['Confirm your offer','directly with the university','mail'],['Agent listed as a partner','on the university\'s own website','lens'],['Fees on the official','visa website','globe']];
+scene(S7,'paper',[['Check ',INK],['before you pay',GRN]],`
+<div class="card" id="cb" style="left:70px;top:390px;width:940px;height:740px;padding:26px 34px;border-left:20px solid ${GRN}">
+ <div class="lbl" style="color:${GRY}">BEFORE YOU PAY ANYONE</div>
+ ${CHK.map(([a,b,ic],k)=>`<div class="ck" style="display:flex;align-items:center;gap:24px;margin-top:30px;height:180px;border-radius:20px;background:${LIL};padding:0 24px">${ICON[ic](VIO,96)}<div style="flex:1"><div class="ru" style="font-size:44px;color:${INK};line-height:1.1">${a}</div><div class="ru" style="font-size:32px;color:${GRY};font-weight:800;margin-top:6px">${b}</div></div><div class="bx" style="width:76px;height:76px;border-radius:18px;border:6px solid ${GRY};display:flex;align-items:center;justify-content:center"></div></div>`).join('')}</div>
+<div class="abs" id="seal" style="left:790px;top:1050px;width:240px;height:240px"><svg width="240" height="240" viewBox="-120 -120 240 240"><defs><linearGradient id="hs" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FF8FD8"/><stop offset=".33" stop-color="#8FD8FF"/><stop offset=".66" stop-color="#B8FF8F"/><stop offset="1" stop-color="#FFE38F"/></linearGradient></defs><circle r="112" fill="url(#hs)" stroke="#fff" stroke-width="8"/><circle r="88" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 8"/><text y="-8" text-anchor="middle" font-family="RU" font-weight="900" font-size="40" fill="${INK}">VERIFIED</text><text y="38" text-anchor="middle" font-size="44">✓</text></svg></div>`,(t,s)=>{
+ lift3d(s.q('#cb'),t,S7+.1,.7);
+ const at=[W(6,4),W(6,11),W(6,20)];
+ s.qa('.ck').forEach((e,k)=>{sling(e,t,at[k]-.6,.7,k%2?-1:1);const b=e.querySelector('.bx');const tt=at[k]+.5;const on=t>=tt;b.style.borderColor=on?GRN:GRY;b.style.background=on?GRN:'transparent';b.innerHTML=on?`<svg width="56" height="56" viewBox="0 0 64 64" style="transform:scale(${spring(pr(t,tt,.5),6,3).toFixed(2)})"><path d="M14 33 L27 46 L50 20" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`:''});
+ const sp=pr(t,W(6,27)-.1,.6);const se=s.q('#seal');se.style.opacity=sp>0?1:0;se.style.transform=`scale(${(sp>0?1+1.2*(1-eo(sp)):0).toFixed(3)}) rotate(${(-20+20*eo(sp)+t*8).toFixed(1)}deg)`;
+});
+EV(S7+.1,'card');[W(6,4),W(6,11),W(6,20)].forEach(a=>{EV(a-.6,'whoosh');EV(a+.5,'tick')});EV(W(6,27)-.1,'stamp');
+
+// S8 responsibility (pcb): application form, filled by someone else, signed by YOU
+const S8=C(7)-.3;
+scene(S8,'pcb',[['Your ',AMB],['application','#fff']],`
+<div class="card" id="af" style="left:110px;top:390px;width:860px;height:640px;padding:28px 36px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="color:${GRY}">VISA APPLICATION FORM</div>${ICON.doc(VIO,64)}</div>
+ ${['FULL NAME','PASSPORT NO.','FUNDS','STUDY PLAN'].map(n=>`<div style="display:flex;align-items:center;gap:20px;margin-top:22px"><div class="lbl" style="width:250px;color:${GRY};font-size:24px">${n}</div><div class="fl" style="flex:1;height:44px;border-radius:10px;background:${LIL};overflow:hidden"><div class="ff" style="height:100%;width:0;background:rgba(107,79,216,.35)"></div></div></div>`).join('')}
+ <div style="margin-top:44px;display:flex;align-items:flex-end;gap:20px"><div class="lbl" style="width:250px;color:${GRY};font-size:24px">SIGNED BY</div><div style="flex:1;border-bottom:4px solid ${INK};height:90px;position:relative"><svg id="sig" width="420" height="90" viewBox="0 0 420 90" class="abs" style="left:20px;top:0"></svg></div></div>
+ <div class="chip" id="by" style="left:250px;top:-30px;background:${AMB};color:${INK};font-size:30px;padding:6px 24px">filled by: someone else</div></div>
+<div class="chip" id="yr" style="left:95px;top:1080px;background:${RED};color:#fff;font-size:44px;padding:14px 36px">YOUR NAME = YOUR RESPONSIBILITY</div>`,(t,s)=>{
+ lift3d(s.q('#af'),t,S8+.1,.7);
+ s.qa('.ff').forEach((f,k)=>{f.style.width=(100*eo(pr(t,W(7,5)+k*.28,.5))).toFixed(1)+'%'});
+ sling(s.q('#by'),t,W(7,10)-.2,.65,-1,3);
+ const sp=pr(t,W(7,2)-.1,1.1);const L=900;s.q('#sig').innerHTML=sp>0?`<path d="M6 60 C30 10 50 10 44 60 C40 80 70 30 90 40 C110 50 100 72 130 50 C150 36 160 30 170 58 C180 80 200 20 230 34 C260 48 250 70 290 50 C320 36 350 44 410 30" fill="none" stroke="${VIO}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${(L*(1-eio(sp))).toFixed(1)}"/>`:'';
+ tiles(s.q('#yr'),t,W(7,3),.6);
+});
+EV(S8+.1,'card');EV(W(7,2)-.1,'whoosh');EV(W(7,3),'pop');for(let k=0;k<4;k++)EV(W(7,5)+k*.28,'tick');EV(W(7,10)-.2,'pop');
+
+// S9 CTA (cta)
+const S9=C(8)-.3;
+scene(S9,'cta',[['Stay ','#fff'],['scam-safe',INK]],`
+<div class="card" id="phn" style="left:290px;top:380px;width:500px;height:720px;border-radius:60px;background:${INK};padding:26px">
+ <div style="position:absolute;inset:0;margin:26px;border-radius:40px;background:#F2FFF8;overflow:hidden">
+  <div style="height:120px;background:#fff;display:flex;align-items:center;gap:16px;padding:0 26px;border-bottom:3px solid #D5F3E4"><div style="width:74px;height:74px;border-radius:37px;background:#fff;border:4px solid ${GRN};display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="logo.png" style="width:62px"></div><div class="ru" style="font-size:38px;color:${INK}">V-Visa</div></div>
+  <div id="b1" class="abs" style="left:26px;top:160px;background:#fff;border-radius:22px 22px 22px 6px;padding:18px 22px;font-weight:800;font-size:28px;color:${INK};width:370px">Is my agent genuine? Can you check? 🤔</div>
+  <div id="b2" class="abs" style="right:26px;top:330px;background:${GRN};color:#fff;border-radius:22px 22px 6px 22px;padding:10px 32px;font-size:56px;font-family:'RU';font-weight:900">START</div>
+  <div id="b3" class="abs" style="left:26px;top:470px;background:#fff;border-radius:22px 22px 22px 6px;padding:18px 22px;font-weight:800;font-size:28px;color:${INK};width:370px">Honest, step-by-step guidance. Let's go! ✅</div>
+ </div></div>
+<div class="chip" id="dm" style="left:40px;top:1130px;background:${INK};color:#fff;font-size:52px">DM “START”</div>
+<div class="chip" id="web" style="left:650px;top:1130px;background:#fff;color:${GRN};font-size:52px">vvisa.in</div>`,(t,s)=>{
+ lift3d(s.q('#phn'),t,S9+.1,.8);
+ sling(s.q('#b1'),t,W(8,1)-.2,.7,1);sling(s.q('#b2'),t,W(8,4)-.2,.7,-1);sling(s.q('#b3'),t,W(8,7),.7,1);
+ tiles(s.q('#dm'),t,W(8,4)-.2,.5);tiles(s.q('#web'),t,W(8,10)-.3,.5);
+});
+EV(S9+.1,'whoosh');EV(S9+.5,'card');EV(W(8,1)-.2,'pop');EV(W(8,4)-.2,'ding');EV(W(8,7),'pop');EV(W(8,10)-.3,'pop');EV(VEND+.4,'ding2');
+
+// ---------- progress: 4 RED FLAGS on poles (active flag raised + waving, done = SPOTTED magnifier badge) ----------
+const PSTEP=[['GUARANTEE',S3,S4],['FAKE DOCS',S4,S5],['ACCOUNT',S5,S6],['PRESSURE',S6,S7]];
+function prog(t,w){const show=pr(t,S2+.6,.5)*(1-pr(t,S9-.4,.3));const el=$('prog');el.style.opacity=cl(show);if(show<=0)return;
+ const dark=w==='pcb';const tx=dark?'#fff':INK;
+ let s=`<text x="8" y="26" font-family="JB" font-weight="700" font-size="24" letter-spacing="3" fill="${tx}" opacity=".85">RED FLAGS SPOTTED</text><rect x="0" y="200" width="660" height="10" rx="5" fill="${dark?'rgba(255,255,255,.25)':'rgba(20,22,27,.25)'}"/>`;
+ PSTEP.forEach(([l,a,b],i)=>{const on=t>=a,done=t>=b;const x=20+i*164;const act=on&&!done;
+  const raise=on?spring(pr(t,a,.8),5,2.6):0;const fy=150-100*raise;
+  s+=`<rect x="${x+20}" y="46" width="8" height="158" rx="4" fill="${on?tx:(dark?'rgba(255,255,255,.3)':'rgba(20,22,27,.3)')}"/>`;
+  const wv=act?Math.sin(t*7+i)*8:0;const fc=on?RED:(dark?'rgba(255,255,255,.18)':'rgba(20,22,27,.15)');
+  s+=`<path d="M${x+28} ${fy.toFixed(1)} C${x+58} ${(fy-12+wv).toFixed(1)} ${x+82} ${(fy+12-wv).toFixed(1)} ${x+116} ${(fy+wv*.5).toFixed(1)} V${(fy+50+wv*.5).toFixed(1)} C${x+82} ${(fy+62-wv).toFixed(1)} ${x+58} ${(fy+38+wv).toFixed(1)} ${x+28} ${(fy+50).toFixed(1)}Z" fill="${fc}"/>`;
+  s+=`<text x="${x+70}" y="${(fy+36).toFixed(1)}" text-anchor="middle" font-family="SO" font-weight="800" font-size="30" fill="#fff" opacity="${on?1:.6}">${i+1}</text>`;
+  if(done){const sx=spring(pr(t,b,.6),6,3);s+=`<g transform="translate(${x+112} 168) scale(${sx.toFixed(3)})"><circle r="24" fill="${GRN}" stroke="#fff" stroke-width="4"/><circle cx="-3" cy="-3" r="9" fill="none" stroke="#fff" stroke-width="4"/><path d="M4 4 L11 11" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`}
+  s+=`<text x="${x+70}" y="240" text-anchor="middle" font-family="RU" font-weight="900" font-size="${l.length>8?22:26}" fill="${on?tx:(dark?'rgba(255,255,255,.4)':'rgba(20,22,27,.35)')}">${l}</text>`});
+ el.innerHTML=s}
+
+// ---------- captions: FLAG-RAISE words (each word swings up from its bottom-left corner) + red spell-check squiggle under hero words ----------
+const HERO=CHs.map(ch=>{const out=[];let inH=false;ch.text.replace(/\|/g,' ').split(/\s+/).filter(Boolean).forEach(w=>{if(w.startsWith('*'))inH=true;out.push(inH);if(w.replace(/[.,?!:]+$/,'').endsWith('*'))inH=false});return out});
+function caption(t){const box=$('capbox');let ci=-1;for(let i=0;i<CHs.length;i++){if(t>=C(i)-.08)ci=i}
+ const vis=t>=OP&&ci>=0&&t<(KE(ci)+(ci==CHs.length-1?1.8:.7))&&!(ci<CHs.length-1&&t>=C(ci+1)-.08);
+ $('cap').style.opacity=vis?1:0;if(!vis)return;
+ const ch=CHs[ci];const good=[6,7,8].includes(ci);const hc=good?GRN:RED;let k=0,h=`<span class="dtag">⚠ DAY 23</span>`;
+ const lines=ch.text.split('|');const fs=lines.length>3?44:lines.length>2?48:54;box.style.fontSize=fs+'px';
+ lines.forEach(L=>{h+='<span class="ln">';const ws=L.trim().split(' ');
+  ws.forEach((wd,j)=>{const clean=wd.replace(/\*/g,'');const st=ch.wt[k]+OP;const p=pr(t,st-.08,.5);const hero=HERO[ci][k];
+   const joinNext=hero&&j<ws.length-1&&HERO[ci][k+1];
+   const rz=p<=0?-70:-70*(1-spring(p,6,2.4));
+   h+=`<span class="w"${hero?` data-st="${st}" data-j="${joinNext?1:0}"`:''}><span class="wi" style="transform:rotate(${rz.toFixed(1)}deg);opacity:${p<=0?0:cl(p*4).toFixed(2)};color:${hero?hc:INK}">${clean}</span>${hero?'<svg class="sq" height="14" style="position:absolute;left:-2px;bottom:-8px;overflow:visible"></svg>':''}</span>`;
+   if(j<ws.length-1)h+=' ';
+   k++});
+  h+='</span>'});
+ box.innerHTML=h;const mw=Math.max(...[...box.querySelectorAll('.ln')].map(l=>l.scrollWidth));if(mw>880)box.style.fontSize=(fs*880/mw-.5)+'px';
+ const spw=parseFloat(box.style.fontSize)*.27;
+ box.querySelectorAll('.w[data-st]').forEach(g=>{const st=+g.dataset.st;const w=g.offsetWidth+4+(+g.dataset.j?spw:0);const p1=eo(pr(t,st+.05,.35));const sv=g.querySelector('svg');sv.setAttribute('width',Math.ceil(w));if(p1<=0){sv.innerHTML='';return}
+  if(good){sv.innerHTML=`<rect x="0" y="4" width="${(w*p1).toFixed(1)}" height="7" fill="${GRN}"/>`}
+  else{let d='M0 7';const n=Math.ceil(w/12);for(let i=1;i<=n;i++)d+=` L${Math.min(i*12,w).toFixed(1)} ${i%2?1:13}`;const id='cq'+Math.round(st*100);sv.innerHTML=`<defs><clipPath id="${id}"><rect x="-2" y="-4" width="${(w*p1+2).toFixed(1)}" height="22"/></clipPath></defs><path d="${d}" fill="none" stroke="${RED}" stroke-width="4" stroke-linejoin="round" clip-path="url(#${id})"/>`}});
+ const ip=pr(t,C(ci)-.08,.45);box.style.transform=ip<1?`translateY(${(40*(1-eo(ip))).toFixed(1)}px) scale(${(.94+.06*eo(ip)).toFixed(3)})`:'none';box.style.opacity=.3+.7*eo(ip)}
+
+// ---------- avatars: SHIELD-WIPE swap (a green V-Visa shield grows over the old sticker, then shrinks away off the new one) + float ----------
+const AVS=[];CHs.forEach((ch,i)=>{const a=C(i)-.1,b=i<CHs.length-1?C(i+1)-.1:DUR+1;ch.av.forEach((n,j)=>AVS.push({n,t:a+j*(b-a)/ch.av.length}))});
+const imgs={};AVS.forEach(a=>{if(!imgs[a.n]){const im=document.createElement('img');im.src='av/'+a.n+'.png';im.style.display='none';$('av').insertBefore(im,$('shield'));imgs[a.n]=im}});
+window.AVUSED=Object.keys(imgs);
+function avatar(t){Object.values(imgs).forEach(i=>i.style.display='none');const sh=$('shield');sh.style.display='none';if(t<OP-.1)return;let k=0;for(let i=0;i<AVS.length;i++)if(t>=AVS[i].t)k=i;
+ const lt=t-AVS[k].t;const CL=.15;
+ const show=(lt<CL&&k>0)?AVS[k-1].n:AVS[k].n;const im=imgs[show];im.style.display='block';
+ const fl=8*Math.sin(t*1.8+k),br=1+.012*Math.sin(t*2.4+k);
+ let pop=1;if(lt>=CL&&lt<CL+.6)pop=.88+.12*spring(pr(lt,CL,.6),6,3.4);
+ im.style.transform=`translateX(-50%) translateY(${fl.toFixed(1)}px) scale(${(br*pop).toFixed(3)})`;
+ if(lt<2*CL&&k>0){const p=lt<CL?eo(lt/CL):1-ei((lt-CL)/CL);sh.style.display='block';
+  sh.innerHTML=`<g transform="translate(190 210) scale(${(p*2.1).toFixed(3)}) rotate(${(lt<CL?-12:12)*(1-p)})"><path d="M0 -100 L84 -72 V0 C84 56 44 92 0 108 C-44 92 -84 56 -84 0 V-72Z" fill="${GRN}" stroke="#fff" stroke-width="8"/><path d="M-34 4 L-8 30 L40 -22" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>`}}
+
+// ---------- headline: TRAFFIC-LIGHT letters (each letter drops in red, flashes amber, settles into its colour) ----------
+let lastHead=-1;function headline(t,si){const h=$('head');if(si<0){h.style.opacity=0;return}const s=SC[si];
+ const dark=s.world==='pcb';
+ if(lastHead!==si){let html='<span id="hwrap" style="display:inline-block;white-space:nowrap;position:relative">';let n=0;
+  s.head.forEach(([tx,col])=>{[...tx].forEach(ch=>{html+=`<span class="hl" data-n="${n}" data-c="${col}" style="display:inline-block;white-space:pre">${ch}</span>`;n++})});
+  h.innerHTML=html+'</span>';h.style.fontSize='92px';const hw=$('hwrap').offsetWidth;if(hw>960)h.style.fontSize=(92*960/hw)+'px';lastHead=si}
+ h.style.opacity=1;
+ h.querySelectorAll('.hl').forEach(e=>{const n=+e.dataset.n;const p=pr(t,s.t0+.05+n*.035,.55);e.style.opacity=p>0?1:0;e.style.transform=`translateY(${(-70*(1-eb(p))).toFixed(1)}px)`;
+  e.style.color=p<.35?RED:p<.7?AMB:e.dataset.c;e.style.textShadow=dark?'0 6px 18px rgba(0,0,0,.55)':'0 4px 0 rgba(255,255,255,.8)'})}
+
+// ---------- opener: COMBINATION PADLOCK (dial spins to 2, then 3, shackle pops open, DAY 23 slams in) ----------
+$('op').innerHTML=`<div class="world w-pcb" style="position:absolute;inset:0"></div><div id="opd" class="deco"></div>
+<svg width="1080" height="1920" style="position:absolute;inset:0" id="osvg"></svg>
+<div id="osub" style="position:absolute;left:0;right:0;top:1640px;text-align:center;color:#fff;font-family:'SO';font-weight:800;font-size:70px;white-space:nowrap"></div>`;
+function opener(t){const op=$('op');if(t>=SC[0].t0){op.style.display='none';return}op.style.display='block';
+ $('opd').innerHTML=deco('pcb',t);let s='';
+ const dp=spring(pr(t,.0,.6),5,2.6);const LY=-900*(1-dp);const CX=540,CY=760;
+ const open=spring(pr(t,1.55,.5),5,3);const sh=-90*open;
+ s+=`<g transform="translate(0 ${LY.toFixed(1)})">`;
+ s+=`<path d="M${CX-150} ${CY} V${CY-120+sh} C${CX-150} ${CY-330+sh} ${CX+150} ${CY-330+sh} ${CX+150} ${CY-120+sh} V${CY+(open>0?-40+sh:0)}" fill="none" stroke="#C9CED8" stroke-width="56" stroke-linecap="round"/>`;
+ s+=`<rect x="${CX-260}" y="${CY-20}" width="520" height="440" rx="56" fill="${AMB}" stroke="#14161B" stroke-width="10"/><rect x="${CX-230}" y="${CY+10}" width="460" height="40" rx="20" fill="#fff" opacity=".25"/>`;
+ // dial
+ let ang=0,num='0';if(t<.4)ang=0;else if(t<1.0){const q=eio(pr(t,.4,.6));ang=q*(720+72);num=q>=1?'2':String(Math.floor(q*9)%10)}else{const q=eio(pr(t,1.0,.5));ang=792-q*(360+36);num=q>=1?'3':String((Math.floor(q*9)+2)%10)}
+ s+=`<g transform="translate(${CX} ${CY+210})"><circle r="150" fill="#14161B"/><g transform="rotate(${ang.toFixed(1)})">`;for(let k=0;k<40;k++){const a=k*9*Math.PI/180;s+=`<line x1="${(Math.cos(a)*118).toFixed(1)}" y1="${(Math.sin(a)*118).toFixed(1)}" x2="${(Math.cos(a)*(k%4?134:142)).toFixed(1)}" y2="${(Math.sin(a)*(k%4?134:142)).toFixed(1)}" stroke="${AMB}" stroke-width="${k%4?3:6}"/>`}s+=`</g><circle r="100" fill="#232A35" stroke="${AMB}" stroke-width="6"/>`;
+ const win=t>=1.0&&t<1.55?'2 · '+num:t>=1.55?'2 · 3':num;s+=`<text y="30" text-anchor="middle" font-family="JB" font-weight="700" font-size="${t>=1?62:84}" fill="${t>=1.55?GRN:'#fff'}">${win}</text><path d="M0 -150 L-16 -176 H16Z" fill="${RED}"/></g>`;
+ s+='</g>';
+ if(open>0){const fp=pr(t,1.55,.6);s+=`<circle cx="${CX}" cy="${CY+200}" r="${(160+520*eo(fp)).toFixed(0)}" fill="none" stroke="${GRN}" stroke-width="${(16*(1-fp)).toFixed(1)}"/>`}
+ // DAY 23 slams in
+ const dsp=pr(t,1.8,.45);if(dsp>0){const sc=1+1.4*(1-eo(dsp));s+=`<g transform="translate(${CX} 1390) scale(${sc.toFixed(3)})" opacity="${cl(dsp*3).toFixed(2)}"><rect x="-330" y="-150" width="660" height="220" rx="30" fill="#14161B" stroke="${AMB}" stroke-width="8"/><text x="-150" y="40" text-anchor="middle" font-family="SO" font-weight="800" font-size="120" fill="#fff">DAY</text><text x="160" y="50" text-anchor="middle" font-family="SO" font-weight="800" font-size="170" fill="${AMB}">23</text></g>`}
+ $('osvg').innerHTML=s;
+ const ws=['of','knowing','study','visa'];$('osub').innerHTML=ws.map((w,i)=>{const p=pr(t,2.05+i*.12,.55);const rz=-70*(1-spring(p,6,2.4));return `<span style="display:inline-block;transform-origin:0% 100%;transform:rotate(${rz.toFixed(1)}deg);opacity:${cl(p*3).toFixed(2)};color:${i>1?AMB:'#fff'}">${w}</span>`}).join(' ');
+ op.style.opacity=1}
+EV(.05,'whoosh');EV(.45,'pop');for(let k=0;k<9;k++)EV(.42+k*.065,'tick');for(let k=0;k<6;k++)EV(1.02+k*.08,'tick');EV(1.55,'ding');EV(1.8,'stamp');[0,1,2,3].forEach(i=>EV(2.05+i*.12,'pop'));
+
+// ---------- transitions: HONEYCOMB (the new world grows in as hexagon cells spreading from a seeded point, glowing hex edges) ----------
+const TD=.8;const HR=70,HW=HR*Math.sqrt(3);
+const HEXES=[];for(let r=-1;r<1920/(HR*1.5)+2;r++)for(let c=-1;c<1080/HW+2;c++){HEXES.push([c*HW+(r%2?HW/2:0),r*HR*1.5])}
+const ORG=[...Array(12)].map(()=>[150+R()*780,350+R()*1100]);
+function sceneIdx(t){let k=-1;SC.forEach((s,i)=>{if(t>=s.t0)k=i});return k}
+window.seek=function(t){
+ opener(t);
+ const si=sceneIdx(t);
+ const cur=si<0?'paper':SC[si].world;setWorld($('wA'),cur);$('decoA').innerHTML=deco(cur,t);
+ let tr=null;for(let i=0;i<SC.length;i++){const s=SC[i];if(t>=s.t0-TD&&t<s.t0)tr={i,p:pr(t,s.t0-TD,TD)}}
+ const nw=$('nw'),ed=$('edge');
+ if(tr){const w=SC[tr.i].world;setWorld($('nww'),w);$('nwd').innerHTML=deco(w,t);
+  const [ox,oy]=ORG[tr.i%ORG.length];const maxd=2300;const front=eio(tr.p)*(maxd+300);let d='',e='';
+  const gc=w==='paper'?VIO:w==='pcb'?AMB:'#fff';
+  for(const[hx,hy] of HEXES){const dist=Math.hypot(hx-ox,hy-oy);const q=cl((front-dist)/300);if(q<=0)continue;const r=HR*1.02*eo(q);d+=hexPath(hx,hy,r);if(q<1)e+=`<path d="${hexPath(hx,hy,r)}" fill="none" stroke="${gc}" stroke-width="${(6*(1-q)+1).toFixed(1)}" opacity="${(1-q*.6).toFixed(2)}"/>`}
+  nw.style.clipPath=d?`path('${d}')`:'inset(50%)';nw.style.display='block';
+  ed.innerHTML=e;ed.style.display='block';const z=t<OP?80:40;nw.style.zIndex=z;ed.style.zIndex=z+1}
+ else{nw.style.display='none';ed.style.display='none'}
+ SC.forEach((s,i)=>{s.el.style.display=i===si?'block':'none'});
+ if(si>=0)SC[si].upd(t,SC[si]);
+ headline(t,si);prog(t,cur);caption(t);avatar(t);
+};
+SC.forEach((s,i)=>{EV(s.t0-TD+.05,'whoosh');EV(s.t0-.25,'card')});
+window.SECT=[[0,'intro'],[3,'half'],[S2,'full'],[S3,'half'],[S4,'full'],[S5,'half'],[S6,'full'],[S7,'half'],[S8,'full'],[S9,'outro'],[DUR-.1,'end']];
+window.MFX=[[3,'impact'],[S2,'impact'],[S4,'impact'],[S6,'impact'],[S7,'riser_short'],[S8,'impact'],[S9,'impact'],[S9,'riser_short']];
+window.readyP=Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>Promise.all(['700 40px SO','800 40px SO','700 40px RU','800 40px RU','900 40px RU','700 40px JB'].map(f=>document.fonts.load(f)))).then(()=>document.fonts.ready);
+seek(0);
+</script></body></html>

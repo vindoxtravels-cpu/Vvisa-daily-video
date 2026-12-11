@@ -1,0 +1,346 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1A2034}
+body{font-family:'Inter','DejaVu Sans',sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+.world{position:absolute;inset:0;overflow:hidden}
+.w-sky{background:linear-gradient(180deg,#FFE7D6 0%,#F8DDE6 50%,#E2DBF7 100%)}
+.w-night{background:linear-gradient(180deg,#0F1320 0%,#1A2034 45%,#262D45 100%)}
+.w-teal{background:linear-gradient(165deg,#19C2B2 0%,#12A99B 50%,#0A7C71 100%)}
+.deco{position:absolute;inset:0}
+#nw{position:absolute;inset:0;display:none;z-index:40}
+#edge{position:absolute;inset:0;display:none;z-index:41}
+#logo{position:absolute;left:36px;top:46px;z-index:90;background:#fff;border-radius:26px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#logo img{height:64px;display:block}
+#head{position:absolute;left:0;right:0;top:200px;z-index:30;text-align:center;font-family:'Inter Display';font-weight:900;font-size:96px;line-height:1.05;letter-spacing:-1px;perspective:900px}
+#head .hl{display:inline-block;white-space:pre}
+#scenes{position:absolute;inset:0;z-index:20}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.card{position:absolute;background:#fff;border-radius:28px;box-shadow:0 18px 40px rgba(31,35,64,.25)}
+.fb{font-family:'Inter Display';font-weight:900}
+.lbl{font-weight:800;letter-spacing:3px;font-size:24px}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;font-family:'Inter Display';font-weight:900;border-radius:24px;padding:14px 28px;box-shadow:0 10px 22px rgba(0,0,0,.22);white-space:nowrap}
+#cap{position:absolute;left:40px;right:40px;top:1290px;height:240px;z-index:50;display:flex;align-items:center;justify-content:center}
+#capbox{background:#1F2340;border-radius:32px;padding:28px 34px 24px;box-shadow:0 14px 34px rgba(15,19,32,.4);text-align:center;font-weight:800;font-size:54px;line-height:1.3;color:#fff;max-width:1000px;position:relative}
+#capbox .ln{display:block;white-space:nowrap}
+.w{position:relative;display:inline-block;white-space:pre}
+.w.hero{color:#1F2340}
+.w .pill{position:absolute;left:-8px;right:-8px;top:6%;bottom:2%;background:#FFC93C;border-radius:14px;z-index:-1;transform-origin:0 50%}
+#capbox .tag{position:absolute;right:30px;top:-24px;background:#FF5A5F;color:#fff;font-size:24px;padding:6px 20px;border-radius:24px;font-family:'Inter Display';font-weight:900;letter-spacing:2px}
+#av{position:absolute;right:16px;bottom:34px;width:380px;height:380px;z-index:55}
+#av img{position:absolute;bottom:0;left:50%;max-width:370px;max-height:370px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.3))}
+#prog{position:absolute;left:28px;top:1575px;width:640px;height:210px;z-index:45}
+#op{position:absolute;inset:0;z-index:70}
+</style></head><body><div id="stage">
+<div class="world w-sky" id="wA"><div class="deco" id="decoA"></div></div>
+<div id="nw"><div class="world" id="nww"><div class="deco" id="nwd"></div></div></div>
+<svg id="edge" width="1080" height="1920"></svg>
+<div id="scenes"></div>
+<div id="head"></div>
+<svg id="prog" viewBox="0 0 640 210"></svg>
+<div id="cap"><div id="capbox"></div></div>
+<div id="av"></div>
+<div id="logo"><img src="logo.png"></div>
+<div id="op"></div>
+</div>
+<script src="words.js"></script>
+<script>
+const OP=3.0;
+const $=id=>document.getElementById(id);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry32(1616);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const pr=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function ebo(x){const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375}
+const CHs=window.CH; const C=i=>CHs[i].ks+OP; const W=(i,k)=>CHs[i].wt[Math.min(k,CHs[i].wt.length-1)]+OP; const KE=i=>CHs[i].ke+OP;
+const VEND=KE(CHs.length-1); const DUR=Math.ceil((VEND+1.6)*30)/30; window.DUR=DUR;
+const EVT=[];const EV=(t,k)=>EVT.push([+t.toFixed(3),k]);window.EVT=EVT;
+const INK='#1F2340',COR='#FF5A5F',SUN='#FFC93C',TEAL='#12B3A5',LIL='#8C7CF0',GRN='#22B573',RED='#E5484D',NAVY='#262D45';
+// ---------- worlds + deco ----------
+const WC={sky:'w-sky',night:'w-night',teal:'w-teal'};
+const CLOUDS=[...Array(6)].map(()=>({x:R()*1300-100,y:150+R()*1500,s:.7+R()*.8,v:12+R()*18}));
+const PLANES=[...Array(3)].map((_,i)=>({y:350+i*520+R()*120,v:140+R()*60,ph:R()*1400,a:-8-R()*8}));
+const CONF=[...Array(36)].map(()=>({x:R()*1080,y:R()*1920,c:[COR,SUN,TEAL,LIL][Math.floor(R()*4)],v:50+R()*70,r:R()*6,w:8+R()*10}));
+const STARS=[...Array(70)].map(()=>({x:R()*1080,y:R()*1200,r:1+R()*2.4,ph:R()*6,f:.6+R()*1.6}));
+function sky(n,seed){const r=mulberry32(seed);return [...Array(n)].map(()=>({w:60+r()*120,h:160+r()*420,win:r()}))}
+const SKY=[sky(14,11),sky(12,22),sky(10,33)];
+const WINS=[...Array(400)].map(()=>R());
+function cloud(x,y,s,col){return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})" fill="${col}"><ellipse cx="0" cy="0" rx="110" ry="46"/><ellipse cx="-60" cy="10" rx="70" ry="36"/><ellipse cx="60" cy="8" rx="80" ry="40"/><ellipse cx="10" cy="-30" rx="64" ry="44"/></g>`}
+function plane(x,y,s,rot,col='#fff'){return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s})"><path d="M-40 0 L40 -16 L-12 22Z" fill="${col}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M40 -16 L-12 22 L-8 4Z" fill="#dfe3f2" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></g>`}
+function cap(x,y,s,rot,col=INK){return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s})"><path d="M-70 0 L0 -30 L70 0 L0 30Z" fill="${col}"/><path d="M-38 16 V40 Q0 58 38 40 V16 L0 30Z" fill="${col}"/><path d="M0 0 L52 10 V44" stroke="${SUN}" stroke-width="5" fill="none"/><circle cx="52" cy="48" r="7" fill="${SUN}"/></g>`}
+function skyline(t,dark){let s='';SKY.forEach((L,li)=>{let x=-((t*(6+li*8))%200);const base=1920;const col=['#3A4366','#2C3452','#1E2438'][li];let k=li*130;for(let i=0;x<1180;i++){const b=L[i%L.length];const h=b.h*(.55+li*.2);s+=`<rect x="${x.toFixed(1)}" y="${base-h}" width="${b.w}" height="${h}" fill="${col}"/>`;
+  if(li===2){for(let wy=base-h+24;wy<base-30;wy+=40)for(let wx=x+14;wx<x+b.w-20;wx+=30){k++;const on=WINS[k%400];const fl=on>.45&&Math.sin(t*(.6+on)+k)>-.7;if(fl)s+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="14" height="20" fill="${on>.8?'#FFC93C':'#FFE3A3'}" opacity=".85"/>`}}
+  x+=b.w+6}});return s}
+function deco(w,t){let s='<svg width="1080" height="1920" style="position:absolute;inset:0">';
+ if(w==='sky'){
+  s+=`<circle cx="860" cy="430" r="${(180+8*Math.sin(t*1.2)).toFixed(1)}" fill="rgba(255,201,60,.22)"/><circle cx="860" cy="430" r="110" fill="rgba(255,201,60,.3)"/>`;
+  for(const c of CLOUDS){const x=((c.x+t*c.v)%1400+1400)%1400-200;s+=cloud(x,c.y,c.s,'rgba(255,255,255,.55)')}
+  for(const p of PLANES){const x=((p.ph+t*p.v)%1700)-300;const y=p.y-x*.18+12*Math.sin(t*1.5+p.ph);s+=`<path d="M${x-420} ${(y+420*.18).toFixed(1)} L${x-40} ${(y+40*.18).toFixed(1)}" stroke="rgba(31,35,64,.18)" stroke-width="4" stroke-dasharray="14 14"/>`+plane(x,y,.9,p.a,'rgba(255,255,255,.9)')}
+  for(const c of CONF.slice(0,18)){const y=((c.y+t*c.v)%2000+2000)%2000-40;s+=`<rect x="${(c.x+Math.sin(t+c.r)*20).toFixed(1)}" y="${y.toFixed(1)}" width="${c.w}" height="${c.w*.5}" fill="${c.c}" opacity=".45" transform="rotate(${(t*120*c.r/6+c.r*60).toFixed(1)} ${c.x} ${y.toFixed(1)})"/>`}
+ }else if(w==='night'){
+  s+=`<g fill="#fff">${STARS.map(d=>`<circle cx="${d.x}" cy="${d.y}" r="${d.r}" opacity="${(.25+.6*(.5+.5*Math.sin(t*d.f+d.ph))).toFixed(3)}"/>`).join('')}</g>`;
+  s+=`<circle cx="860" cy="380" r="86" fill="#FFF1C9"/><circle cx="896" cy="356" r="80" fill="#1A2034"/>`;
+  s+=skyline(t,true);
+ }else{
+  s+=`<g fill="none" stroke="rgba(255,255,255,.13)" stroke-width="20">${[0,1,2,3,4].map(i=>`<circle cx="540" cy="820" r="${(200+i*170+(t*80)%170).toFixed(1)}"/>`).join('')}</g>`;
+  for(let i=0;i<7;i++){const c=CONF[i];const y=((c.y+t*90)%2000+2000)%2000-80;s+=cap(c.x,y,.55,t*60+i*50,'rgba(31,35,64,.35)')}
+  for(const c of CONF.slice(10)){const y=((c.y+t*c.v)%2000+2000)%2000-40;s+=`<rect x="${c.x}" y="${y.toFixed(1)}" width="${c.w}" height="${c.w*.5}" fill="${c.c==TEAL?'#fff':c.c}" opacity=".7" transform="rotate(${(t*150+c.r*60).toFixed(1)} ${c.x} ${y.toFixed(1)})"/>`}
+ }
+ return s+'</svg>'}
+function setWorld(el,w){el.className='world '+WC[w]}
+// ---------- motion helpers (day 16 set) ----------
+// SCROLL-UNROLL: reveals left->right like a scroll, with a vertical bounce
+function unroll(el,t,a,d=.7){const p=pr(t,a,d);el.style.opacity=p>0?1:0;el.style.clipPath=`inset(0 ${((1-eo(p))*100).toFixed(1)}% 0 0 round 28px)`;const q=pr(t,a+d*.7,.5);el.style.transform=`scaleY(${(1+.06*Math.sin(q*Math.PI*3)*(1-q)).toFixed(3)})`}
+// PAPER-PLANE FLY-IN: curved path in from a corner, then a little settle wobble
+function fly(el,t,a,dx=-900,dy=500,d=.8){const p=pr(t,a,d),e=eo(p);const x=(1-e)*dx,y=(1-e)*(1-e)*dy-Math.sin(Math.PI*e)*120*(dy>0?1:-1)*.5;const q=pr(t,a+d,.6);el.style.opacity=p>0?1:0;el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${((1-e)*(dx<0?-25:25)+4*Math.exp(-5*q)*Math.sin(14*q)).toFixed(2)}deg)`}
+// ELEVATOR RISE: rises from below in 3 stepped stops with a bounce at each
+function elev(el,t,a,d=.9){const p=pr(t,a,d);const st=Math.min(2,Math.floor(p*3));const lp=p*3-st;const y=(1-(st+ (p>=1?1:eb(cl(lp))))/3)*260;el.style.opacity=p>0?1:0;el.style.transform=`translateY(${y.toFixed(1)}px)`}
+// CAP TOSS: tossed up on a parabola with spin, lands with a squash
+function toss(el,t,a,d=.8,h=320){const p=pr(t,a,d);const y=-Math.sin(Math.PI*p)*h+(1-p)*200;const q=pr(t,a+d,.35);const sq=q>0&&q<1?Math.sin(q*Math.PI)*.12:0;el.style.opacity=p>0?1:0;el.style.transformOrigin='50% 100%';el.style.transform=`translateY(${y.toFixed(1)}px) rotate(${((1-p)*-360).toFixed(1)}deg) scale(${(1+sq).toFixed(3)},${(1-sq).toFixed(3)})`}
+// BURST POP: pops in with a confetti ring
+function burst(el,t,a,rot=0){const p=pr(t,a,.4);el.style.opacity=p>0?1:0;el.style.transform=`rotate(${rot}deg) scale(${eb(p).toFixed(3)})`;const b=el.querySelector('.bst');if(b){const q=pr(t,a+.05,.7);b.style.opacity=q>0&&q<1?1-q:0;b.querySelectorAll('i').forEach((c,i)=>{const an=i/10*Math.PI*2;c.style.transform=`translate(${(Math.cos(an)*q*190).toFixed(1)}px,${(Math.sin(an)*q*190).toFixed(1)}px) rotate(${(q*300).toFixed(0)}deg)`})}}
+const BST=`<div class="bst" style="position:absolute;left:50%;top:50%;opacity:0">${[...Array(10)].map((_,i)=>`<i style="position:absolute;left:-8px;top:-5px;width:16px;height:10px;background:${[COR,SUN,TEAL,LIL][i%4]}"></i>`).join('')}</div>`;
+function strokeIt(el,t,a,d){el.style.strokeDasharray='1';el.style.strokeDashoffset=(1-eo(pr(t,a,d))).toFixed(3)}
+const TICK=(c=GRN,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${c}"/><path d="M17 33 L28 44 L48 22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// ---------- scenes ----------
+const SC=[];
+function scene(t0,world,head,html,upd){const d=document.createElement('div');d.className='scene';d.innerHTML=html;$('scenes').appendChild(d);SC.push({t0,world,head,el:d,upd,q:s=>d.querySelector(s),qa:s=>d.querySelectorAll(s)})}
+
+// S1 hook (sky): degree, now what?
+const S1=C(0)-.05;
+scene(S1,'sky',[['Degree done. ',INK],['Now?',COR]],`
+<div class="card" id="dip" style="left:90px;top:430px;width:620px;height:400px;padding:36px 40px;background:#FFFBF2;border:10px solid ${SUN}">
+ <div class="lbl" style="color:#9a8a66">THIS CERTIFIES THAT</div>
+ <div class="fb" style="font-size:66px;color:${INK};margin-top:6px">DEGREE</div>
+ <div style="height:12px;border-radius:6px;background:#efe6cf;margin-top:22px;width:82%"></div><div style="height:12px;border-radius:6px;background:#efe6cf;margin-top:14px;width:64%"></div>
+ <div style="height:12px;border-radius:6px;background:#efe6cf;margin-top:14px;width:72%"></div>
+ <svg style="position:absolute;right:28px;bottom:26px" width="120" height="150" viewBox="0 0 120 150"><path d="M30 72 L18 148 L44 132 L60 148 L64 72Z M90 72 L102 148 L76 132 L60 148 L56 72Z" fill="${COR}"/><circle cx="60" cy="58" r="50" fill="${SUN}" stroke="#E2A400" stroke-width="6"/><circle cx="60" cy="58" r="34" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="6 5"/></svg>
+</div>
+<svg id="mcap" class="abs" style="left:720px;top:420px;overflow:visible" width="260" height="200" viewBox="-130 -100 260 200">${cap(0,0,1.6,-12)}</svg>
+<div id="nwh" class="abs fb" style="left:600px;top:760px;background:${INK};color:#fff;font-size:58px;padding:22px 36px;border-radius:40px 40px 40px 8px;box-shadow:0 12px 24px rgba(0,0,0,.25)">Now what?</div>
+<div class="card" id="sw" style="left:120px;top:900px;width:840px;height:300px;display:flex;align-items:center;justify-content:space-around;padding:0 30px">
+ <div style="text-align:center"><svg width="170" height="150" viewBox="0 0 170 150"><path d="M20 70 L85 20 L150 70 V140 H20Z" fill="${LIL}"/><rect x="66" y="92" width="38" height="48" fill="#fff"/></svg><div class="fb" style="font-size:42px;color:${INK}">STAY</div></div>
+ <div class="fb" style="font-size:90px;color:${COR}">+</div>
+ <div style="text-align:center"><svg width="170" height="150" viewBox="0 0 170 150"><rect x="20" y="40" width="130" height="100" rx="14" fill="${TEAL}"/><path d="M60 40 V24 H110 V40" fill="none" stroke="${TEAL}" stroke-width="12"/><rect x="20" y="78" width="130" height="10" fill="#0d8f84"/></svg><div class="fb" style="font-size:42px;color:${INK}">WORK</div></div>
+</div>`,(t,s)=>{
+ unroll(s.q('#dip'),t,C(0)-.05,.7);
+ toss(s.q('#mcap'),t,W(0,3)-.2,.8,300);
+ burst(s.q('#nwh'),t,W(0,5)-.08,-3);
+ const n=s.q('#nwh');if(t>W(1,0)){n.style.opacity=1-pr(t,C(1)-.1,.3)}
+ elev(s.q('#sw'),t,W(1,3)-.25,.8);
+});
+EV(C(0),'whoosh');EV(W(0,3)-.2,'whoosh');EV(W(0,3)+.6,'pop');EV(W(0,5)-.08,'pop');EV(W(1,3)-.25,'tick');EV(W(1,3),'tick');EV(W(1,3)+.3,'ding');
+
+// S2 routes (night)
+const S2=C(2)-.3;
+const RT=[['UK','Graduate visa',COR,C(3)],['CANADA','Post-Graduation Work Permit',RED,W(3,3)],['AUSTRALIA','Temporary Graduate visa',SUN,C(4)],['USA','OPT (for F-1 students)',LIL,W(4,4)],['GERMANY','Job-search residence permit',TEAL,C(5)]];
+scene(S2,'night',[['Each country, ','#fff'],['own route',SUN]],`
+<div id="rts" class="abs" style="left:70px;top:400px;width:940px">
+ ${RT.map(([c,n,col],i)=>`<div class="rt" style="position:relative;height:150px;margin-top:${i?22:0}px;background:#fff;border-radius:26px;display:flex;align-items:center;gap:26px;padding:0 30px;box-shadow:0 12px 26px rgba(0,0,0,.35);border-left:22px solid ${col}">
+  <svg width="74" height="74" viewBox="-40 -40 80 80" style="flex:none">${plane(0,0,1,-15,'#fff')}</svg>
+  <div><div class="fb" style="font-size:44px;color:${INK}">${c}</div><div style="font-weight:800;font-size:32px;color:#5b6283">${n}</div></div></div>`).join('')}
+</div>`,(t,s)=>{
+ s.qa('.rt').forEach((e,i)=>fly(e,t,RT[i][3]-.25,i%2?900:-900,300,.7));
+});
+EV(S2,'whoosh');RT.forEach(r=>EV(r[3]-.25,'card'));
+
+// S3 not automatic (sky)
+const S3=C(6)-.3;
+scene(S3,'sky',[['Not ',INK],['automatic',COR]],`
+<div class="card" id="sw2" style="left:80px;top:420px;width:430px;height:330px;padding:34px;text-align:center">
+ <div class="lbl" style="color:#8b8fa8">POST-STUDY WORK</div>
+ <div id="tg" style="position:relative;margin:34px auto 0;width:230px;height:110px;border-radius:55px;background:${GRN}"><div id="kn" style="position:absolute;top:10px;left:130px;width:90px;height:90px;border-radius:45px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.25)"></div></div>
+ <div class="fb" id="tgl" style="font-size:40px;color:${GRN};margin-top:22px">AUTO</div>
+</div>
+<div class="chip" id="na" style="left:560px;top:520px;background:${COR};color:#fff;font-size:44px">NOT AUTOMATIC</div>
+<div class="chip" id="ec" style="left:80px;top:800px;background:#fff;color:${INK};font-size:42px">${TICK(GRN,58)} STEP 1: ELIGIBLE COURSE</div>
+<div class="card" id="vb" style="left:80px;top:940px;width:920px;height:250px;padding:30px 36px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div class="fb" style="font-size:40px;color:${INK}">STUDENT VISA</div><div style="font-weight:800;font-size:28px;color:#8b8fa8">valid until …</div></div>
+ <div style="margin-top:24px;height:48px;border-radius:24px;background:#EEF0F7;overflow:hidden"><div id="vbf" style="height:100%;width:100%;border-radius:24px;background:${TEAL}"></div></div>
+ <div class="fb" id="abe" style="margin-top:20px;font-size:36px;color:${COR}">APPLY BEFORE IT ENDS!</div>
+</div>`,(t,s)=>{
+ unroll(s.q('#sw2'),t,S3+.1,.7);
+ const k=eio(pr(t,W(6,2)-.1,.4));s.q('#kn').style.left=(130-120*k)+'px';s.q('#tg').style.background=k>.5?'#C7CBDA':GRN;s.q('#tgl').textContent=k>.5?'OFF':'AUTO';s.q('#tgl').style.color=k>.5?'#8b8fa8':GRN;
+ burst(s.q('#na'),t,W(6,3)-.05,-4);
+ fly(s.q('#ec'),t,W(7,4)-.3,-900,200,.7);
+ elev(s.q('#vb'),t,W(7,7)-.3,.8);
+ const f=1-.82*eio(pr(t,W(7,10),1.6));s.q('#vbf').style.width=(f*100)+'%';s.q('#vbf').style.background=f<.4?COR:TEAL;
+ const ab=s.q('#abe');const ap=pr(t,W(7,13),.4);ab.style.opacity=ap;ab.style.transform=`scale(${(.8+.2*eb(ap)).toFixed(3)})`;ab.style.transformOrigin='0 50%';
+});
+EV(S3+.1,'whoosh');EV(W(6,2)-.1,'tick');EV(W(6,3)-.05,'stamp');EV(W(7,4)-.3,'whoosh');EV(W(7,7)-.3,'card');EV(W(7,10),'type');EV(W(7,13),'buzz');
+
+// S4 how long + rules change (night)
+const S4=C(8)-.3;
+const DIALS=[['COUNTRY',W(8,8)],['STUDY LEVEL',W(8,10)],['FIELD',W(8,15)]];
+scene(S4,'night',[['How long? ','#fff'],['It depends',SUN]],`
+<div id="dials" class="abs" style="left:60px;top:410px;width:960px;display:flex;justify-content:space-between">
+ ${DIALS.map(([n],i)=>`<div class="dl" style="width:300px;height:330px;background:#fff;border-radius:28px;box-shadow:0 12px 26px rgba(0,0,0,.35);text-align:center;padding-top:26px">
+  <svg width="200" height="200" viewBox="-100 -100 200 200"><circle r="84" fill="#EEF0F7" stroke="${[COR,SUN,LIL][i]}" stroke-width="14"/>${[...Array(8)].map((_,k)=>`<rect x="-3" y="-80" width="6" height="16" fill="#b3b8cc" transform="rotate(${k*45})"/>`).join('')}<g class="nd"><rect x="-6" y="-70" width="12" height="74" rx="6" fill="${INK}"/></g><circle r="14" fill="${INK}"/></svg>
+  <div class="fb" style="font-size:34px;color:${INK};margin-top:6px">${n}</div></div>`).join('')}
+</div>
+<div class="card" id="ex" style="left:60px;top:800px;width:960px;height:220px;padding:28px 34px;background:#2E3655;box-shadow:0 12px 26px rgba(0,0,0,.35)">
+ <div class="lbl" style="color:#AEB5D3">EXAMPLE · UK GRADUATE VISA</div>
+ <div style="margin-top:22px;height:56px;border-radius:28px;background:rgba(255,255,255,.1);position:relative"><div id="uk" style="position:absolute;left:0;top:0;height:100%;width:0;border-radius:28px;background:${SUN}"></div></div>
+ <div class="fb" id="sh" style="margin-top:16px;font-size:36px;color:${COR}">SHORTER FROM 2027</div>
+</div>
+<div class="chip" id="rc" style="left:300px;top:1070px;background:${COR};color:#fff;font-size:44px">&#8635; RULES CHANGE</div>`,(t,s)=>{
+ s.qa('.dl').forEach((e,i)=>{elev(e,t,S4+.1+i*.15,.8);const a=DIALS[i][1];const sp=pr(t,a-.6,.8);e.querySelector('.nd').setAttribute('transform',`rotate(${(-120+eo(sp)*(200+i*40)).toFixed(1)})`);e.style.boxShadow=t>a?`0 0 0 8px ${SUN},0 12px 26px rgba(0,0,0,.35)`:''});
+ unroll(s.q('#ex'),t,W(9,4)-.2,.6);
+ const g=eio(pr(t,W(9,6),.7)),sh=eio(pr(t,W(9,11),.8));s.q('#uk').style.width=(100*g-25*sh)+'%';
+ const sp=pr(t,W(9,11),.4);s.q('#sh').style.opacity=sp;
+ burst(s.q('#rc'),t,W(9,2)-.05,-3);
+});
+EV(S4+.1,'whoosh');DIALS.forEach(d=>EV(d[1],'tick'));EV(W(9,2)-.05,'stamp');EV(W(9,4)-.2,'whoosh');EV(W(9,11),'buzz');
+
+// S5 plan from day one (sky)
+const S5=C(10)-.3;
+const PL3=[['Course qualifies',W(11,2)],['Deadline noted',W(11,6)],['Documents ready',W(11,9)]];
+scene(S5,'sky',[['Plan from ',INK],['day one',COR]],`
+<div class="card" id="cal" style="left:80px;top:430px;width:360px;height:420px;overflow:hidden">
+ <div style="height:110px;background:${COR};display:flex;align-items:center;justify-content:center;gap:60px">${[0,1].map(()=>`<div style="width:22px;height:22px;border-radius:11px;background:#fff"></div>`).join('')}</div>
+ <div class="fb" style="text-align:center;font-size:44px;color:#8b8fa8;margin-top:24px">DAY</div>
+ <div class="fb" style="text-align:center;font-size:170px;line-height:1;color:${INK}">1</div>
+</div>
+<div class="card" id="clip" style="left:480px;top:430px;width:520px;height:540px;padding:80px 34px 30px;background:#FFFBF2">
+ <div style="position:absolute;left:160px;top:-24px;width:200px;height:58px;border-radius:16px;background:${LIL}"></div>
+ <div class="fb" style="font-size:40px;color:${INK}">YOUR PLAN</div>
+ ${PL3.map(([s])=>`<div class="pl" style="margin-top:30px;display:flex;align-items:center;gap:20px;font-weight:900;font-size:36px;color:${INK}"><div style="position:relative;width:66px;height:66px;border-radius:16px;border:6px solid ${INK};flex:none"><div class="tk" style="position:absolute;left:-6px;top:-6px;opacity:0">${TICK(GRN,66)}</div></div>${s}</div>`).join('')}
+</div>
+<svg id="bell" class="abs" style="left:170px;top:900px" width="190" height="200" viewBox="0 0 190 200"><path d="M95 20 C45 20 40 70 40 110 L22 150 H168 L150 110 C150 70 145 20 95 20Z" fill="${SUN}" stroke="${INK}" stroke-width="7"/><circle cx="95" cy="172" r="16" fill="${INK}"/><rect x="85" y="4" width="20" height="22" rx="8" fill="${INK}"/></svg>`,(t,s)=>{
+ toss(s.q('#cal'),t,S5+.05,.8,200);
+ unroll(s.q('#clip'),t,W(10,1)-.2,.7);
+ s.qa('.tk').forEach((e,i)=>burst(e,t,PL3[i][1]-.05,0));
+ const b=s.q('#bell');const bp=pr(t,W(11,6)-.1,.3);b.style.opacity=bp;b.style.transformOrigin='50% 5%';b.style.transform=`rotate(${(18*Math.sin(t*22)*Math.exp(-2.5*Math.max(0,t-W(11,6)))).toFixed(1)}deg)`;
+});
+EV(S5+.05,'whoosh');EV(W(10,1)-.2,'card');PL3.forEach(p=>EV(p[1]-.05,'tick'));EV(W(11,6),'ding');
+
+// S6 the payoff (night): rising steps
+const S6=C(12)-.3;
+const STP=[['DEGREE',LIL,C(12)],['POST-STUDY WORK',TEAL,W(12,2)],['REAL EXPERIENCE',SUN,W(12,5)],['LONGER-TERM WORK VISA',null,W(12,13)]];
+scene(S6,'night',[['Done ','#fff'],['right',SUN]],`
+<div id="steps" class="abs" style="left:50px;top:420px;width:980px;height:820px">
+ ${STP.map(([n,col],i)=>`<div class="st" style="position:absolute;left:${i*240}px;bottom:${60+i*0}px;width:230px;height:${180+i*150}px;border-radius:22px 22px 0 0;${col?`background:${col}`:`border:6px dashed #fff;background:rgba(255,255,255,.08)`};display:flex;align-items:flex-start;justify-content:center;padding:22px 12px;text-align:center"><div class="fb" style="font-size:${i==3?30:34}px;line-height:1.1;color:${col?INK:'#fff'}">${n}</div></div>`).join('')}
+ <div id="smt" class="abs fb" style="left:740px;top:60px;background:${COR};color:#fff;font-size:30px;padding:8px 20px;border-radius:20px">SOMETIMES</div>
+ <svg id="pp" class="abs" style="left:0;top:0;overflow:visible" width="1" height="1">${plane(0,0,1.3,-12,'#fff')}</svg>
+</div>`,(t,s)=>{
+ s.qa('.st').forEach((e,i)=>elev(e,t,STP[i][2]-.25,.8));
+ burst(s.q('#smt'),t,W(12,8)-.05,4);
+ const tops=[640-180,640-330,640-480,640-630].map(y=>y+60);let k=0;for(let i=0;i<4;i++)if(t>=STP[i][2])k=i;const a=STP[k][2];const nx=k<3?STP[k+1][2]:a+9;const ph=pr(t,a,.6);
+ const px=k*240+115,py=tops[k]-40;const ppx=k>0?(k-1)*240+115:px,ppy=k>0?tops[k-1]-40:py+80;const e=eo(ph);const x=ppx+(px-ppx)*e,y=ppy+(py-ppy)*e-Math.sin(Math.PI*ph)*90;
+ const pp=s.q('#pp');pp.style.opacity=t>C(12)-.1?1:0;pp.style.transform=`translate(${x.toFixed(1)}px,${(y+6*Math.sin(t*4)).toFixed(1)}px)`;
+});
+EV(S6,'whoosh');STP.forEach(p=>EV(p[2]-.25,'pop'));EV(W(12,8)-.05,'pop');EV(W(12,15),'ding');
+
+// S7 CTA (teal)
+const S7=C(13)-.3;
+scene(S7,'teal',[['Your next ','#fff'],['step',SUN]],`
+<div class="card" id="ph" style="left:270px;top:400px;width:540px;height:600px;border-radius:60px;background:#111;padding:22px">
+ <div style="width:100%;height:100%;border-radius:44px;background:#F3F5FB;overflow:hidden;position:relative">
+  <div style="height:120px;background:#fff;display:flex;align-items:center;gap:18px;padding:30px 24px 0">
+   <div style="width:70px;height:70px;border-radius:35px;background:#fff;border:3px solid #ddd;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="logo.png" style="width:64px"></div>
+   <div><div style="font-weight:800;font-size:30px;color:${INK}">V-Visa</div><div style="font-size:20px;color:#6b7194;font-weight:600">by mittoX · vvisa.in</div></div></div>
+  <div id="m1" style="position:absolute;right:26px;top:150px;background:${INK};color:${SUN};font-family:'Inter Display';font-weight:900;font-size:56px;padding:16px 36px;border-radius:34px 34px 8px 34px">START</div>
+  <div id="m2" style="position:absolute;left:26px;top:280px;width:440px;background:#fff;color:${INK};font-weight:700;font-size:28px;padding:22px 28px;border-radius:34px 34px 34px 8px;box-shadow:0 4px 10px rgba(0,0,0,.08)">Hi! Let's map your post-study work options.</div>
+  <div id="dots" style="position:absolute;left:26px;top:280px;background:#fff;padding:24px 30px;border-radius:30px;display:flex;gap:10px">${[0,1,2].map(()=>`<span class="dt" style="width:16px;height:16px;border-radius:8px;background:#a9aec6"></span>`).join('')}</div>
+  <div style="position:absolute;left:20px;right:20px;bottom:24px;height:80px;border-radius:40px;background:#fff;border:3px solid #e1e4ef;display:flex;align-items:center;padding:0 28px;font-size:28px;color:#a9aec6;font-weight:600">Message...</div></div></div>
+<div id="dm" class="abs" style="left:0;right:0;top:1035px;text-align:center"><span style="display:inline-block;background:${INK};color:#fff;font-family:'Inter Display';font-weight:900;font-size:80px;padding:12px 50px;border-radius:30px;box-shadow:0 14px 30px rgba(0,0,0,.35)">DM "START"</span></div>
+<div id="site" class="abs fb" style="left:0;right:0;top:1180px;text-align:center;color:#fff;font-size:60px">vvisa.in</div>`,(t,s)=>{
+ fly(s.q('#ph'),t,C(13)-.25,900,500,.8);
+ const m1=s.q('#m1');const q=pr(t,W(13,8)-.2,.4);m1.style.opacity=q>0?1:0;m1.style.transform=`scale(${eb(q)})`;m1.style.transformOrigin='100% 100%';
+ const dots=s.q('#dots'),m2=s.q('#m2');const d0=W(13,8)+.4,d1=d0+1.0;dots.style.opacity=t>d0&&t<d1?1:0;dots.querySelectorAll('.dt').forEach((d,i)=>d.style.transform=`translateY(${-8*Math.max(0,Math.sin(t*10-i))}px)`);
+ const r=pr(t,d1,.4);m2.style.opacity=r>0?1:0;m2.style.transform=`scale(${eb(r)})`;m2.style.transformOrigin='0% 100%';
+ const dm=s.q('#dm');const k=pr(t,W(13,7)-.1,.5);dm.style.opacity=k>0?1:0;dm.style.transform=`scale(${(eb(k)*(1+.04*Math.sin(t*5))).toFixed(3)})`;
+ elev(s.q('#site'),t,W(13,11)-.2,.6);
+});
+EV(C(13)-.25,'whoosh');EV(W(13,7)-.1,'pop');EV(W(13,8)-.2,'pop');EV(W(13,8)+1.4,'ding');EV(W(13,11)-.2,'stamp');EV(KE(13)+.2,'ding2');
+
+// ---------- progress: three buildings light up ----------
+const PG=[S3+.2,W(7,13),S5+.2];const PLB=['COURSE','DEADLINE','PLAN'];
+function prog(t,w){const show=pr(t,S3-.2,.5)*(1-pr(t,S6-.3,.3));const el=$('prog');el.style.opacity=cl(show);if(show<=0)return;
+ const dark=w==='night';const tx=dark?'#fff':INK;let s=`<line x1="40" y1="164" x2="600" y2="164" stroke="${dark?'rgba(255,255,255,.4)':'rgba(31,35,64,.3)'}" stroke-width="6" stroke-linecap="round"/>`;
+ [100,310,520].forEach((x,i)=>{const on=pr(t,PG[i],.6);const h=80+i*24;s+=`<rect x="${x-50}" y="${164-h}" width="100" height="${h}" rx="6" fill="${dark?'#3A4366':'#fff'}" stroke="${tx}" stroke-width="4"/>`;
+  let k=0;for(let wy=164-h+12;wy<150;wy+=24)for(let wx=x-36;wx<x+36;wx+=26){k++;const lit=on*8>k%8+(k>8?2:0);s+=`<rect x="${wx}" y="${wy}" width="16" height="14" fill="${lit?SUN:(dark?'#262D45':'#E5E7F0')}"/>`}
+  if(on>=1)s+=`<circle cx="${x+44}" cy="${164-h-6}" r="18" fill="${GRN}"/><path d="M${x+35} ${164-h-6} l6 6 l11 -12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  s+=`<text x="${x}" y="200" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="26" fill="${tx}">${PLB[i]}</text>`});
+ el.innerHTML=s}
+
+// ---------- captions: pop-spin words on ink box, sun pills behind hero words ----------
+const HERO=CHs.map(ch=>{const out=[];let inH=false;ch.text.replace(/\|/g,' ').split(/\s+/).filter(Boolean).forEach(w=>{if(w.startsWith('*'))inH=true;out.push(inH);if(w.replace(/[.,?!:]+$/,'').endsWith('*'))inH=false});return out});
+function caption(t){const box=$('capbox');let ci=-1;for(let i=0;i<CHs.length;i++){if(t>=C(i)-.08)ci=i}
+ const vis=t>=OP&&ci>=0&&t<(KE(ci)+(ci==CHs.length-1?1.6:.7))&&!(ci<CHs.length-1&&t>=C(ci+1)-.08);
+ $('cap').style.opacity=vis?1:0;if(!vis)return;
+ const ch=CHs[ci];let k=0,h='<span class="tag">DAY 16</span>';box.style.fontSize='54px';
+ ch.text.split('|').forEach(L=>{h+='<span class="ln">';const ws=L.trim().split(' ');ws.forEach((wd,j)=>{const clean=wd.replace(/\*/g,'');const st=ch.wt[k]+OP;const p=pr(t,st-.06,.32);const hero=HERO[ci][k];
+   const sc=p<=0?0:eb(p);h+=`<span class="w${hero?' hero':''}" style="opacity:${cl(p*5).toFixed(3)};transform:scale(${sc.toFixed(3)}) rotate(${((1-eo(p))*-14).toFixed(1)}deg)">${hero?`<span class="pill" style="transform:scaleX(${eo(pr(t,st+.05,.3)).toFixed(3)})"></span>`:''}${clean}</span>${j<ws.length-1?' ':''}`;k++});h+='</span>'});
+ box.innerHTML=h;const sw=box.scrollWidth;if(sw>1000)box.style.fontSize=(54*1000/sw-1)+'px';
+ const ip=pr(t,C(ci)-.08,.3);box.style.transform=`scale(${(.94+.06*eb(ip)).toFixed(3)})`;box.style.opacity=.4+.6*eo(ip)}
+
+// ---------- avatars: wiper swing ----------
+const AVS=[];CHs.forEach((ch,i)=>{const a=C(i)-.1,b=i<CHs.length-1?C(i+1)-.1:DUR+1;ch.av.forEach((n,j)=>AVS.push({n,t:a+j*(b-a)/ch.av.length}))});
+const imgs={};AVS.forEach(a=>{if(!imgs[a.n]){const im=document.createElement('img');im.src='av/'+a.n+'.png';im.style.display='none';$('av').appendChild(im);imgs[a.n]=im}});
+window.AVUSED=Object.keys(imgs);
+function avatar(t){Object.values(imgs).forEach(i=>i.style.display='none');if(t<OP-.1)return;let k=0;for(let i=0;i<AVS.length;i++)if(t>=AVS[i].t)k=i;
+ const lt=t-AVS[k].t;
+ if(lt<.16&&k>0){const im=imgs[AVS[k-1].n],q=eio(lt/.16);im.style.display='block';im.style.transformOrigin='100% 100%';im.style.transform=`translateX(-50%) rotate(${(-70*q).toFixed(1)}deg)`;im.style.opacity=1-q*.5;return}
+ const im=imgs[AVS[k].n];const p=cl((lt-.16)/.6);im.style.display='block';im.style.opacity=1;im.style.transformOrigin='100% 100%';
+ const r=70*(1-eb(p))+1.2*Math.sin(t*1.7+k);im.style.transform=`translateX(-50%) rotate(${r.toFixed(2)}deg)`}
+
+// ---------- headline: letter flip ----------
+let lastHead=-1;function headline(t,si){const h=$('head');if(si<0){h.style.opacity=0;return}const s=SC[si];
+ if(lastHead!==si){let n=0;h.innerHTML='<span id="hwrap" style="display:inline-block;white-space:nowrap">'+s.head.map(([tx,col])=>[...tx].map(c=>`<span class="hl" data-i="${n++}" style="color:${col}">${c}</span>`).join('')).join('')+'</span>';h.style.fontSize='96px';const hw=$('hwrap').offsetWidth;if(hw>980)h.style.fontSize=(96*980/hw)+'px';lastHead=si}
+ h.style.opacity=1;const lt=t-s.t0-.3;h.querySelectorAll('.hl').forEach(l=>{const i=+l.dataset.i;const p=pr(lt,i*.03,.45);l.style.opacity=p>0?1:0;l.style.transform=`rotateY(${((1-eb(p))*-90).toFixed(1)}deg)`});
+ h.style.textShadow=s.world==='sky'?'none':'0 6px 18px rgba(0,0,0,.3)'}
+
+// ---------- opener: cap toss + diploma unroll ----------
+$('op').innerHTML=`<div class="world w-sky" style="position:absolute;inset:0"></div><div id="opd" class="deco"></div>
+<svg width="1080" height="1920" style="position:absolute;inset:0;overflow:visible">
+ <clipPath id="sc"><rect id="scr" x="140" y="640" width="0" height="560"/></clipPath>
+ <g clip-path="url(#sc)"><rect x="140" y="640" width="800" height="560" rx="20" fill="#FFFBF2" stroke="${SUN}" stroke-width="12"/>
+  <text x="540" y="790" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="120" fill="${COR}" letter-spacing="14">DAY</text>
+  <text id="n16" x="540" y="1110" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="300" fill="${INK}">16</text></g>
+ <g id="rod"><rect x="-26" y="620" width="52" height="600" rx="26" fill="${COR}"/><rect x="-12" y="620" width="10" height="600" fill="rgba(255,255,255,.35)"/></g>
+ <g id="ocap"></g><g id="ocf"></g>
+</svg>
+<div id="osub" style="position:absolute;left:0;right:0;top:1300px;text-align:center;color:${INK};font-family:'Inter Display';font-weight:900;font-size:70px;white-space:nowrap"></div>`;
+function opener(t){const op=$('op');if(t>=SC[0].t0){op.style.display='none';return}op.style.display='block';
+ $('opd').innerHTML=deco('sky',t);
+ const p=pr(t,0,1.1);const y=420-Math.sin(Math.PI*p)*360;$('ocap').innerHTML=cap(540+(p-.5)*120,y,1.8,p*720);$('ocap').style.opacity=p<1?1:0;
+ const u=eio(pr(t,.6,.9));$('scr').setAttribute('width',(800*u).toFixed(1));$('rod').setAttribute('transform',`translate(${(140+800*u).toFixed(1)} 0)`);
+ const q=pr(t,1.5,.35);$('n16').setAttribute('transform',`translate(540 1000) scale(${(q>0?eb(q):.01).toFixed(3)}) translate(-540 -1000)`);
+ let cf='';const b=pr(t,1.6,.9);if(b>0&&b<1)for(let i=0;i<24;i++){const an=i/24*Math.PI*2;const r=60+b*420;cf+=`<rect x="${(540+Math.cos(an)*r).toFixed(1)}" y="${(1000+Math.sin(an)*r+b*b*200).toFixed(1)}" width="18" height="10" fill="${[COR,SUN,TEAL,LIL][i%4]}" opacity="${(1-b).toFixed(2)}" transform="rotate(${(b*400+i*30).toFixed(0)} ${(540+Math.cos(an)*r).toFixed(1)} ${(1000+Math.sin(an)*r).toFixed(1)})"/>`}$('ocf').innerHTML=cf;
+ const words='of knowing study visa'.split(' ');$('osub').innerHTML=words.map((w,i)=>{const q=pr(t,1.9+i*.13,.4);return `<span style="display:inline-block;margin:0 10px;opacity:${cl(q*4)};transform:scale(${(q>0?eb(q):0).toFixed(3)}) rotate(${((1-eo(q))*-20).toFixed(1)}deg)">${w}</span>`}).join(' ');
+ op.style.opacity=1}
+EV(.05,'whoosh');EV(.6,'card');EV(1.1,'pop');EV(1.5,'stamp');EV(1.6,'ding');[0,1,2,3].forEach(i=>EV(1.9+i*.13,'pop'));EV(2.6,'ding2');
+
+// ---------- transitions: paper-plane diagonal ribbon ----------
+const TD=.65;
+function sceneIdx(t){let k=-1;SC.forEach((s,i)=>{if(t>=s.t0)k=i});return k}
+window.seek=function(t){
+ opener(t);
+ const si=sceneIdx(t);
+ const cur=si<0?'sky':SC[si].world;setWorld($('wA'),cur);$('decoA').innerHTML=deco(cur,t);
+ let tr=null;for(let i=0;i<SC.length;i++){const s=SC[i];if(t>=s.t0-TD&&t<s.t0)tr={i,p:pr(t,s.t0-TD,TD)}}
+ const nw=$('nw'),ed=$('edge');
+ if(tr){const w=SC[tr.i].world;setWorld($('nww'),w);$('nwd').innerHTML=deco(w,t);
+  const S=-100+3200*eio(tr.p);const x0=S-1920,x1=S;
+  nw.style.clipPath=`polygon(-3000px 0,${x0}px 0,${x1}px 1920px,-3000px 1920px)`;nw.style.display='block';
+  const band=(o,wd,col,extra='')=>`<path d="M${x0+o} -10 L${x1+o} 1930" stroke="${col}" stroke-width="${wd}" ${extra}/>`;
+  let es=band(30,60,COR)+band(72,24,SUN)+band(94,16,TEAL)+band(124,6,'#fff','stroke-dasharray="20 16"');
+  const py=960+Math.sin(tr.p*6)*80;const px=x0+py+60;es+=plane(px,py,2.4,-45,'#fff');
+  ed.innerHTML=es;ed.style.display='block';const z=t<OP?80:40;nw.style.zIndex=z;ed.style.zIndex=z+1}
+ else{nw.style.display='none';ed.style.display='none'}
+ SC.forEach((s,i)=>{s.el.style.display=i===si?'block':'none'});
+ if(si>=0)SC[si].upd(t,SC[si]);
+ headline(t,si);prog(t,cur);caption(t);avatar(t);
+};
+SC.forEach((s,i)=>{EV(s.t0-TD+.05,'whoosh');EV(s.t0-.1,'pop')});
+window.SECT=[[0,'intro'],[3,'half'],[S2,'full'],[S3,'half'],[S4,'full'],[S5,'half'],[S6,'full'],[S7,'outro'],[DUR-.1,'end']];
+window.MFX=[[3,'impact'],[S2,'impact'],[S4,'impact'],[S6,'riser_short'],[S6,'impact'],[S7,'impact'],[S7,'riser_short']];
+window.readyP=Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.fonts.ready);
+seek(0);
+</script></body></html>

@@ -1,0 +1,88 @@
+{
+ "day": 25,
+ "date": "2026-12-10",
+ "country_focus": "General",
+ "theme": "student life / arrival checklist",
+ "topic": "Arrival-week checklist",
+ "hook_text": "Landed abroad? Your first week matters more than you think.",
+ "script": [
+  {
+   "time": "0-3",
+   "voiceover": "",
+   "on_screen_text": "DAY 25 of knowing study visa",
+   "visual": "opener"
+  },
+  {
+   "time": "3-7",
+   "voiceover": "Landed abroad? Your first week matters more than you think.",
+   "on_screen_text": "Landed abroad? Your first week matters",
+   "visual": "boarding pass lands on a calendar with 7 day tiles"
+  },
+  {
+   "time": "7-13",
+   "voiceover": "Some tasks have deadlines, so check your university emails and official immigration website before you fly.",
+   "on_screen_text": "Some tasks have deadlines | check official sources",
+   "visual": "university email + official immigration browser with a clock"
+  },
+  {
+   "time": "13-19",
+   "voiceover": "A common mistake is doing the fun stuff first. Another is keeping every document in one bag, with no copies.",
+   "on_screen_text": "Fun stuff first | and no copies",
+   "visual": "party hat card vs one overstuffed bag, COPIES crossed"
+  },
+  {
+   "time": "19-22",
+   "voiceover": "So sort your arrival week into three jobs.",
+   "on_screen_text": "Arrival week = 3 jobs",
+   "visual": "hexagon 3 over seven day tiles"
+  },
+  {
+   "time": "22-29",
+   "voiceover": "First, stay legal. Check if you must register your address, collect a residence permit, or report your arrival.",
+   "on_screen_text": "1. Stay legal | register / permit / report",
+   "visual": "residence permit card + address form, STEP 1 bar"
+  },
+  {
+   "time": "29-36",
+   "voiceover": "Second, get set up. Local SIM, university enrolment, bank account, and health cover or a doctor.",
+   "on_screen_text": "2. Get set up | SIM, enrolment, bank, health",
+   "visual": "SIM, student ID, bank card, health cover tiles, STEP 2"
+  },
+  {
+   "time": "36-43",
+   "voiceover": "Third, stay safe. Save the emergency number, photograph your room on day one, and keep your passport secure.",
+   "on_screen_text": "3. Stay safe | emergency no., room photos, passport",
+   "visual": "phone with emergency contact, room photo frames, passport in a zip pouch, STEP 3"
+  },
+  {
+   "time": "43-46",
+   "voiceover": "Deadlines first. Comfort can wait.",
+   "on_screen_text": "Deadlines first. Comfort can wait.",
+   "visual": "hourglass vs sofa, deadlines card wins"
+  },
+  {
+   "time": "46-52",
+   "voiceover": "Flying soon? Save this, then DM START to V Visa, or visit vvisa dot in.",
+   "on_screen_text": "Save this | DM START | vvisa.in",
+   "visual": "save-able ARRIVAL WEEK CHECKLIST card, then phone DM START + vvisa.in"
+  }
+ ],
+ "video_generation_prompts": [],
+ "voiceover_full": "Landed abroad? Your first week matters more than you think. Some tasks have deadlines, so check your university emails and official immigration website before you fly. A common mistake is doing the fun stuff first. Another is keeping every document in one bag, with no copies. So sort your arrival week into three jobs. First, stay legal. Check if you must register your address, collect a residence permit, or report your arrival. Second, get set up. Local SIM, university enrolment, bank account, and health cover or a doctor. Third, stay safe. Save the emergency number, photograph your room on day one, and keep your passport secure. Deadlines first. Comfort can wait. Flying soon? Save this, then DM START to V Visa, or visit vvisa dot in.",
+ "music_mood": "bright, travel-morning, mid tempo",
+ "caption": "Day 25 of knowing study visa: your arrival-week checklist.\n\nStay legal: check registration, residence permit or arrival reporting deadlines.\nGet set up: local SIM, enrolment, bank account, health cover or a doctor.\nStay safe: emergency number, room photos, passport and copies.\n\nSave this for your flight week and send it to a friend who is flying soon.\n\nGeneral guidance only. Rules change, so confirm with official sources or talk to our counsellors.",
+ "hashtags": [
+  "#studyabroad",
+  "#studyvisa",
+  "#indianstudents",
+  "#internationalstudents",
+  "#studyoverseas",
+  "#arrivalchecklist",
+  "#vvisa",
+  "#mittoX"
+ ],
+ "cta": "Flying soon? Save this, then DM START or visit vvisa.in.",
+ "alt_text": "Animated checklist of what an international student should do in the first week abroad: stay legal, get set up, stay safe.",
+ "cover_text": "Day 25 of knowing study visa",
+ "confidence_check": "General arrival tasks only; registration and permit deadlines vary by country, so no dates or amounts are stated and viewers are sent to official sources."
+}

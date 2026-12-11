@@ -1,0 +1,72 @@
+{
+  "day": 19,
+  "date": "2026-12-03",
+  "country_focus": "General",
+  "theme": "Myths vs facts",
+  "topic": "5 study visa myths busted",
+  "hook_text": "Heard a study visa tip from a friend? It could be a myth.",
+  "script": [
+    {
+      "time": "0-4s",
+      "voiceover": "Heard a study visa tip from a friend? It could be a myth.",
+      "on_screen_text": "A friend's tip? Maybe a *myth*",
+      "visual": "Chat bubble with a stamp MYTH?"
+    },
+    {
+      "time": "4-9s",
+      "voiceover": "Real rules come from official immigration websites, not group chats or old videos.",
+      "on_screen_text": "Rules come from *official* sites",
+      "visual": "Official website with magnifier vs noisy group chat"
+    },
+    {
+      "time": "9-22s",
+      "voiceover": "Five common myths. An offer letter means a visa. Only toppers get approved. A big bank balance is enough. One refusal always ends your plan. An agent can guarantee your visa. All five are false.",
+      "on_screen_text": "*5* myths, all false",
+      "visual": "Five cards crossed out one by one"
+    },
+    {
+      "time": "22-26s",
+      "voiceover": "So before you believe any tip, run three checks.",
+      "on_screen_text": "*3* checks",
+      "visual": "Big 3 with three card backs"
+    },
+    {
+      "time": "26-42s",
+      "voiceover": "First, check the source. Is it on an official immigration or university website? Second, check the date. Rules change, so old advice can mislead you. Third, check your own case. Your country, course and funds may differ from your friend's.",
+      "on_screen_text": "Source | Date | *Your* case",
+      "visual": "Three step cards with step bar"
+    },
+    {
+      "time": "42-47s",
+      "voiceover": "Don't copy a friend's visa story. Check your own facts.",
+      "on_screen_text": "Check *your* facts",
+      "visual": "Copied story vs own checklist"
+    },
+    {
+      "time": "47-53s",
+      "voiceover": "Heard something confusing? DM START or visit V Visa dot in.",
+      "on_screen_text": "*DM START* | vvisa.in",
+      "visual": "Phone DM chat, DM START chip"
+    }
+  ],
+  "video_generation_prompts": [
+    "Reference only: chat bubble stamped MYTH?, five crossed-out cards, three check cards, DM CTA"
+  ],
+  "voiceover_full": "Heard a study visa tip from a friend? It could be a myth. Real rules come from official immigration websites, not group chats or old videos. Five common myths. An offer letter means a visa. Only toppers get approved. A big bank balance is enough. One refusal always ends your plan. An agent can guarantee your visa. All five are false. So before you believe any tip, run three checks. First, check the source. Is it on an official immigration or university website? Second, check the date. Rules change, so old advice can mislead you. Third, check your own case. Your country, course and funds may differ from your friend's. Don't copy a friend's visa story. Check your own facts. Heard something confusing? DM START or visit V Visa dot in.",
+  "music_mood": "Upbeat, curious, light percussion",
+  "caption": "Day 19 of knowing study visa: 5 study visa myths busted. An offer letter is not a visa, and no agent can guarantee one. Before you trust a tip, check the source, the date and your own case. Save this and send it to a friend who is applying. DM START or visit vvisa.in.\n\nGeneral guidance only. Rules change, so confirm with official sources or talk to our counsellors.",
+  "hashtags": [
+    "#studyabroad",
+    "#studyvisa",
+    "#indianstudents",
+    "#visamyths",
+    "#visatips",
+    "#studyoverseas",
+    "#vvisa",
+    "#mittoX"
+  ],
+  "cta": "DM START or visit vvisa.in",
+  "alt_text": "Vertical reel busting five common study visa myths and giving three checks: source, date and your own case.",
+  "cover_text": "Day 19 of knowing study visa",
+  "confidence_check": "General principles only (offer is not a visa, nobody can guarantee a visa, verify on official sites), with no fees, thresholds or dates."
+}

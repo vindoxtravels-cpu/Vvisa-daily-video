@@ -1,0 +1,374 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Day 8 Germany study visa basics</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#123D2E;font-family:'Inter','DejaVu Sans',sans-serif}
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute}
+#cap{position:absolute;left:60px;top:170px;width:960px;height:340px;z-index:8}
+.chunk{position:absolute;left:0;top:0;width:960px;height:340px;display:none;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px 18px;text-align:center}
+.wm{display:inline-block;overflow:hidden;padding:0 4px 14px;margin-bottom:-14px;position:relative}
+.w{display:inline-block;font-weight:800;line-height:1.12;letter-spacing:-1px;position:relative}
+.ul{position:absolute;left:4px;right:4px;bottom:8px;height:10px;border-radius:5px;transform-origin:0 50%}
+#logo{position:absolute;left:40px;top:46px;padding:8px 26px;background:#fff;border-radius:44px;box-shadow:0 8px 24px rgba(5,30,20,.35);z-index:20}
+#logo img{height:60px;display:block}
+#bar{position:absolute;left:60px;top:1884px;width:960px;height:12px;border-radius:6px;background:rgba(150,140,110,.35);z-index:20}
+#barf{position:absolute;left:0;top:0;height:12px;border-radius:6px;background:linear-gradient(90deg,#1F5C45,#E8B04B,#C8702E)}
+#av{position:absolute;right:-6px;bottom:-10px;width:560px;height:470px;z-index:10}
+#av img{position:absolute;right:0;bottom:0;max-width:500px;max-height:440px;display:none;transform-origin:70% 100%}
+.card{position:absolute;border-radius:30px}
+.lt{background:#FFF9EE;color:#10241C;border:5px solid #10241C;box-shadow:0 16px 0 rgba(16,36,28,.16),0 30px 60px rgba(16,36,28,.18)}
+.dk{background:#1A4A38;color:#FFF9EE;border:5px solid #E8B04B;box-shadow:0 16px 0 rgba(0,0,0,.2),0 30px 60px rgba(0,0,0,.35)}
+.chip{position:absolute;border-radius:60px;padding:0 32px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:38px;white-space:nowrap;height:80px;border:5px solid #10241C}
+.mono{font-family:'DejaVu Sans Mono',monospace;letter-spacing:3px;font-weight:700;text-transform:uppercase}
+.ln{position:absolute;height:14px;border-radius:7px;background:#10241C;opacity:.18}
+</style></head><body>
+<div id="root">
+  <canvas id="bgc" class="a" width="1080" height="1920" style="left:0;top:0"></canvas>
+  <div id="stage" class="a" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <div id="cap"></div>
+  <div id="logo"><img src="logo.png"></div>
+  <div id="av"></div>
+  <div id="bar"><div id="barf"></div></div>
+</div>
+<script src="words.js"></script>
+<script>
+const VO=3.0;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eb=x=>{x=clamp(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const el=x=>{x=clamp(x);return x===0||x===1?x:Math.pow(2,-9*x)*Math.sin((x*10-.75)*(2*Math.PI/3))+1};
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const pr=(t,a,d)=>clamp((t-a)/d);
+// seeded randomness (mulberry32)
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(808);
+function D(parent,css,html,cls){const e=document.createElement('div');if(cls)e.className=cls;e.style.cssText='position:absolute;'+css;if(html!=null)e.innerHTML=html;parent.appendChild(e);return e}
+const INK='#10241C',FOREST='#123D2E',FOREST2='#0E3226',PINE='#1F5C45',SAND='#F3E7CF',SAND2='#EFE0C0',COPPER='#C8702E',GOLD='#E8B04B',CREAM='#FFF9EE',BRICK='#C2412D',LEAF='#4FA36B';
+const SFX=[];const E=(t,k)=>SFX.push([+t.toFixed(2),k]);
+
+/* ---------- script / captions (word-synced from STT timestamps) ---------- */
+const CHUNKS=[
+ "Got a German *admission letter?*",
+ "That's not your *visa* yet.",
+ "The visa is a *separate step.*",
+ "Official German websites and|embassy pages list *exactly* what's needed.",
+ "Many students celebrate the admission,|then start the visa process *late.*",
+ "Others send documents that|*don't match* each other.",
+ "Both *slow everything down.*",
+ "So remember *three steps.*",
+ "*First,* your admission.",
+ "Keep your university letter ready,",
+ "and check if your course is|in *English or German,*",
+ "because *language proof*|depends on it.",
+ "*Second,* your funds.",
+ "Germany asks you to show|you can *support yourself,*",
+ "and many students use|a *blocked account.*",
+ "The amount changes, so check the|*official website* for current numbers.",
+ "*Third,* insurance|and your appointment.",
+ "Arrange *health cover,*",
+ "then book your embassy or|consulate slot *early.*",
+ "Don't just get admitted.",
+ "Get *visa-ready.*",
+ "Want a simple *checklist?*",
+ "*DM START* to V-Visa|or visit vvisa.in"];
+const CS=[],CE=[];const CHW=[];
+(function(){let wi=0;CHUNKS.forEach((s,ci)=>{const n=s.replace(/\|/g,' ').split(' ').length;const ws=WT.slice(wi,wi+n);CHW.push(ws);CS.push(VO+ws[0][1]);CE.push(VO+ws[n-1][2]);wi+=n});
+ if(wi!==WT.length)console.log('WORD COUNT MISMATCH',wi,WT.length)})();
+const DUR=Math.ceil((CE[CE.length-1]+1.6)*10)/10;
+window.DUR=DUR;window.CS=CS;window.SFX=SFX;
+const M=(i,f)=>CS[i]+(CE[i]-CS[i])*f;
+const W=(ci,k)=>VO+CHW[ci][k][1]; // start of k-th word in chunk
+
+/* ---------- worlds: L = warm sand, D = forest, B = copper CTA ---------- */
+const PLAN=[
+ [0,'D',FOREST],          //0 opener
+ [CS[0],'L',SAND],        //1 hook
+ [CS[2],'D',FOREST2],     //2 separate step
+ [CS[3],'L',SAND2],       //3 official websites
+ [CS[4],'D',FOREST],      //4 late
+ [CS[5],'L',SAND],        //5 mismatch + slow
+ [CS[7],'D',FOREST2],     //6 three steps
+ [CS[8],'L',SAND2],       //7 step 1
+ [CS[12],'D',FOREST],     //8 step 2
+ [CS[16],'L',SAND],       //9 step 3
+ [CS[19],'D',FOREST2],    //10 payoff
+ [CS[21],'B',COPPER]];    //11 CTA
+function worldAt(t){let k=0;PLAN.forEach((p,i)=>{if(t>=p[0])k=i});return k}
+PLAN.forEach((p,i)=>{if(i)E(p[0],'whoosh')});
+const bgc=document.getElementById('bgc'),ctx=bgc.getContext('2d');
+// NEW for day 8: drifting topographic contour map (seeded centres) + compass grid ticks
+const CENT=[0,1,2].map(()=>[R()*1080,300+R()*1400,R()*6.28]);
+function paintWorld(p,t,k){const light=p[1]==='L',cta=p[1]==='B';
+ ctx.fillStyle=p[2];ctx.fillRect(0,0,1080,1920);
+ const col=light?'rgba(200,112,46,':cta?'rgba(255,249,238,':'rgba(232,176,75,';
+ ctx.lineWidth=3;
+ CENT.forEach(([cx,cy,ph],ci)=>{const x0=cx+Math.sin(t*.12+ph+k)*60,y0=cy+Math.cos(t*.1+ph)*50;
+  for(let r=1;r<=9;r++){const rad=r*78;ctx.strokeStyle=col+(r%3===0?(light?.30:.24):(light?.15:.12))+')';ctx.beginPath();
+   for(let a=0;a<=64;a++){const th=a/64*6.2832;const wob=1+.16*Math.sin(th*3+ph+r*.7+t*.25)+.08*Math.sin(th*5-ph*2+t*.18);const x=x0+Math.cos(th)*rad*wob*1.1,y=y0+Math.sin(th)*rad*wob*.85;a?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+   ctx.closePath();ctx.stroke()}});
+ // map grid ticks
+ ctx.fillStyle=col+(light?.35:.3)+')';for(let y=120;y<1920;y+=160)for(let x=60;x<1080;x+=160){ctx.fillRect(x-9,y-1.5,18,3);ctx.fillRect(x-1.5,y-9,3,18)}
+ const g=ctx.createRadialGradient(540,980,100,540,980,1150);g.addColorStop(0,light?'rgba(255,255,255,.35)':cta?'rgba(255,210,140,.35)':'rgba(79,163,107,.20)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920)}
+// NEW for day 8: CLOCK-WIPE transition (radar sweep from 12 o'clock with copper/gold hand)
+function drawBg(t){const k=worldAt(t);const cur=PLAN[k];
+ if(k===0){paintWorld(cur,t,0);return}
+ const T=t-cur[0],D_=.75;if(T>D_){paintWorld(cur,t,k);return}
+ paintWorld(PLAN[k-1],t,k-1);
+ const q=eio(T/D_),cx=540,cy=1000,a0=-Math.PI/2,dir=k%2?1:-1,a1=a0+dir*q*Math.PI*2;
+ ctx.save();ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,2400,a0,a1,dir<0);ctx.closePath();ctx.clip();paintWorld(cur,t,k);ctx.restore();
+ ctx.save();ctx.strokeStyle=cur[1]==='L'?COPPER:GOLD;ctx.lineWidth=14;ctx.lineCap='round';ctx.globalAlpha=1-q*.3;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a1)*2400,cy+Math.sin(a1)*2400);ctx.stroke();
+ ctx.fillStyle=cur[1]==='L'?COPPER:GOLD;ctx.beginPath();ctx.arc(cx,cy,26*(1-q)+4,0,7);ctx.fill();ctx.restore()}
+
+/* ---------- avatars: all 44 clean stickers, "portal pop" (NEW) ---------- */
+const AVSEQ=[['s07','polo_oh'],['s19','polo_hmm'],['s10','polo_chillbro'],['s22','s12'],['s04','polo_sleeptime'],['polo_confused','s13'],['s17','sad'],['s09','polo_cool'],['s21','polo_idea'],['s18','thumbs'],['think','s02'],['s06','s03'],['s01','polo_goodjob'],['s14','s16'],['s05','polo_haha'],['s15','angry'],['s11','polo_hmph'],['headache','polo_argh'],['s08','polo_sad'],['s20','s20'],['polo_yes','s23'],['s00','polo_please'],['polo_you','s04']];
+const AVI={};const avBox=document.getElementById('av');
+[...new Set(AVSEQ.flat())].forEach(f=>{const i=document.createElement('img');i.src='av/'+f+'.png';avBox.appendChild(i);AVI[f]=i});
+const AVT=[[0,null]];AVSEQ.forEach(([a,b],i)=>{AVT.push([CS[i],a]);if(b!==a&&CE[i]-CS[i]>1.1)AVT.push([M(i,.55),b])});
+function updAv(t){let k=0;AVT.forEach((a,i)=>{if(t>=a[0])k=i});const [t0,f]=AVT[k];
+ for(const n in AVI)AVI[n].style.display=(n===f)?'block':'none';if(!f)return;
+ const im=AVI[f],T=t-t0,b=Math.sin(t*2.4)*5;
+ const r=eo(pr(T,0,.3))*80;im.style.clipPath=`circle(${r}% at 60% 70%)`;
+ const s=.85+.15*el(pr(T,0,.6));im.style.transform=`translateY(${b}px) rotate(${Math.sin(t*1.3)*2}deg) scale(${s})`}
+
+/* ---------- captions: mask-rise words + copper underline draw on hero words (NEW) ---------- */
+const CH=[];
+(function(){const cap=document.getElementById('cap');
+ CHUNKS.forEach((s,ci)=>{const lines=s.split('|');let on=false,wi=0;
+  const div=document.createElement('div');div.className='chunk';cap.appendChild(div);const ws=[];
+  lines.forEach((l,li)=>{l.split(' ').forEach(tk=>{if(tk.startsWith('*')){on=true;tk=tk.slice(1)}let k=on;if(tk.endsWith('*')){tk=tk.slice(0,-1);on=false}
+    const m=document.createElement('span');m.className='wm';const w=document.createElement('span');w.className='w';w.textContent=tk;m.appendChild(w);let u=null;if(k){u=document.createElement('div');u.className='ul';m.appendChild(u)}
+    div.appendChild(m);ws.push({el:w,u,k,t:VO+CHW[ci][wi][1]});wi++});
+   if(false){const br=document.createElement('div');br.style.cssText='flex-basis:100%;height:0';div.appendChild(br)}});
+  const tl=s.replace(/[*|]/g,'').length;const ml=Math.max(...lines.map(l=>l.replace(/\*/g,'').length));const fs=Math.max(62,Math.min(100,Math.floor(960*2.5/(tl*.56)),Math.floor(960/(ml*.50))));
+  CH.push({t0:CS[ci]-.12,ws,div,fs})});
+ CH.forEach((c,i)=>{c.t1=i<CH.length-1?CH[i+1].t0:DUR})})();
+function updCap(t){const world=PLAN[worldAt(t)][1];const light=world==='L',cta=world==='B';
+ const tc=light?INK:CREAM,hc=cta?INK:(light?COPPER:GOLD),uc=cta?CREAM:(light?INK:COPPER);
+ let act=null;CH.forEach(c=>{if(t>=c.t0&&t<c.t1)act=c});
+ CH.forEach(c=>{c.div.style.display=(c===act)?'flex':'none'});if(!act)return;
+ act.ws.forEach(o=>{const T=t-(o.t-.1);const q=eb(pr(T,0,.32));
+  o.el.style.fontSize=act.fs+'px';o.el.style.transform=`translateY(${(1-q)*110}%)`;o.el.style.color=o.k?hc:tc;
+  o.el.style.textShadow=light?'0 3px 0 rgba(255,255,255,.7)':'0 5px 0 rgba(0,0,0,.35)';
+  if(o.u){o.u.style.background=uc;o.u.style.transform=`scaleX(${eio(pr(T,.2,.35))})`}})}
+
+/* ---------- NEW day-8 animation set ---------- */
+const stage=document.getElementById('stage');const SC=[];
+function scene(i,build,upd){const root=D(stage,'left:0;top:0;width:1080px;height:1920px;display:none');const c=build(root);SC.push({i,root,c,upd})}
+function chip(p,txt,css,bg,col,fs){return D(p,css+`;background:${bg};color:${col};${fs?'font-size:'+fs+'px':''}`,txt,'chip')}
+function show(e,t,a){e.style.opacity=clamp(pr(t,a,.12))}
+// unfold: paper unfolding from its top edge (rotateX)
+function unfold(e,t,a,d=.6){show(e,t,a);const p=eb(pr(t,a,d));e.style.transformOrigin='50% 0';e.style.transform=`perspective(1400px) rotateX(${(1-p)*-88}deg)`}
+// pendulum: drops from above on a string and swings to rest
+function pendulum(e,t,a,amp=16){show(e,t,a);const T=t-a;const y=(1-eo(pr(T,0,.4)))*-700;const r=T>0?amp*Math.exp(-T*3.2)*Math.sin(T*9):0;e.style.transformOrigin='50% -200px';e.style.transform=`translateY(${y}px) rotate(${r}deg)`}
+// zoom-through: arrives from in front of the camera with blur
+function zoomIn(e,t,a,d=.5){show(e,t,a);const p=eo(pr(t,a,d));e.style.transform=`scale(${2.3-1.3*p})`;e.style.filter=`blur(${(1-p)*14}px)`}
+// rails: slides along a rail with skew from speed, overshoot
+function rail(e,t,a,dir=1,d=.6){show(e,t,a);const p=eb(pr(t,a,d));const v=1-eo(pr(t,a,d*.7));e.style.transform=`translateX(${(1-p)*900*dir}px) skewX(${-v*18*dir}deg)`}
+// tick draw (svg path with pathLength=1)
+function tickSvg(sz,col){return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><path pathLength="1" d="M18 54 L42 76 L84 26" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg>`}
+function drawTick(e,t,a){const p=e.querySelector('path');if(p)p.style.strokeDashoffset=1-eio(pr(t,a,.35))}
+function crossSvg(sz,col){return `<svg width="${sz}" height="${sz}" viewBox="0 0 100 100"><path pathLength="1" d="M22 22 L78 78 M78 22 L22 78" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" style="stroke-dasharray:1;stroke-dashoffset:1"/></svg>`}
+function stepBar(root,light){const d=[];for(let i=0;i<3;i++)d.push(D(root,`left:${540+(i-1)*250-110}px;top:560px;width:220px;height:70px;border-radius:35px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;letter-spacing:3px;border:5px solid ${light?INK:GOLD}`,'STEP '+(i+1)));return d}
+function updStep(pp,n,light,T){pp.forEach((p,i)=>{const cur=i===n,done=i<n;p.style.background=cur?COPPER:(done?LEAF:(light?CREAM:'rgba(255,255,255,.08)'));p.style.color=cur||done?CREAM:(light?INK:'rgba(255,249,238,.7)');
+ unfold(p,T,.05+i*.08,.45);p.style.transform+=` scale(${cur?1.07:.93})`})}
+const FLAG='<div style="display:flex;height:22px;border-radius:6px;overflow:hidden"><div style="flex:1;background:#1b1b1b"></div><div style="flex:1;background:#D7322A"></div><div style="flex:1;background:#F2C230"></div></div>';
+function lines(p,x,y,ws,gap=34){ws.forEach((w,i)=>D(p,`left:${x}px;top:${y+i*gap}px;width:${w}px`,null,'ln'))}
+
+/* ===== 0 Opener: conveyor belt delivers 0 and 8 (NEW) ===== */
+scene(0,root=>{const d={};
+ d.day=D(root,`left:0;top:520px;width:1080px;text-align:center;font-weight:900;font-size:160px;letter-spacing:22px;color:${CREAM}`,'DAY');
+ d.belt=D(root,`left:120px;top:1110px;width:840px;height:46px;border-radius:23px;background:${INK};border:5px solid ${GOLD};overflow:hidden`,
+  `<div class="stripes" style="position:absolute;left:-80px;top:0;width:1100px;height:46px;background:repeating-linear-gradient(90deg,${GOLD} 0 18px,transparent 18px 60px);opacity:.5"></div>`);
+ d.gears=[150,930].map(x=>D(root,`left:${x-45}px;top:1088px;width:90px;height:90px;border-radius:45px;border:12px dashed ${COPPER};background:${INK}`));
+ d.dg=['0','8'].map((n,i)=>D(root,`left:${300+i*250}px;top:740px;width:230px;height:360px;border-radius:30px;background:${i?COPPER:CREAM};border:6px solid ${INK};box-shadow:0 14px 0 rgba(0,0,0,.35);font-size:290px;font-weight:900;line-height:350px;text-align:center;color:${i?CREAM:INK}`,n));
+ d.sub=D(root,`left:0;top:1230px;width:1080px;text-align:center;font-weight:800;font-size:62px;color:${CREAM}`,`of knowing <span style="display:inline-block;background:${GOLD};color:${INK};border-radius:14px;padding:0 16px">study visa</span>`);
+ E(.1,'whoosh');E(.55,'card');E(1.15,'card');E(.95,'pop');E(1.55,'pop');E(2.0,'ding');
+ return d},(c,t)=>{
+ unfold(c.day,t,.05,.55);
+ c.belt.firstChild.style.transform=`translateX(${-(t*160)%60}px)`;c.gears.forEach(g=>g.style.transform=`rotate(${t*200}deg)`);
+ c.dg.forEach((e,i)=>{const a=.45+i*.6;const p=eo(pr(t,a,.55));const land=pr(t,a+.55,.4);const bump=land>0&&land<1?Math.sin(land*Math.PI)*-30:0;
+  e.style.opacity=clamp(pr(t,a,.1));e.style.transform=`translateX(${(1-p)*(900-i*250)}px) translateY(${bump}px) rotate(${(1-p)*-8}deg)`});
+ unfold(c.sub,t,1.9,.5)});
+
+/* ===== 1 Hook: admission letter vs passport ===== */
+scene(1,root=>{const d={};
+ d.let=D(root,'left:100px;top:640px;width:430px;height:560px',null,'card lt');
+ D(d.let,'left:30px;top:30px;width:360px',FLAG);
+ D(d.let,`left:30px;top:72px;font-weight:900;font-size:34px;letter-spacing:2px`,'UNIVERSITY');
+ D(d.let,`left:30px;top:116px;font-size:26px;opacity:.7`,'Letter of admission');
+ lines(d.let,30,180,[360,320,350,250,300]);
+ d.st=D(d.let,`left:60px;top:380px;padding:10px 26px;border:7px solid ${LEAF};color:${LEAF};border-radius:16px;font-weight:900;font-size:50px;transform:rotate(-8deg)`,'ADMITTED');
+ d.pp=D(root,`left:640px;top:690px;width:330px;height:460px;border-radius:26px;background:${PINE};border:5px solid ${INK};box-shadow:0 16px 0 rgba(16,36,28,.2);color:${GOLD};text-align:center`,
+  `<div style="margin-top:50px;font-weight:900;font-size:42px;letter-spacing:6px">PASSPORT</div><div style="margin:40px auto 0;width:140px;height:140px;border-radius:70px;border:8px solid ${GOLD}"></div>`);
+ d.slot=D(d.pp,`left:40px;top:320px;width:250px;height:100px;border-radius:18px;border:5px dashed ${GOLD};font-weight:900;font-size:40px;line-height:90px;color:${GOLD}`,'VISA ?');
+ d.ne=D(root,`left:480px;top:830px;width:180px;height:180px;border-radius:90px;background:${COPPER};border:6px solid ${INK};font-size:130px;font-weight:900;color:${CREAM};text-align:center;line-height:165px;z-index:3`,'≠');
+ d.c=chip(root,'admission ≠ visa','left:290px;top:1290px;',INK,CREAM,44);
+ E(CS[0]+.2,'card');E(CS[0]+.7,'card');E(W(0,3),'stamp');E(CS[1]+.1,'pop');E(CS[1]+.6,'pop');
+ return d},(c,t)=>{
+ pendulum(c.let,t,CS[0]+.15);rail(c.pp,t,CS[0]+.6,1);
+ const s=pr(t,W(0,3),.16);c.st.style.opacity=s>0?1:0;c.st.style.transform=`rotate(-8deg) scale(${s>=1?1:2.4-1.4*eo(s)})`;
+ zoomIn(c.ne,t,CS[1]+.05);c.slot.style.opacity=.4+.6*Math.abs(Math.sin(t*4));
+ unfold(c.c,t,CS[1]+.6)});
+
+/* ===== 2 Separate step: two stops on a route ===== */
+scene(2,root=>{const d={};
+ d.path=D(root,'left:0;top:0;width:1080px;height:1920px',`<svg width="1080" height="1920"><path pathLength="1" d="M300 1010 C 420 1250, 660 1250, 780 1010" fill="none" stroke="${GOLD}" stroke-width="12" stroke-dasharray="0.03 0.02" stroke-linecap="round"/></svg>`);
+ d.a=D(root,'left:110px;top:690px;width:380px;height:320px',`<div style="margin:40px 0 0;text-align:center;font-weight:900;font-size:48px">Admission</div><div style="position:absolute;left:125px;top:120px">${tickSvg(130,LEAF)}</div>`,'card dk');
+ d.b=D(root,'left:590px;top:690px;width:380px;height:320px',`<div style="margin:40px 0 0;text-align:center;font-weight:900;font-size:48px">Visa</div><svg style="position:absolute;left:135px;top:120px" width="110" height="130" viewBox="0 0 110 130"><path d="M25 60 V40 a30 30 0 0 1 60 0 V60" fill="none" stroke="${GOLD}" stroke-width="12"/><rect x="10" y="58" width="90" height="66" rx="14" fill="${COPPER}" stroke="${INK}" stroke-width="6"/></svg>`,'card dk');
+ d.dot=D(root,`left:0;top:0;width:44px;height:44px;border-radius:22px;background:${CREAM};border:6px solid ${COPPER}`);
+ d.c=chip(root,'a separate step','left:330px;top:1290px;',GOLD,INK,44);
+ E(CS[2]+.15,'card');E(CS[2]+.45,'card');E(W(2,4),'pop');
+ return d},(c,t)=>{const T=t-CS[2];
+ unfold(c.a,t,CS[2]+.1);unfold(c.b,t,CS[2]+.4);drawTick(c.a,t,CS[2]+.6);
+ const q=eio(pr(T,.6,1.2));const x=300+(780-300)*q,y=1010+Math.sin(q*Math.PI)*180;c.dot.style.opacity=clamp(pr(T,.6,.1));c.dot.style.left=(x-22)+'px';c.dot.style.top=(y-22)+'px';
+ c.path.firstChild.firstChild.style.opacity=clamp(pr(T,.5,.3));
+ rail(c.c,t,W(2,4),-1)});
+
+/* ===== 3 Official websites list what is needed ===== */
+scene(3,root=>{const d={};
+ d.br=D(root,'left:90px;top:600px;width:900px;height:640px;overflow:hidden',null,'card lt');
+ D(d.br,`left:0;top:0;width:900px;height:90px;background:${PINE}`,`<div style="position:absolute;left:30px;top:30px;display:flex;gap:14px">${[BRICK,GOLD,LEAF].map(c=>`<div style="width:28px;height:28px;border-radius:14px;background:${c}"></div>`).join('')}</div><div style="position:absolute;left:170px;top:18px;width:690px;height:54px;border-radius:27px;background:${CREAM};font-size:28px;line-height:54px;padding-left:26px;color:${INK}" class="mono">official website</div>`);
+ D(d.br,'left:40px;top:120px;width:300px',FLAG);
+ D(d.br,`left:40px;top:160px;font-weight:900;font-size:40px`,'Student visa: what you need');
+ d.rows=['Admission letter','Proof of funds','Health insurance','Appointment'].map((s,i)=>{const r=D(d.br,`left:40px;top:${240+i*92}px;width:820px;height:76px;border-radius:18px;background:${SAND};display:flex;align-items:center;gap:16px;font-size:36px;font-weight:700;padding-left:14px`,`${tickSvg(56,LEAF)}<span>${s}</span>`);return r});
+ d.mag=D(root,'left:0;top:0;width:200px;height:240px',`<svg width="200" height="240" viewBox="0 0 200 240"><circle cx="90" cy="90" r="70" fill="rgba(232,176,75,.25)" stroke="${INK}" stroke-width="14"/><path d="M140 140 L190 230" stroke="${COPPER}" stroke-width="26" stroke-linecap="round"/></svg>`);
+ d.c=chip(root,'official sources ✓','left:300px;top:1290px;',LEAF,CREAM,44);
+ E(CS[3]+.1,'card');[0,1,2,3].forEach(i=>E(CS[3]+1.0+i*.55,'tick'));E(W(3,7),'ding');
+ return d},(c,t)=>{const T=t-CS[3];
+ zoomIn(c.br,t,CS[3]+.05);c.rows.forEach((r,i)=>{rail(r,t,CS[3]+.5+i*.2,1,.5);drawTick(r,t,CS[3]+1.0+i*.55)});
+ const k=clamp((T-1)/2.4)*3;c.mag.style.opacity=clamp(pr(T,.8,.2));c.mag.style.left=(700+Math.sin(T*2)*30)+'px';c.mag.style.top=(800+k*92)+'px';
+ unfold(c.c,t,W(3,7))});
+
+/* ===== 4 Celebrate, then start late ===== */
+scene(4,root=>{const d={};
+ d.a=D(root,'left:90px;top:660px;width:420px;height:420px',`<div style="margin-top:150px;text-align:center;font-weight:900;font-size:54px">Admitted!</div><div style="text-align:center;font-size:30px;opacity:.75">celebrations</div>`,'card dk');
+ const cr=rng(44);d.conf=Array.from({length:26},()=>{const e=D(root,`left:300px;top:760px;width:${14+cr()*12}px;height:${22+cr()*16}px;border-radius:4px;background:${[GOLD,COPPER,LEAF,CREAM,BRICK][Math.floor(cr()*5)]}`);e.v=[(cr()-.5)*900,-500-cr()*700,cr()*720];return e});
+ d.cal=D(root,'left:570px;top:660px;width:420px;height:520px;overflow:hidden',null,'card lt');
+ D(d.cal,`left:0;top:0;width:420px;height:90px;background:${BRICK};color:${CREAM};font-weight:900;font-size:40px;text-align:center;line-height:90px`,'VISA PREP');
+ d.days=[];for(let i=0;i<20;i++){const x=30+(i%5)*74,y=120+Math.floor(i/5)*92;const e=D(d.cal,`left:${x}px;top:${y}px;width:62px;height:72px;border-radius:12px;background:${SAND};font-weight:800;font-size:28px;text-align:center;line-height:72px`,String(i+1));
+  const xx=D(e,'left:4px;top:6px;width:54px;height:60px',crossSvg(54,BRICK));d.days.push(xx)}
+ d.late=D(root,`left:600px;top:1050px;width:360px;height:130px;border-radius:65px;border:8px solid ${COPPER};background:${INK};color:${COPPER};font-weight:900;font-size:70px;text-align:center;line-height:112px;letter-spacing:6px`,'LATE!');
+ E(CS[4]+.1,'card');E(W(4,2),'pop');E(W(4,2)+.05,'ding2');E(W(4,5),'card');E(W(4,10),'stamp');
+ return d},(c,t)=>{const T=t-CS[4];
+ pendulum(c.a,t,CS[4]+.05,12);
+ const cb=W(4,2);c.conf.forEach(e=>{const s=t-cb;e.style.opacity=s>0&&s<2.2?1-s/2.2:0;const x=e.v[0]*s,y=e.v[1]*s+900*s*s;e.style.transform=`translate(${x}px,${y}px) rotate(${e.v[2]*s}deg)`});
+ unfold(c.cal,t,W(4,5)-.2);c.days.forEach((x,i)=>drawTick(x,t,W(4,6)+i*.09));
+ const s=pr(t,W(4,10),.16);c.late.style.opacity=s>0?1:0;c.late.style.transform=`rotate(-6deg) scale(${s>=1?1+Math.sin(t*8)*.02:2.6-1.6*eo(s)})`});
+
+/* ===== 5 Mismatched documents, then slow progress ===== */
+scene(5,root=>{const d={};
+ const doc=(x,ttl,name,rot)=>{const e=D(root,`left:${x}px;top:640px;width:420px;height:440px;transform:rotate(${rot}deg)`,null,'card lt');
+  D(e,`left:30px;top:30px;font-weight:900;font-size:40px`,ttl);lines(e,30,110,[340,280]);
+  D(e,`left:30px;top:200px;font-size:26px;opacity:.7`,'NAME');const n=D(e,`left:24px;top:240px;padding:8px 12px;border-radius:12px;font-weight:900;font-size:31px;border:5px solid transparent;white-space:nowrap`,name);lines(e,30,340,[300,240]);return [e,n]};
+ [d.d1,d.n1]=doc(90,'Passport','RAHUL K SHARMA',-3);[d.d2,d.n2]=doc(570,'Bank letter','R. KUMAR SHARMA',3);
+ d.x=D(root,`left:460px;top:780px;width:160px;height:160px;border-radius:80px;background:${BRICK};border:6px solid ${INK};z-index:3`,`<div style="position:absolute;left:23px;top:23px">${crossSvg(104,CREAM)}</div>`);
+ d.pb=D(root,'left:90px;top:1150px;width:900px;height:200px',`<div style="position:absolute;left:30px;top:24px;font-weight:900;font-size:36px">Visa process</div>`,'card lt');
+ d.fill=D(d.pb,`left:30px;top:96px;width:0;height:64px;border-radius:32px;background:repeating-linear-gradient(-45deg,${COPPER} 0 26px,${GOLD} 26px 52px)`);
+ D(d.pb,`left:30px;top:96px;width:834px;height:64px;border-radius:32px;border:5px solid ${INK}`);
+ d.slow=D(d.pb,`left:640px;top:16px;padding:4px 20px;border-radius:30px;background:${BRICK};color:${CREAM};font-weight:900;font-size:34px`,'SLOW…');
+ E(CS[5]+.1,'card');E(CS[5]+.4,'card');E(W(5,4),'buzz');E(W(5,4)+.1,'stamp');E(CS[6]+.05,'card');
+ return d},(c,t)=>{const T=t-CS[5];
+ shuffle=(e,a,r)=>{show(e,t,a);const p=eb(pr(t,a,.55));e.style.transform=`translateY(${(1-p)*500}px) rotate(${r}deg)`};
+ shuffle(c.d1,CS[5]+.05,-3);shuffle(c.d2,CS[5]+.35,3);
+ const h=pr(t,W(5,4)-.1,.2);[c.n1,c.n2].forEach(n=>{n.style.borderColor=h>0?BRICK:'transparent';n.style.background=h>0?'rgba(194,65,45,.12)':'transparent'});
+ zoomIn(c.x,t,W(5,4));drawTick(c.x,t,W(5,4)+.1);
+ unfold(c.pb,t,CS[6]-.05);const sl=t-CS[6];c.fill.style.width=(sl>0?Math.min(834,60+sl*45+Math.sin(sl*3)*6):0)+'px';
+ c.slow.style.opacity=clamp(pr(t,W(6,1),.2))*(.6+.4*Math.abs(Math.sin(t*3)))});
+
+/* ===== 6 Three steps ===== */
+scene(6,root=>{const d={};
+ d.ring=D(root,`left:290px;top:770px;width:500px;height:500px;border-radius:250px;border:16px solid ${GOLD};background:${PINE}`);
+ d.n=D(root,`left:290px;top:770px;width:500px;height:500px;text-align:center;font-weight:900;font-size:360px;line-height:480px;color:${CREAM}`,'3');
+ d.lab=[['Admission',540,620],['Funds',230,1310],['Insurance +|appointment',850,1310]].map(([s,x,y],i)=>D(root,`left:${x-170}px;top:${y-40}px;width:340px;text-align:center;font-weight:900;font-size:38px;color:${CREAM};line-height:1.1`,`<div style="margin:0 auto 10px;width:56px;height:56px;border-radius:28px;background:${[COPPER,GOLD,LEAF][i]};border:5px solid ${CREAM};color:${INK};line-height:46px">${i+1}</div>`+s.replace('|','<br>')));
+ E(CS[7]+.05,'pop');E(W(7,2),'ding');[0,1,2].forEach(i=>E(W(7,2)+.2+i*.25,'pop'));
+ return d},(c,t)=>{const T=t-CS[7];
+ zoomIn(c.ring,t,CS[7]);zoomIn(c.n,t,W(7,2)-.1,.4);c.ring.style.transform+=` rotate(${T*30}deg)`;c.ring.style.borderStyle='dashed';
+ c.lab.forEach((e,i)=>{show(e,t,W(7,2)+.2+i*.25);e.style.transform=`scale(${el(pr(t,W(7,2)+.2+i*.25,.6))})`})});
+
+/* ===== 7 Step 1: admission + course language ===== */
+scene(7,root=>{const d={};d.sb=stepBar(root,true);
+ d.let=D(root,'left:90px;top:690px;width:420px;height:520px',null,'card lt');
+ D(d.let,'left:30px;top:30px;width:360px',FLAG);D(d.let,`left:30px;top:72px;font-weight:900;font-size:36px`,'University letter');lines(d.let,30,140,[360,300,340,260]);
+ d.ok=D(d.let,`left:130px;top:300px;width:160px;height:160px;border-radius:80px;background:${LEAF};border:6px solid ${INK}`,`<div style="position:absolute;left:20px;top:20px">${tickSvg(110,CREAM)}</div>`);
+ d.tg=D(root,'left:560px;top:690px;width:430px;height:300px',null,'card lt');
+ D(d.tg,`left:30px;top:24px;font-weight:900;font-size:34px`,'Course language');
+ d.en=D(d.tg,`left:30px;top:96px;width:170px;height:80px;border-radius:40px;font-weight:900;font-size:38px;text-align:center;line-height:72px;border:5px solid ${INK}`,'EN');
+ d.de=D(d.tg,`left:220px;top:96px;width:170px;height:80px;border-radius:40px;font-weight:900;font-size:38px;text-align:center;line-height:72px;border:5px solid ${INK}`,'DE');
+ D(d.tg,`left:30px;top:200px;font-size:28px;opacity:.75;width:370px`,'English or German?');
+ d.arr=D(root,'left:740px;top:990px;width:80px;height:90px',`<svg width="80" height="90"><path d="M40 0 V60 M14 40 L40 70 L66 40" fill="none" stroke="${COPPER}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+ d.lp=D(root,'left:560px;top:1080px;width:430px;height:180px',`<div style="position:absolute;left:30px;top:26px;font-weight:900;font-size:40px">Language proof</div><div style="position:absolute;left:30px;top:90px;font-size:28px;opacity:.8">depends on the course</div>`,'card lt');
+ E(CS[8]+.1,'pop');E(CS[9]+.05,'card');E(W(9,4),'ding');E(CS[10]+.05,'card');E(W(10,7),'tick');E(W(10,9),'tick');E(CS[11]+.05,'card');
+ return d},(c,t)=>{const T=t-CS[8];updStep(c.sb,0,true,T);
+ pendulum(c.let,t,CS[9]-.05,10);zoomIn(c.ok,t,W(9,4),.4);drawTick(c.ok,t,W(9,4)+.1);
+ unfold(c.tg,t,CS[10]);const sel=t>W(10,9)?1:(t>W(10,7)?0:-1);[c.en,c.de].forEach((e,i)=>{e.style.background=sel===i?COPPER:CREAM;e.style.color=sel===i?CREAM:INK;e.style.transform=`scale(${sel===i?1.08:1})`});
+ show(c.arr,t,CS[11]);c.arr.style.transform=`translateY(${Math.sin(t*6)*8}px)`;rail(c.lp,t,CS[11]+.1,1)});
+
+/* ===== 8 Step 2: funds, blocked account, check official amount ===== */
+scene(8,root=>{const d={};d.sb=stepBar(root,false);
+ d.w=D(root,'left:90px;top:690px;width:420px;height:470px',`<div style="position:absolute;left:30px;top:26px;font-weight:900;font-size:38px">Support yourself</div><div style="position:absolute;left:30px;top:80px;font-size:28px;opacity:.8">living costs while you study</div>`,'card dk');
+ d.coins=Array.from({length:6},(_,i)=>D(d.w,`left:${120+(i%2)*40}px;top:${370-i*42}px;width:150px;height:46px;border-radius:23px;background:${GOLD};border:5px solid ${INK}`));
+ d.ba=D(root,`left:560px;top:690px;width:430px;height:270px;border-radius:30px;background:linear-gradient(135deg,${COPPER},#8E4A1C);border:5px solid ${GOLD};color:${CREAM};box-shadow:0 16px 0 rgba(0,0,0,.2)`,
+  `<div style="position:absolute;left:30px;top:26px;font-weight:900;font-size:40px;line-height:1.1">BLOCKED<br>ACCOUNT</div><div style="position:absolute;left:30px;top:190px;width:90px;height:56px;border-radius:10px;background:${GOLD};opacity:.9"></div><svg style="position:absolute;left:300px;top:110px" width="100" height="120" viewBox="0 0 110 130"><path d="M25 60 V40 a30 30 0 0 1 60 0 V60" fill="none" stroke="${CREAM}" stroke-width="12"/><rect x="10" y="58" width="90" height="66" rx="14" fill="${INK}" stroke="${CREAM}" stroke-width="6"/></svg>`);
+ d.amt=D(root,'left:560px;top:1000px;width:430px;height:170px',`<div style="position:absolute;left:30px;top:18px;font-size:28px;opacity:.8">amount</div>`,'card dk');
+ d.dig=Array.from({length:5},(_,i)=>D(d.amt,`left:${30+i*76}px;top:62px;width:66px;height:86px;border-radius:12px;background:${INK};color:${GOLD};font-weight:900;font-size:58px;text-align:center;line-height:86px;overflow:hidden`,i?'0':'€'));
+ d.c=chip(root,'check the official amount','left:200px;top:1240px;',GOLD,INK,42);
+ E(CS[12]+.1,'pop');E(CS[13]+.05,'card');[0,1,2,3,4,5].forEach(i=>E(W(13,6)+i*.12,'coin'));E(W(14,5),'card');E(W(14,6)+.2,'stamp');E(CS[15]+.1,'card');E(W(15,7),'ding');
+ return d},(c,t)=>{const T=t-CS[12];updStep(c.sb,1,false,T);
+ unfold(c.w,t,CS[13]-.05);c.coins.forEach((e,i)=>{const a=W(13,6)+i*.12;show(e,t,a);e.style.transform=`translateY(${(1-eo(pr(t,a,.25)))*-400}px)`});
+ rail(c.ba,t,W(14,5)-.1,1);c.ba.style.transform+=` rotate(${Math.sin(t*1.2)*1.5}deg)`;
+ unfold(c.amt,t,CS[15]);const ch=pr(t,W(15,2),.1)>0;c.dig.forEach((e,i)=>{if(!i)return;e.textContent='?';e.style.transform=ch?`scaleY(${Math.cos((t*3+i*.6)*Math.PI)})`:'none'});
+ unfold(c.c,t,W(15,7))});
+
+/* ===== 9 Step 3: health cover + appointment booked early ===== */
+scene(9,root=>{const d={};d.sb=stepBar(root,true);
+ d.sh=D(root,'left:90px;top:690px;width:420px;height:500px',`<svg style="position:absolute;left:100px;top:40px" width="220" height="260" viewBox="0 0 220 260"><path d="M110 10 L200 50 V120 C200 190 160 230 110 250 C60 230 20 190 20 120 V50 Z" fill="${LEAF}" stroke="${INK}" stroke-width="10" stroke-linejoin="round"/><rect x="92" y="70" width="36" height="110" rx="8" fill="${CREAM}"/><rect x="55" y="107" width="110" height="36" rx="8" fill="${CREAM}"/></svg><div style="position:absolute;left:0;top:330px;width:410px;text-align:center;font-weight:900;font-size:44px">Health cover</div><div class="tk" style="position:absolute;left:165px;top:390px">${tickSvg(80,LEAF)}</div>`,'card lt');
+ d.ap=D(root,'left:560px;top:690px;width:430px;height:500px;overflow:hidden',null,'card lt');
+ D(d.ap,`left:0;top:0;width:430px;height:100px;background:${PINE};color:${GOLD};font-weight:900;font-size:32px;text-align:center;padding-top:14px;line-height:1.15`,'EMBASSY /<br>CONSULATE');
+ d.sl=[];for(let i=0;i<12;i++){const x=30+(i%4)*94,y=130+Math.floor(i/4)*96;d.sl.push(D(d.ap,`left:${x}px;top:${y}px;width:80px;height:80px;border-radius:14px;background:${SAND};border:4px solid rgba(16,36,28,.25)`))}
+ d.bk=D(d.ap,`left:30px;top:420px;width:370px;height:60px;border-radius:30px;background:${COPPER};color:${CREAM};font-weight:900;font-size:32px;text-align:center;line-height:60px`,'BOOK EARLY ✓');
+ E(CS[16]+.1,'pop');E(CS[17]+.05,'card');E(W(17,1)+.3,'ding');E(CS[18]+.05,'card');E(W(18,2),'tick');E(W(18,7),'stamp');
+ return d},(c,t)=>{const T=t-CS[16];updStep(c.sb,2,true,T);
+ pendulum(c.sh,t,CS[16]+.4,12);drawTick(c.sh.querySelector('.tk'),t,W(17,1)+.3);
+ unfold(c.ap,t,W(16,2));const pick=pr(t,W(18,2),.1)>0;c.sl.forEach((e,i)=>{const on=pick&&i===1;e.style.background=on?GOLD:SAND;e.style.borderColor=on?INK:'rgba(16,36,28,.25)';e.style.transform=on?`scale(${1+.08*Math.sin(t*6)})`:'none'});
+ const s=pr(t,W(18,7),.18);c.bk.style.opacity=s>0?1:0;c.bk.style.transform=`scale(${s>=1?1:2-eo(s)})`});
+
+/* ===== 10 Payoff: admitted vs visa-ready podium ===== */
+scene(10,root=>{const d={};
+ d.a=D(root,`left:120px;top:1120px;width:380px;height:260px;border-radius:24px 24px 0 0;background:rgba(255,249,238,.14);border:5px solid ${CREAM};color:${CREAM};text-align:center;transform-origin:50% 100%`,`<div style="margin-top:30px;font-weight:900;font-size:44px">Admitted</div><div style="font-size:30px;opacity:.75;margin-top:6px">just step one</div>`);
+ d.b=D(root,`left:560px;top:860px;width:400px;height:520px;border-radius:24px 24px 0 0;background:${COPPER};border:5px solid ${GOLD};color:${CREAM};transform-origin:50% 100%`,`<div style="margin-top:26px;text-align:center;font-weight:900;font-size:48px">Visa-ready</div>`);
+ d.rows=['Admission','Funds','Health cover','Appointment'].map((s,i)=>D(d.b,`left:30px;top:${110+i*90}px;width:330px;height:74px;display:flex;align-items:center;gap:12px;font-size:34px;font-weight:800`,`${tickSvg(58,CREAM)}<span>${s}</span>`));
+ d.star=D(root,`left:660px;top:610px;width:200px;height:200px`,`<svg width="200" height="200" viewBox="0 0 100 100"><path d="M50 4 L61 37 L96 37 L68 58 L78 92 L50 72 L22 92 L32 58 L4 37 L39 37 Z" fill="${GOLD}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></svg>`);
+ d.base=D(root,`left:80px;top:1376px;width:920px;height:20px;border-radius:10px;background:${GOLD}`);
+ E(CS[19]+.1,'card');E(CS[20]-.05,'whoosh');[0,1,2,3].forEach(i=>E(CS[20]+.3+i*.18,'tick'));E(W(20,1)+.3,'ding2');
+ return d},(c,t)=>{
+ show(c.base,t,CS[19]);c.a.style.opacity=clamp(pr(t,CS[19]+.05,.1));c.a.style.transform=`scaleY(${eb(pr(t,CS[19]+.05,.5))})`;
+ c.b.style.opacity=clamp(pr(t,CS[20]-.1,.1));c.b.style.transform=`scaleY(${eb(pr(t,CS[20]-.1,.6))})`;
+ c.rows.forEach((r,i)=>{show(r,t,CS[20]+.3+i*.18);drawTick(r,t,CS[20]+.3+i*.18)});
+ zoomIn(c.star,t,W(20,1)+.3);c.star.style.transform+=` rotate(${t*40}deg)`});
+
+/* ===== 11 CTA: checklist + DM START ===== */
+scene(11,root=>{const d={};
+ d.cl=D(root,'left:80px;top:640px;width:470px;height:600px',null,'card lt');
+ D(d.cl,`left:155px;top:-26px;width:160px;height:54px;border-radius:14px;background:${INK}`);
+ D(d.cl,`left:30px;top:50px;font-weight:900;font-size:42px`,'Germany checklist');
+ d.items=['Admission letter','Proof of funds','Health cover','Appointment'].map((s,i)=>D(d.cl,`left:24px;top:${130+i*108}px;width:420px;height:90px;border-radius:18px;background:${SAND};display:flex;align-items:center;gap:12px;font-size:32px;font-weight:800;padding-left:10px`,`${tickSvg(64,LEAF)}<span>${s}</span>`));
+ d.ph=D(root,`left:600px;top:600px;width:400px;height:700px;border-radius:56px;background:${INK};border:8px solid ${CREAM};overflow:hidden`);
+ D(d.ph,`left:0;top:0;width:384px;height:110px;background:${PINE};color:${CREAM};font-weight:900;font-size:34px;padding:50px 0 0 30px`,'V-Visa');
+ d.b1=D(d.ph,`right:24px;top:170px;padding:22px 36px;border-radius:34px 34px 8px 34px;background:${GOLD};color:${INK};font-weight:900;font-size:50px`,'START');
+ d.b2=D(d.ph,`left:24px;top:300px;width:300px;padding:20px 26px;border-radius:34px 34px 34px 8px;background:${CREAM};color:${INK};font-weight:700;font-size:30px;line-height:1.25`,'Hi! Here is your simple checklist');
+ d.url=chip(root,'vvisa.in','left:340px;top:1330px;',INK,CREAM,56);
+ E(CS[21]+.1,'card');[0,1,2,3].forEach(i=>E(CS[21]+.5+i*.22,'tick'));E(CS[22]+.05,'card');E(W(22,1)+.1,'pop');E(W(22,1)+1.0,'pop');E(W(22,6),'ding');
+ return d},(c,t)=>{
+ unfold(c.cl,t,CS[21]);c.items.forEach((e,i)=>{rail(e,t,CS[21]+.3+i*.22,-1,.45);drawTick(e,t,CS[21]+.5+i*.22)});
+ rail(c.ph,t,CS[22]-.1,1);
+ [c.b1,c.b2].forEach((b,i)=>{const a=W(22,1)+.1+i*.9;show(b,t,a);b.style.transform=`scale(${el(pr(t,a,.6))})`});
+ unfold(c.url,t,W(22,6)-.1);c.url.style.transform+=` scale(${1+.03*Math.sin(t*5)})`});
+
+/* ---------- seek ---------- */
+function seek(t){drawBg(t);const k=worldAt(t);
+ SC.forEach(s=>{const on=s.i===k;s.root.style.display=on?'block':'none';if(on)s.upd(s.c,t)});
+ updCap(t);updAv(t);document.getElementById('barf').style.width=(960*clamp(t/DUR))+'px'}
+window.seek=seek;
+window.readyP=Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=r;i.onerror=r}))).then(()=>document.fonts.ready).then(()=>{seek(0);return true});
+</script></body></html>

@@ -1,0 +1,408 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Day 7 IELTS PTE TOEFL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0D3B45;font-family:'Inter','DejaVu Sans',sans-serif}
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+.a{position:absolute}
+#cap{position:absolute;left:60px;top:170px;width:960px;height:330px}
+.chunk{position:absolute;left:0;top:0;width:960px;height:330px;display:none;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px 16px;text-align:center}
+.w{display:inline-block;font-weight:800;line-height:1.14;letter-spacing:-1px;opacity:0}
+#logo{position:absolute;left:40px;top:46px;padding:8px 26px;background:#fff;border-radius:44px;box-shadow:0 8px 24px rgba(5,30,35,.35);z-index:20}
+#logo img{height:60px;display:block}
+#bar{position:absolute;left:60px;top:1884px;width:960px;height:12px;border-radius:6px;background:rgba(120,160,160,.35)}
+#barf{position:absolute;left:0;top:0;height:12px;border-radius:6px;background:linear-gradient(90deg,#2EC4B6,#FFC93C,#FF7A2F)}
+#av{position:absolute;right:-10px;bottom:-12px;width:560px;height:470px;z-index:10}
+#av img{position:absolute;right:0;bottom:0;max-width:520px;max-height:450px;display:none;transform-origin:50% 100%}
+.card{position:absolute;border-radius:34px}
+.ltc{background:#fff;color:#0B2A31;box-shadow:0 24px 0 rgba(11,42,49,.12),0 30px 60px rgba(11,42,49,.18);border:4px solid #0B2A31}
+.dkc{background:#12505C;color:#fff;box-shadow:0 24px 0 rgba(0,0,0,.18),0 30px 60px rgba(0,0,0,.35);border:4px solid #2EC4B6}
+.chip{position:absolute;border-radius:60px;padding:0 30px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:36px;white-space:nowrap;height:76px;border:4px solid #0B2A31}
+.lab{position:absolute;font-family:'DejaVu Sans Mono',monospace;font-size:22px;letter-spacing:3px;font-weight:700;text-transform:uppercase;opacity:.75}
+.tk{position:absolute;width:300px;height:170px;border-radius:24px;border:5px solid #0B2A31;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;color:#0B2A31}
+.tk b{font-size:70px;letter-spacing:2px;line-height:1}
+.tk i{font-style:normal;font-size:22px;letter-spacing:3px;font-family:'DejaVu Sans Mono',monospace;margin-top:8px;opacity:.75}
+</style></head><body>
+<div id="root">
+  <canvas id="bgc" class="a" width="1080" height="1920" style="left:0;top:0"></canvas>
+  <div id="stage" class="a" style="left:0;top:0;width:1080px;height:1920px"></div>
+  <div id="cap"></div>
+  <div id="logo"><img src="logo.png"></div>
+  <div id="av"></div>
+  <div id="bar"><div id="barf"></div></div>
+</div>
+<script>
+const VO=3.0;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eb=x=>{x=clamp(x);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const el=x=>{x=clamp(x);return x===0||x===1?x:Math.pow(2,-9*x)*Math.sin((x*10-.75)*(2*Math.PI/3))+1};
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const pr=(t,a,d)=>clamp((t-a)/d);
+const lerp=(a,b,x)=>a+(b-a)*x;
+const hash=(a,b,c)=>{let h=(a*374761393+b*668265263+c*2147483647)|0;h=(h^(h>>>13))*1274126177;h=h^(h>>>16);return ((h>>>0)%10000)/10000};
+function D(parent,css,html,cls){const e=document.createElement('div');if(cls)e.className=cls;e.style.cssText='position:absolute;'+css;if(html!=null)e.innerHTML=html;parent.appendChild(e);return e}
+const INK='#0B2A31',TEAL='#0D3B45',MINT='#E6FAF2',TAN='#FF7A2F',SUN='#FFC93C',ROSE='#FF4F79',SKY='#2EC4B6',LILAC='#B8A4FF';
+const TC={IELTS:ROSE,PTE:SKY,TOEFL:SUN};
+
+/* ---------- script / captions ---------- */
+const CHUNKS=[
+ "IELTS, PTE or *TOEFL?*",
+ "Which English test should you|take for your *study visa?*",
+ "All three are *widely accepted,*|but not everywhere.",
+ "*IELTS* is the classic.",
+ "You can take it on *paper*|or on a *computer,*",
+ "and the speaking test is *face to face*|with a real examiner.",
+ "*PTE* is fully computer-based.",
+ "Even speaking is scored by a computer,|and results usually *come fast.*",
+ "*TOEFL* is popular for the USA, and|accepted by many universities worldwide.",
+ "So which one is *best?*",
+ "The one your *university*|and your *visa route* accept.",
+ "*Step one:* check your university's|English requirements page.",
+ "*Step two:* check the official|visa rules for your country.",
+ "Some routes accept|only *certain tests.*",
+ "*Step three:* try a free practice test|and see which format suits you.",
+ "Like talking to a person?|Look at *IELTS.*",
+ "Comfortable with a mic and a screen?|Try *PTE.*",
+ "And *book early,* so your score|is ready before your deadline.",
+ "Don't pick the test|your *friend* took.",
+ "Pick the test *your plan* needs.",
+ "Confused about which test fits you?|*DM START* to V-Visa or visit vvisa.in"];
+const KS=[0.06,4.14,6.98,10.54,12.1,14.78,18.2,21.2,25.48,30.46,31.72,34.66,37.96,41.68,44.14,49.22,51.52,54.8,57.72,59.64,61.28],KE=[3.4,6.54,10.0,11.44,14.38,17.48,20.3,24.94,30.02,31.5,34.32,37.58,41.02,43.76,48.22,51.18,54.64,57.22,59.24,60.86,66.46],SP=1;
+const CS=KS.map(x=>VO+x/SP),CE=KE.map(x=>VO+x/SP);
+const DUR=Math.ceil((CE[CE.length-1]+1.6)*10)/10;
+window.DUR=DUR;window.CS=CS;
+
+/* ---------- worlds: L = mint halftone, D = deep teal halftone, B = tangerine CTA ---------- */
+const PLAN=[
+ [0,CS[0],'L',MINT],         //0 opener
+ [CS[0],CS[2],'D',TEAL],     //1 hook tickets
+ [CS[2],CS[3],'L','#FFF4E6'],//2 accepted globe
+ [CS[3],CS[6],'D','#123F52'],//3 IELTS
+ [CS[6],CS[8],'L',MINT],     //4 PTE
+ [CS[8],CS[9],'D','#3A2A12'],//5 TOEFL
+ [CS[9],CS[11],'L','#FFF4E6'],//6 best? venn
+ [CS[11],CS[12],'D',TEAL],   //7 step1
+ [CS[12],CS[14],'L',MINT],   //8 step2
+ [CS[14],CS[15],'D','#123F52'],//9 step3
+ [CS[15],CS[17],'L','#FFF4E6'],//10 fork
+ [CS[17],CS[18],'D',TEAL],   //11 book early
+ [CS[18],CS[20],'L',MINT],   //12 friend vs plan
+ [CS[20],DUR,'B',TAN]];      //13 CTA
+function worldAt(t){let k=0;PLAN.forEach((p,i)=>{if(t>=p[0])k=i});return k}
+const bgc=document.getElementById('bgc'),ctx=bgc.getContext('2d');
+function paintWorld(p,t,k){ctx.fillStyle=p[3];ctx.fillRect(0,0,1080,1920);
+ const light=p[2]==='L',cta=p[2]==='B';
+ // rotating sunburst rays behind the prop area
+ ctx.save();ctx.translate(540,1000);ctx.rotate(t*.06+k);
+ ctx.fillStyle=light?'rgba(255,122,47,.07)':cta?'rgba(255,255,255,.10)':'rgba(46,196,182,.08)';
+ for(let i=0;i<18;i++){ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,1500,i/18*6.283,(i+.5)/18*6.283);ctx.closePath();ctx.fill()}
+ ctx.restore();
+ // halftone dot field, dots grow towards the lower-left corner, drifting slowly
+ const col=light?'rgba(255,122,47,':cta?'rgba(255,255,255,':'rgba(46,196,182,';
+ const off=(t*14)%44;
+ for(let y=-44;y<1964;y+=44){for(let x=-44;x<1124;x+=44){const xx=x+((y/44)%2?22:0)-off,yy=y+off*.5;
+  const f=clamp(((1080-xx)/1080)*.55+(yy/1920)*.65-.35);if(f<.05)continue;
+  ctx.fillStyle=col+(light?.22:.26)+')';ctx.beginPath();ctx.arc(xx,yy,f*15,0,7);ctx.fill()}}
+ if(!light){const g=ctx.createRadialGradient(540,950,80,540,950,1100);g.addColorStop(0,cta?'rgba(255,220,120,.35)':'rgba(46,196,182,.18)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920)}}
+// new for day 7: VENETIAN-BLIND slat transition (16 slats open in a staggered wave)
+function drawBg(t){const k=worldAt(t);const cur=PLAN[k];
+ if(k===0){paintWorld(cur,t,0);return}
+ const T=t-cur[0];if(T>1.0){paintWorld(cur,t,k);return}
+ paintWorld(PLAN[k-1],t,k-1);
+ const N=16,H=1920/N,dir=hash(k,3,9)>.5;
+ ctx.save();ctx.beginPath();const edges=[];
+ for(let i=0;i<N;i++){const j=dir?i:N-1-i;const q=eio(pr(T,j*.03,.5));const h=H*q;const y=i*H+(H-h)/2;ctx.rect(0,y,1080,h);edges.push([y,h,q])}
+ ctx.clip();paintWorld(cur,t,k);ctx.restore();
+ ctx.fillStyle=cur[2]==='L'?TAN:SUN;edges.forEach(([y,h,q])=>{if(q>0&&q<1){ctx.globalAlpha=1-q;ctx.fillRect(0,y-4,1080,4);ctx.fillRect(0,y+h,1080,4);ctx.globalAlpha=1}})}
+
+/* ---------- avatars (all 29 clean stickers) ---------- */
+const AVF=['s00','s01','s02','s03','s04','s05','s06','s07','s08','s09','s10','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20','s21','s22','s23','angry','headache','sad','think','thumbs'];
+const AVI={};const avBox=document.getElementById('av');
+AVF.forEach(f=>{const i=document.createElement('img');i.src='av/'+f+'.png';avBox.appendChild(i);AVI[f]=i});
+const M=(i,f)=>CS[i]+(CE[i]-CS[i])*f;
+const AVT=[[0,null],[CS[0]+.1,'s07'],[CS[1],'s10'],[M(1,.6),'think'],[CS[2],'s18'],[M(2,.6),'s17'],[CS[3],'s00'],[CS[4],'s12'],[CS[5],'s06'],
+ [CS[6],'s09'],[CS[7],'s14'],[M(7,.6),'s01'],[CS[8],'s20'],[M(8,.6),'s02'],[CS[9],'s15'],[CS[10],'s22'],
+ [CS[11],'s21'],[CS[12],'s19'],[CS[13],'s03'],[M(13,.5),'s05'],[CS[14],'s13'],[M(14,.6),'s11'],
+ [CS[15],'s08'],[CS[16],'thumbs'],[CS[17],'s16'],[M(17,.6),'headache'],[CS[18],'sad'],[M(18,.6),'angry'],[CS[19],'s04'],[CS[20],'s23']];
+function updAv(t){let k=0;AVT.forEach((a,i)=>{if(t>=a[0])k=i});const [t0,f]=AVT[k];
+ for(const n in AVI)AVI[n].style.display=(n===f)?'block':'none';if(!f)return;
+ const im=AVI[f],T=t-t0,b=Math.sin(t*2.2)*4;
+ im.style.opacity=clamp(pr(T,0,.08));
+ // new for day 7: squash-and-stretch hop up from the bottom edge
+ const up=eo(pr(T,0,.28));const land=pr(T,.28,.5);const sq=land>0&&land<1?Math.sin(land*Math.PI*2)*Math.exp(-land*3)*.12:0;
+ im.style.transform=`translateY(${(1-up)*260+b}px) scale(${1+sq},${1-sq})`}
+
+/* ---------- captions: rubber-band word pops + tilted sticker-pill hero words (new) ---------- */
+const CH=[];
+(function(){const cap=document.getElementById('cap');
+ CHUNKS.forEach((s,ci)=>{const S=CS[ci],En=CE[ci];const lines=s.split('|');let on=false;
+  const toks=lines.map(l=>l.split(' ').map(tk=>{if(tk.startsWith('*')){on=true;tk=tk.slice(1)}let k=on;if(tk.endsWith('*')){tk=tk.slice(0,-1);on=false}return {w:tk,k}}));
+  const flat=toks.flat();const tot=flat.reduce((a,x)=>a+x.w.length+2,0);let cum=0;
+  const div=document.createElement('div');div.className='chunk';cap.appendChild(div);
+  toks.forEach((ws,li)=>{ws.forEach(o=>{o.t=S+(cum/tot)*(En-S)*.92;cum+=o.w.length+2;o.el=document.createElement('span');o.el.className='w';o.el.textContent=o.w;o.el.style.position='relative';div.appendChild(o.el)});
+   if(li<toks.length-1){const br=document.createElement('div');br.style.cssText='flex-basis:100%;height:0';div.appendChild(br)}});
+  const ml=Math.max(...lines.map(l=>l.replace(/\*/g,'').length));const fs=Math.min(96,Math.floor(960/(ml*.56)));
+  CH.push({t0:S,t1:null,ws:flat,div,fs});});
+ CH.forEach((c,i)=>{c.t1=i<CH.length-1?CH[i+1].t0:DUR})
+})();
+function updCap(t){const k=worldAt(t);const world=PLAN[k][2];const light=world==='L';
+ const tc=light?INK:'#fff',sh=light?'0 3px 0 rgba(255,255,255,.8)':'0 5px 0 rgba(0,0,0,.35)';
+ let act=null;CH.forEach(c=>{if(t>=c.t0-.04&&t<c.t1)act=c});
+ CH.forEach(c=>{c.div.style.display=(c===act)?'flex':'none'});
+ if(!act)return;
+ act.ws.forEach((o,wi)=>{const T=t-(o.t-.03);const q=pr(T,0,.45);
+  const sx=q>=1?1:1+Math.sin(q*Math.PI*3)*.28*(1-q),sy=q>=1?1:1-Math.sin(q*Math.PI*3)*.18*(1-q);
+  o.el.style.opacity=clamp(pr(T,0,.08));o.el.style.fontSize=act.fs+'px';
+  o.el.style.transform=`translateY(${(1-eo(pr(T,0,.2)))*36}px) scale(${sx},${sy})`;
+  if(o.k){const hp=eb(pr(T,.05,.35));const bg=world==='B'?INK:(light?TAN:SUN);
+   o.el.style.background=bg;o.el.style.color=world==='B'?'#fff':(light?'#fff':INK);o.el.style.borderRadius='16px';o.el.style.padding='0 12px';o.el.style.textShadow='none';
+   o.el.style.boxShadow=`0 6px 0 ${light?INK:'rgba(0,0,0,.35)'}`;
+   o.el.style.transform+=` rotate(${(wi%2?2:-2)*hp}deg)`}
+  else{o.el.style.color=tc;o.el.style.textShadow=sh}});}
+
+/* ---------- helpers ---------- */
+const stage=document.getElementById('stage');const SC=[];
+function scene(i,build,upd){const root=D(stage,'left:0;top:0;width:1080px;height:1920px;opacity:0');const c=build(root);SC.push({i,root,c,upd})}
+function chip(p,txt,css,bg,col,fs){return D(p,css+`;background:${bg};color:${col};${fs?'font-size:'+fs+'px':''}`,txt,'chip')}
+// rubber-band pop (new)
+function rb(e,t,a,d=.55){const q=pr(t,a,d);e.style.opacity=clamp(pr(t,a,.1));const s=eo(pr(t,a,.18));const w=q>=1?0:Math.sin(q*Math.PI*3)*(1-q)*.22;e.style.transform=`scale(${s*(1+w)},${s*(1-w*.7)})`}
+// card-shuffle entrance: rises from below with a tilt that settles (new)
+function shuffleIn(e,t,a,d=.6,rot=-12){const p=eb(pr(t,a,d));e.style.opacity=clamp(pr(t,a,.1));e.style.transform=`translateY(${(1-p)*420}px) rotate(${(1-p)*rot}deg)`}
+// swing-from-hinge entrance (new)
+function hingeIn(e,t,a,d=.7){const p=el(pr(t,a,d));e.style.opacity=clamp(pr(t,a,.1));e.style.transformOrigin='50% 0';e.style.transform=`rotate(${(1-p)*-35}deg)`}
+function slam(e,t,a,rot=-8){const s=pr(t,a,.16);e.style.opacity=s>0?1:0;e.style.transform=`rotate(${rot}deg) scale(${s>=1?1:2.6-1.6*eo(s)})`}
+function ticket(p,name,sub,x,y,col){const e=D(p,`left:${x}px;top:${y}px;background:${col}`,`<b>${name}</b><i>${sub}</i>`,'tk');return e}
+function strike(p,x,y,w,col=ROSE,rot=-8){return D(p,`left:${x}px;top:${y}px;width:${w}px;height:12px;border-radius:6px;background:${col};transform-origin:0 50%;transform:rotate(${rot}deg) scaleX(0)`)}
+function drawStrike(e,t,a,rot=-8){e.style.transform=`rotate(${rot}deg) scaleX(${eio(pr(t,a,.3))})`}
+function stepBar(root){const d=[];for(let i=0;i<3;i++){d.push(D(root,`left:${540+(i-1)*250-105}px;top:560px;width:210px;height:68px;border-radius:34px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;letter-spacing:3px;border:4px solid ${INK}`,'STEP '+(i+1)))}return d}
+function updStepBar(pp,n,light,t){pp.forEach((p,i)=>{const cur=i===n,done=i<n;p.style.background=cur?SUN:(done?SKY:(light?'#fff':'rgba(255,255,255,.12)'));p.style.color=cur||done||light?INK:'rgba(255,255,255,.7)';p.style.borderColor=light||cur||done?INK:'rgba(255,255,255,.3)';
+ const q=eb(pr(t,.05+i*.07,.4));p.style.opacity=clamp(pr(t,.05+i*.07,.15));p.style.transform=`translateY(${(1-q)*-40}px) scale(${cur?1.06:.92})`})}
+const ICON={
+ paper:'<svg width="90" height="90" viewBox="0 0 90 90"><rect x="16" y="8" width="58" height="74" rx="8" fill="#fff" stroke="#0B2A31" stroke-width="5"/><rect x="27" y="24" width="36" height="6" rx="3" fill="#0B2A31"/><rect x="27" y="38" width="36" height="6" rx="3" fill="#0B2A31"/><rect x="27" y="52" width="24" height="6" rx="3" fill="#0B2A31"/></svg>',
+ pc:'<svg width="90" height="90" viewBox="0 0 90 90"><rect x="8" y="14" width="74" height="48" rx="8" fill="#2EC4B6" stroke="#0B2A31" stroke-width="5"/><rect x="34" y="62" width="22" height="12" fill="#0B2A31"/><rect x="22" y="72" width="46" height="7" rx="3" fill="#0B2A31"/></svg>',
+ mic:'<svg width="110" height="150" viewBox="0 0 110 150"><rect x="33" y="6" width="44" height="80" rx="22" fill="#FF4F79" stroke="#0B2A31" stroke-width="6"/><path d="M18 64 Q18 108 55 108 Q92 108 92 64" fill="none" stroke="#0B2A31" stroke-width="7" stroke-linecap="round"/><rect x="50" y="108" width="10" height="24" fill="#0B2A31"/><rect x="28" y="130" width="54" height="10" rx="5" fill="#0B2A31"/></svg>',
+ uni:c=>`<svg width="130" height="120" viewBox="0 0 130 120"><path d="M10 40 L65 8 L120 40 Z" fill="${c}" stroke="#0B2A31" stroke-width="5" stroke-linejoin="round"/><rect x="18" y="40" width="94" height="8" fill="#0B2A31"/>${[28,50,72,94].map(x=>`<rect x="${x}" y="52" width="10" height="48" fill="#fff" stroke="#0B2A31" stroke-width="4"/>`).join('')}<rect x="10" y="100" width="110" height="12" rx="3" fill="#0B2A31"/></svg>`,
+ cal:'',
+};
+
+/* ===== 0 Opener: slot-machine reels roll to 07 ===== */
+scene(0,root=>{const d={};
+ d.day=D(root,`left:0;top:500px;width:1080px;text-align:center;font-weight:900;font-size:150px;letter-spacing:18px;color:${INK}`,'DAY');
+ d.mach=D(root,`left:200px;top:690px;width:680px;height:420px;border-radius:44px;background:${TAN};border:6px solid ${INK};box-shadow:0 18px 0 ${INK}`);
+ d.reels=[0,1].map(i=>{const w=D(d.mach,`left:${44+i*306}px;top:40px;width:280px;height:340px;border-radius:26px;background:#fff;border:5px solid ${INK};overflow:hidden`);
+  const strip=D(w,`left:0;top:0;width:270px;font-size:280px;font-weight:900;line-height:340px;text-align:center;color:${i?ROSE:INK}`,Array.from({length:30},(_,k)=>`<div>${k%10}</div>`).join(''));return strip});
+ d.lever=D(root,`left:890px;top:700px;width:26px;height:220px;border-radius:13px;background:${INK};transform-origin:50% 100%`);
+ D(d.lever,`left:-22px;top:-50px;width:70px;height:70px;border-radius:35px;background:${ROSE};border:5px solid ${INK}`);
+ d.sub=D(root,`left:0;top:1170px;width:1080px;text-align:center;font-weight:800;font-size:60px;color:${INK}`,'of knowing <span style="background:#FF7A2F;color:#fff;border-radius:14px;padding:0 14px;box-shadow:0 6px 0 #0B2A31">study visa</span>');
+ return d},(c,t)=>{
+ const p=eb(pr(t,.05,.5));c.day.style.opacity=clamp(pr(t,.05,.2));c.day.style.transform=`translateY(${(1-p)*60}px)`;
+ rb(c.mach,t,.15,.6);
+ c.lever.style.opacity=clamp(pr(t,.3,.1));c.lever.style.transform=`rotate(${Math.sin(pr(t,.45,.5)*Math.PI)*28}deg)`;
+ // reel 1 lands on 0 (index 20), reel 2 on 7 (index 27)
+ const tg=[20,27];c.reels.forEach((s,i)=>{const q=eo(pr(t,.5,1.0+i*.45));const idx=q*tg[i];s.style.transform=`translateY(${-idx*340}px)`;s.style.filter=`blur(${(1-q)*(q>0?6:0)}px)`});
+ const ps=eb(pr(t,2.05,.45));c.sub.style.opacity=clamp(pr(t,2.05,.15));c.sub.style.transform=`scale(${.6+.4*ps})`});
+
+/* ===== 1 Hook: three tickets orbit a big "?" ===== */
+scene(1,root=>{const d={};
+ d.q=D(root,`left:390px;top:780px;width:300px;height:300px;border-radius:150px;background:${SUN};border:6px solid ${INK};font-size:220px;font-weight:900;color:${INK};text-align:center;line-height:290px;box-shadow:0 14px 0 rgba(0,0,0,.3)`,'?');
+ d.tk=[['IELTS','PAPER · PC',ROSE],['PTE','COMPUTER',SKY],['TOEFL','iBT',SUN]].map(([n,s,cl])=>ticket(root,n,s,0,0,cl));
+ d.vs=D(root,`left:0;top:1260px;width:1080px;text-align:center;font-weight:900;font-size:54px;color:#fff;letter-spacing:2px;opacity:0`,'which one is <span style="color:#FFC93C">yours?</span>');
+ return d},(c,t)=>{const T=t-CS[0];
+ rb(c.q,T,.2,.6);c.q.style.transform+=` rotate(${Math.sin(T*2)*6}deg)`;
+ c.tk.forEach((e,i)=>{const a=T*.7+i*2.094-1.57;const r=330*eo(pr(T,.1+i*.25,.6));const x=540+Math.cos(a)*r*1.05-150,y=930+Math.sin(a)*r*.62-85;
+  e.style.left=x+'px';e.style.top=y+'px';e.style.opacity=clamp(pr(T,.1+i*.25,.15));e.style.transform=`rotate(${Math.cos(a)*10}deg) scale(${.85+.2*(Math.sin(a)+1)/2})`;e.style.zIndex=Math.sin(a)>0?3:1});
+ c.q.style.zIndex=2;
+ const v=pr(t,CS[1]+1,.4);c.vs.style.opacity=v;c.vs.style.transform=`translateY(${(1-eo(v))*30}px)`});
+
+/* ===== 2 Widely accepted, not everywhere: globe + pins ===== */
+scene(2,root=>{const d={};
+ d.g=D(root,`left:240px;top:640px;width:600px;height:600px;border-radius:300px;background:${SKY};border:6px solid ${INK};overflow:hidden;box-shadow:0 18px 0 rgba(11,42,49,.2)`,
+  '<svg width="600" height="600"><g fill="#7BE0A8" stroke="#0B2A31" stroke-width="5"><path d="M90 170 q60-70 150-40 q40 40 -10 90 q-60 30 -40 90 q-50 20 -100-40 z"/><path d="M330 110 q90-20 140 40 q-20 60 -80 50 q-40 50 -10 110 q-70 30 -80-60 q-30-80 30-140z"/><path d="M380 380 q60 0 90 50 q-20 70 -90 60 q-30-50 0-110z"/><path d="M150 380 q50-10 70 40 q-10 60 -60 70 q-40-50-10-110z"/></g></svg>');
+ d.pins=[[300,760,'✓',SKY],[560,700,'✓',SKY],[700,960,'✓',SKY],[420,1010,'✗',ROSE],[620,1120,'✓',SKY]].map(([x,y,m,cl])=>D(root,`left:${x}px;top:${y}px;width:96px;height:96px;border-radius:48px 48px 48px 0;transform-origin:0 100%;background:${m==='✗'?ROSE:SUN};border:5px solid ${INK};font-size:52px;font-weight:900;color:${INK};text-align:center;line-height:86px`,`<span style="display:inline-block;transform:rotate(45deg)">${m}</span>`));
+ d.c1=chip(root,'widely accepted ✓','left:150px;top:1290px;',SKY,INK,40);
+ d.c2=chip(root,'not everywhere ✗','left:560px;top:1290px;',ROSE,'#fff',40);
+ return d},(c,t)=>{const T=t-CS[2];
+ rb(c.g,T,.1,.6);c.g.firstChild.style.transform=`translateX(${Math.sin(T*.8)*30}px)`;
+ c.pins.forEach((p,i)=>{const q=el(pr(T,.4+i*.18,.6));p.style.opacity=clamp(pr(T,.4+i*.18,.1));p.style.transform=`rotate(-45deg) translateY(${(1-q)*-120}px)`});
+ shuffleIn(c.c1,T,.9,.5,-8);shuffleIn(c.c2,T,CS[2]+1.9-CS[2],.5,8)});
+
+/* ===== 3 IELTS: paper or computer + face-to-face speaking ===== */
+scene(3,root=>{const d={};
+ d.tk=ticket(root,'IELTS','THE CLASSIC',390,600,ROSE);
+ d.o1=D(root,`left:130px;top:860px;width:380px;height:300px`,`<div style="position:absolute;left:0;top:0;width:380px;height:300px" class="card ltc"></div><div style="position:absolute;left:145px;top:40px">${ICON.paper}</div><div style="position:absolute;left:0;top:170px;width:380px;text-align:center;font-size:50px;font-weight:900;color:${INK}">Paper</div>`);
+ d.or=D(root,`left:495px;top:960px;width:90px;height:90px;border-radius:45px;background:${SUN};border:5px solid ${INK};font-weight:900;font-size:34px;line-height:80px;text-align:center;color:${INK};z-index:2`,'OR');
+ d.o2=D(root,`left:570px;top:860px;width:380px;height:300px`,`<div style="position:absolute;left:0;top:0;width:380px;height:300px" class="card ltc"></div><div style="position:absolute;left:145px;top:40px">${ICON.pc}</div><div style="position:absolute;left:0;top:170px;width:380px;text-align:center;font-size:50px;font-weight:900;color:${INK}">Computer</div>`);
+ // speaking: two faces with bubbles
+ d.sp=D(root,'left:0;top:0;width:1080px;height:1920px;opacity:0');
+ const face=(x,cl,lab)=>D(d.sp,`left:${x}px;top:900px;width:240px;height:300px`,`<svg width="240" height="240" viewBox="0 0 240 240"><circle cx="120" cy="90" r="62" fill="${cl}" stroke="#0B2A31" stroke-width="7"/><circle cx="98" cy="84" r="8" fill="#0B2A31"/><circle cx="142" cy="84" r="8" fill="#0B2A31"/><path d="M96 112 q24 20 48 0" fill="none" stroke="#0B2A31" stroke-width="7" stroke-linecap="round"/><path d="M30 236 q0-80 90-80 q90 0 90 80z" fill="${cl}" stroke="#0B2A31" stroke-width="7"/></svg><div style="position:absolute;left:0;top:246px;width:240px;text-align:center;font-size:36px;font-weight:900;color:#fff">${lab}</div>`);
+ d.f1=face(110,SUN,'You');d.f2=face(730,SKY,'Examiner');
+ d.b1=D(d.sp,`left:320px;top:780px;padding:22px 34px;border-radius:40px 40px 40px 8px;background:#fff;border:5px solid ${INK};font-size:40px;font-weight:800;color:${INK}`,'Hello! I\'m from Chennai…');
+ d.b2=D(d.sp,`left:390px;top:1060px;padding:22px 34px;border-radius:40px 40px 8px 40px;background:${SUN};border:5px solid ${INK};font-size:40px;font-weight:800;color:${INK}`,'Tell me about your city.');
+ d.ff=chip(d.sp,'face to face · real person','left:250px;top:1290px;',ROSE,'#fff',38);
+ return d},(c,t)=>{const T=t-CS[3];
+ shuffleIn(c.tk,T,.05,.6,-10);c.tk.style.transform+=` rotate(${Math.sin(T*1.5)*3}deg)`;
+ const S4=CS[4]-CS[3],S5=CS[5]-CS[3];
+ const hideA=1-pr(T,S5-.05,.3);
+ [c.o1,c.o2].forEach((e,i)=>{hingeIn(e,T,S4+.2+i*.9,.8);e.style.opacity=Math.min(+e.style.opacity,hideA)});
+ rb(c.or,T,S4+.8,.5);c.or.style.opacity=Math.min(+c.or.style.opacity,hideA);
+ c.sp.style.opacity=pr(T,S5,.25);
+ shuffleIn(c.f1,T,S5+.05,.5,-8);shuffleIn(c.f2,T,S5+.2,.5,8);rb(c.b1,T,S5+.6,.5);rb(c.b2,T,S5+1.3,.5);shuffleIn(c.ff,T,S5+1.9,.5,-4)});
+
+/* ===== 4 PTE: computer-based, AI-scored, fast results ===== */
+scene(4,root=>{const d={};
+ d.tk=ticket(root,'PTE','COMPUTER-BASED',390,590,SKY);
+ d.mon=D(root,'left:190px;top:820px;width:700px;height:440px','','card ltc');
+ d.scr=D(d.mon,`left:28px;top:28px;width:636px;height:300px;border-radius:20px;background:${TEAL};overflow:hidden`);
+ d.micw=D(d.scr,'left:40px;top:70px',ICON.mic);
+ d.wave=[];for(let i=0;i<16;i++)d.wave.push(D(d.scr,`left:${190+i*26}px;top:150px;width:14px;height:20px;border-radius:7px;background:${i%3?SKY:SUN}`));
+ d.rec=D(d.scr,`left:470px;top:24px;font-family:'DejaVu Sans Mono',monospace;font-size:26px;font-weight:700;color:${ROSE}`,'● REC');
+ D(d.mon,`left:28px;top:345px;width:636px;text-align:center;font-size:40px;font-weight:900;color:${INK}`,'Speaking · recorded');
+ d.ai=chip(root,'scored by computer','left:110px;top:1300px;',SUN,INK,38);
+ d.fast=D(root,`left:560px;top:1290px;width:400px;height:96px;border-radius:48px;background:#fff;border:5px solid ${INK};overflow:hidden`);
+ d.ff=D(d.fast,`left:0;top:0;height:86px;width:0;background:${SKY}`);
+ D(d.fast,`left:0;top:0;width:390px;height:86px;line-height:86px;text-align:center;font-weight:900;font-size:36px;color:${INK}`,'⚡ results: fast');
+ return d},(c,t)=>{const T=t-CS[6];const S7=CS[7]-CS[6];
+ shuffleIn(c.tk,T,.05,.6,10);c.tk.style.transform+=` rotate(${Math.sin(T*1.4)*3}deg)`;
+ rb(c.mon,T,.5,.6);
+ c.wave.forEach((w,i)=>{const h=20+Math.abs(Math.sin(T*9+i*.9))*90*pr(T,1,.3);w.style.height=h+'px';w.style.top=(160-h/2)+'px'});
+ c.rec.style.opacity=(Math.floor(T*2)%2)?1:.25;
+ shuffleIn(c.ai,T,S7+.3,.5,-8);
+ c.fast.style.opacity=clamp(pr(T,S7+2.0,.15));rb(c.fast,T,S7+2.0,.5);c.ff.style.width=(eio(pr(T,S7+2.2,.6))*400)+'px'});
+
+/* ===== 5 TOEFL: USA + universities worldwide ===== */
+scene(5,root=>{const d={};
+ d.tk=ticket(root,'TOEFL','iBT',390,590,SUN);
+ d.usa=D(root,`left:340px;top:820px;width:400px;height:150px;border-radius:30px;border:6px solid ${INK};overflow:hidden;background:#fff`,
+  `<div style="position:absolute;left:0;top:0;width:400px;height:150px;background:repeating-linear-gradient(180deg,#FF4F79 0 21px,#fff 21px 42px)"></div><div style="position:absolute;left:0;top:0;width:150px;height:84px;background:#2B4C9E"></div><div style="position:absolute;left:170px;top:30px;width:210px;height:84px;border-radius:20px;background:#fff;border:4px solid #0B2A31;text-align:center;line-height:76px;font-size:54px;font-weight:900;color:#0B2A31">USA</div>`);
+ d.unis=[];const cols=[ROSE,SKY,SUN,LILAC,'#7BE0A8',TAN];
+ for(let i=0;i<6;i++){d.unis.push(D(root,`left:${110+(i%3)*300}px;top:${1020+Math.floor(i/3)*170}px`,ICON.uni(cols[i])))}
+ d.ww=chip(root,'+ many universities worldwide','left:180px;top:1370px;','#fff',INK,36);
+ return d},(c,t)=>{const T=t-CS[8];
+ shuffleIn(c.tk,T,.05,.6,-10);c.tk.style.transform+=` rotate(${Math.sin(T*1.4)*3}deg)`;
+ rb(c.usa,T,.6,.6);
+ c.unis.forEach((u,i)=>{rb(u,T,1.6+i*.22,.5)});c.ww.style.zIndex=3;shuffleIn(c.ww,T,3.0,.5,-5)});
+
+/* ===== 6 Best? -> Venn: university x visa route ===== */
+scene(6,root=>{const d={};
+ d.tro=D(root,'left:390px;top:640px;width:300px;height:340px',`<svg width="300" height="340" viewBox="0 0 300 340"><path d="M70 30 h160 v70 q0 90 -80 100 q-80-10 -80-100z" fill="#FFC93C" stroke="#0B2A31" stroke-width="8"/><path d="M70 50 h-40 q0 70 50 80 M230 50 h40 q0 70 -50 80" fill="none" stroke="#0B2A31" stroke-width="8"/><rect x="130" y="200" width="40" height="60" fill="#0B2A31"/><rect x="80" y="260" width="140" height="40" rx="8" fill="#FF7A2F" stroke="#0B2A31" stroke-width="8"/><text x="150" y="140" font-size="96" font-weight="900" text-anchor="middle" fill="#0B2A31" font-family="Inter">?</text></svg>`);
+ d.v1=D(root,`left:120px;top:760px;width:520px;height:520px;border-radius:260px;background:rgba(46,196,182,.55);border:6px solid ${INK}`);
+ d.v2=D(root,`left:440px;top:760px;width:520px;height:520px;border-radius:260px;background:rgba(255,79,121,.5);border:6px solid ${INK}`);
+ d.l1=D(root,`left:120px;top:900px;width:300px;text-align:center;font-weight:900;font-size:42px;color:${INK}`,'Your<br>university');
+ d.l2=D(root,`left:660px;top:900px;width:300px;text-align:center;font-weight:900;font-size:42px;color:${INK}`,'Your<br>visa route');
+ d.mid=D(root,`left:420px;top:960px;width:240px;height:120px;border-radius:24px;background:${SUN};border:5px solid ${INK};text-align:center;font-weight:900;font-size:38px;line-height:1.1;padding-top:16px;color:${INK};box-shadow:0 8px 0 ${INK}`,'YOUR<br>TEST ✓');
+ return d},(c,t)=>{const T=t-CS[9];const S=CS[10]-CS[9];
+ rb(c.tro,T,.05,.6);c.tro.style.opacity=Math.min(+c.tro.style.opacity,1-pr(T,S-.1,.3));c.tro.style.transform+=` rotate(${Math.sin(T*3)*4}deg)`;
+ const a=eo(pr(T,S+.1,.6)),b=eo(pr(T,S+1.0,.6));
+ c.v1.style.opacity=pr(T,S+.1,.15);c.v1.style.transform=`translateX(${(1-a)*-300}px)`;c.l1.style.opacity=pr(T,S+.3,.2);c.l1.style.transform=`translateX(${(1-a)*-300}px)`;
+ c.v2.style.opacity=pr(T,S+1.0,.15);c.v2.style.transform=`translateX(${(1-b)*300}px)`;c.l2.style.opacity=pr(T,S+1.2,.2);c.l2.style.transform=`translateX(${(1-b)*300}px)`;
+ slam(c.mid,T,S+1.9,-4)});
+
+/* ===== 7 Step 1: university English requirements page ===== */
+scene(7,root=>{const d={};d.sb=stepBar(root);
+ d.br=D(root,'left:110px;top:690px;width:860px;height:640px','','card ltc');
+ D(d.br,`left:0;top:0;width:852px;height:70px;border-radius:30px 30px 0 0;background:${MINT};border-bottom:4px solid ${INK}`,'<div style="position:absolute;left:24px;top:22px;width:22px;height:22px;border-radius:11px;background:#FF4F79"></div><div style="position:absolute;left:56px;top:22px;width:22px;height:22px;border-radius:11px;background:#FFC93C"></div><div style="position:absolute;left:88px;top:22px;width:22px;height:22px;border-radius:11px;background:#2EC4B6"></div>');
+ d.url=D(d.br,`left:130px;top:12px;width:690px;height:46px;border-radius:23px;background:#fff;border:3px solid ${INK};font-family:'DejaVu Sans Mono',monospace;font-size:24px;line-height:40px;padding-left:20px;color:${INK};overflow:hidden;white-space:nowrap`,'');
+ D(d.br,`left:44px;top:100px;font-size:46px;font-weight:900;color:${INK}`,'English requirements');
+ d.rows=[['IELTS Academic',ROSE],['PTE Academic',SKY],['TOEFL iBT',SUN]].map(([n,cl],i)=>D(d.br,`left:44px;top:${200+i*120}px;width:764px;height:96px;border-radius:22px;border:4px solid ${INK};background:${cl};font-size:40px;font-weight:900;color:${INK};line-height:88px;padding-left:28px`,n+'<span style="position:absolute;right:28px;font-family:DejaVu Sans Mono,monospace;font-size:28px">min. score: ___</span>'));
+ d.note=D(d.br,`left:44px;top:575px;font-family:'DejaVu Sans Mono',monospace;font-size:24px;color:${INK};opacity:.7`,'check YOUR course page');
+ d.mag=D(root,'left:0;top:0;width:200px;height:200px;z-index:5',`<svg width="200" height="200"><circle cx="80" cy="80" r="58" fill="rgba(255,255,255,.35)" stroke="#0B2A31" stroke-width="12"/><rect x="118" y="124" width="70" height="26" rx="13" transform="rotate(45 118 124)" fill="#FF7A2F" stroke="#0B2A31" stroke-width="6"/></svg>`);
+ return d},(c,t)=>{const T=t-CS[11];
+ updStepBar(c.sb,0,false,T);shuffleIn(c.br,T,.15,.6,-6);
+ const u='university.edu/english-requirements';c.url.textContent=u.slice(0,Math.floor(pr(T,.7,1.0)*u.length));
+ c.rows.forEach((r,i)=>{hingeIn(r,T,1.3+i*.3,.6)});
+ const mq=eio(pr(T,1.6,1.4));c.mag.style.opacity=clamp(pr(T,1.6,.1));c.mag.style.left=(lerp(160,700,mq))+'px';c.mag.style.top=(lerp(880,1120,Math.sin(mq*Math.PI*.9)))+'px'});
+
+/* ===== 8 Step 2: official visa rules + some routes accept only certain tests ===== */
+scene(8,root=>{const d={};d.sb=stepBar(root);
+ d.doc=D(root,'left:150px;top:690px;width:780px;height:660px','','card ltc');
+ D(d.doc,`left:44px;top:34px;color:${INK}`,'OFFICIAL · GOV','lab');
+ D(d.doc,`left:44px;top:76px;font-size:52px;font-weight:900;color:${INK}`,'Student visa rules');
+ D(d.doc,`left:44px;top:170px;font-size:34px;font-weight:800;color:${INK};opacity:.7`,'Accepted English tests (your route):');
+ d.rows=['Test A','Test B','Test C'].map((n,i)=>D(d.doc,`left:44px;top:${240+i*110}px;width:684px;height:88px;border-radius:20px;border:4px solid ${INK};background:${MINT};font-size:40px;font-weight:900;color:${INK};line-height:80px;padding-left:28px`,n+`<span class="mk" style="position:absolute;right:30px;font-size:52px;color:${i===2?ROSE:'#0E8F84'};opacity:0">${i===2?'✗':'✓'}</span>`));
+ d.st=strike(d.doc,60,505,600,ROSE,-3);
+ d.stamp=D(root,`left:520px;top:1190px;padding:12px 30px;border:8px solid ${ROSE};color:${ROSE};font-weight:900;font-size:52px;letter-spacing:4px;border-radius:16px;background:rgba(255,255,255,.92);opacity:0;z-index:4`,'CHECK FIRST');
+ return d},(c,t)=>{const T=t-CS[12];const S=CS[13]-CS[12];
+ updStepBar(c.sb,1,true,T);hingeIn(c.doc,T,.15,.7);
+ c.rows.forEach((r,i)=>{shuffleIn(r,T,.9+i*.25,.5,i%2?6:-6);r.querySelector('.mk').style.opacity=pr(T,S+.3+i*.35,.15)});
+ drawStrike(c.st,T,S+1.2,-3);slam(c.stamp,T,S+1.5,-8)});
+
+/* ===== 9 Step 3: free practice test ===== */
+scene(9,root=>{const d={};d.sb=stepBar(root);
+ d.ring=D(root,'left:340px;top:690px;width:400px;height:400px',`<svg width="400" height="400"><circle cx="200" cy="200" r="160" fill="#fff" stroke="#0B2A31" stroke-width="10"/><circle id="arc" cx="200" cy="200" r="160" fill="none" stroke="#FFC93C" stroke-width="30" stroke-dasharray="1005" stroke-dashoffset="1005" transform="rotate(-90 200 200)"/><text x="200" y="190" text-anchor="middle" font-size="58" font-weight="900" fill="#0B2A31" font-family="Inter">FREE</text><text x="200" y="250" text-anchor="middle" font-size="40" font-weight="800" fill="#0B2A31" font-family="Inter">practice test</text></svg>`);
+ d.tabs=[['IELTS',ROSE],['PTE',SKY],['TOEFL',SUN]].map(([n,cl],i)=>D(root,`left:${110+i*300}px;top:1130px;width:260px;height:110px;border-radius:26px;border:5px solid ${INK};background:${cl};font-size:48px;font-weight:900;color:${INK};text-align:center;line-height:100px`,n));
+ d.fit=chip(root,'which format suits you? ✓','left:190px;top:1290px;','#fff',INK,40);
+ return d},(c,t)=>{const T=t-CS[14];
+ updStepBar(c.sb,2,false,T);rb(c.ring,T,.15,.6);c.ring.querySelector('#arc').style.strokeDashoffset=1005*(1-eio(pr(T,.6,3)));
+ c.tabs.forEach((e,i)=>{shuffleIn(e,T,1.4+i*.3,.5,i%2?8:-8);const hi=Math.floor(pr(T,2.5,1.5)*3)%3===i&&T<4.0;e.style.transform+=` translateY(${hi?-18:0}px)`});
+ shuffleIn(c.fit,T,3.0,.5,-5)});
+
+/* ===== 10 Fork: person -> IELTS, mic + screen -> PTE ===== */
+scene(10,root=>{const d={};
+ d.l=D(root,'left:90px;top:640px;width:430px;height:640px','','card ltc');
+ D(d.l,`left:0;top:40px;width:422px;text-align:center`,`<svg width="230" height="200" viewBox="0 0 230 200"><circle cx="65" cy="70" r="40" fill="#FFC93C" stroke="#0B2A31" stroke-width="6"/><circle cx="165" cy="70" r="40" fill="#2EC4B6" stroke="#0B2A31" stroke-width="6"/><path d="M15 190 q0-70 50-70 q50 0 50 70z" fill="#FFC93C" stroke="#0B2A31" stroke-width="6"/><path d="M115 190 q0-70 50-70 q50 0 50 70z" fill="#2EC4B6" stroke="#0B2A31" stroke-width="6"/></svg>`);
+ D(d.l,`left:0;top:260px;width:422px;text-align:center;font-size:42px;font-weight:900;color:${INK};line-height:1.15`,'Like talking<br>to a person?');
+ d.lt=ticket(d.l,'IELTS','LOOK AT',60,420,ROSE);
+ d.r=D(root,'left:560px;top:640px;width:430px;height:640px','','card ltc');
+ D(d.r,`left:0;top:30px;width:422px;text-align:center`,`<div style="display:inline-block;transform:scale(.8)">${ICON.mic}</div><div style="display:inline-block;transform:scale(1.3);margin-left:20px">${ICON.pc}</div>`);
+ D(d.r,`left:0;top:260px;width:422px;text-align:center;font-size:42px;font-weight:900;color:${INK};line-height:1.15`,'Mic and a<br>screen?');
+ d.rt=ticket(d.r,'PTE','TRY',60,420,SKY);
+ d.vs=D(root,`left:480px;top:900px;width:120px;height:120px;border-radius:60px;background:${TAN};border:5px solid ${INK};color:#fff;font-weight:900;font-size:44px;text-align:center;line-height:110px;z-index:3`,'VS');
+ return d},(c,t)=>{const T=t-CS[15];const S=CS[16]-CS[15];
+ shuffleIn(c.l,T,.05,.6,-8);rb(c.lt,T,CS[15]+1.4-CS[15],.5);
+ shuffleIn(c.r,T,S,.6,8);rb(c.rt,T,S+1.9,.5);rb(c.vs,T,S+.4,.5);
+ c.l.style.filter=T>S?'saturate(.7)':'none'});
+
+/* ===== 11 Book early: calendar with deadline ===== */
+scene(11,root=>{const d={};
+ d.cal=D(root,'left:150px;top:640px;width:780px;height:620px','','card ltc');
+ D(d.cal,`left:0;top:0;width:772px;height:100px;border-radius:30px 30px 0 0;background:${ROSE};border-bottom:4px solid ${INK};color:#fff;font-size:48px;font-weight:900;text-align:center;line-height:96px`,'YOUR APPLICATION');
+ d.cells=[];for(let i=0;i<28;i++){const x=34+(i%7)*102,y=130+Math.floor(i/7)*112;d.cells.push(D(d.cal,`left:${x}px;top:${y}px;width:90px;height:96px;border-radius:16px;background:${MINT};border:3px solid rgba(11,42,49,.25);font-weight:800;font-size:34px;color:${INK};text-align:center;line-height:90px`,i+1))}
+ d.circ=D(d.cal,`left:${34+5*102-14}px;top:${130+3*112-14}px;width:118px;height:124px;border-radius:60px;border:8px solid ${ROSE};opacity:0`);
+ d.dl=D(d.cal,`left:${34+4*102-60}px;top:${130+3*112+112}px;font-weight:900;font-size:30px;color:${ROSE};white-space:nowrap;opacity:0`,'DEADLINE ↑');
+ d.sc=D(root,`left:170px;top:1290px;padding:0 30px;height:96px;border-radius:30px;background:${SKY};border:5px solid ${INK};font-weight:900;font-size:40px;line-height:86px;color:${INK};box-shadow:0 8px 0 ${INK}`,'score ready ✓ before deadline');
+ return d},(c,t)=>{const T=t-CS[17];
+ hingeIn(c.cal,T,.05,.7);c.cells.forEach((e,i)=>{e.style.opacity=pr(T,.4+i*.025,.1)});
+ // highlight days flipping like a countdown towards the deadline
+ const cur=Math.min(25,Math.floor(pr(T,.9,1.2)*26));c.cells.forEach((e,i)=>{e.style.background=i===cur&&T<2.3?SUN:(i<cur?'#C9EFE4':MINT)});
+ c.circ.style.opacity=pr(T,1.2,.1);c.circ.style.transform=`scale(${1.6-.6*eo(pr(T,1.2,.3))})`;c.dl.style.opacity=pr(T,1.4,.2);
+ shuffleIn(c.sc,T,1.8,.5,-5)});
+
+/* ===== 12 Friend's test vs your plan ===== */
+scene(12,root=>{const d={};
+ d.fr=D(root,'left:140px;top:650px;width:380px;height:520px','','card ltc');
+ D(d.fr,`left:0;top:30px;width:372px;text-align:center;font-size:34px;font-weight:900;color:${INK}`,"Friend's test");
+ D(d.fr,'left:96px;top:90px',`<svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="60" r="44" fill="#B8A4FF" stroke="#0B2A31" stroke-width="7"/><path d="M20 176 q0-80 70-80 q70 0 70 80z" fill="#B8A4FF" stroke="#0B2A31" stroke-width="7"/></svg>`);
+ d.ft=ticket(d.fr,'???','COPIED',36,300,LILAC);
+ d.x=D(root,`left:210px;top:760px;font-size:300px;font-weight:900;color:${ROSE};line-height:1;opacity:0;text-shadow:0 8px 0 ${INK};z-index:4`,'✗');
+ d.yp=D(root,'left:560px;top:650px;width:380px;height:520px','','card ltc');
+ D(d.yp,`left:0;top:30px;width:372px;text-align:center;font-size:34px;font-weight:900;color:${INK}`,'Your plan');
+ d.list=['Course','Country','Visa route'].map((s,i)=>D(d.yp,`left:40px;top:${96+i*66}px;font-size:36px;font-weight:800;color:${INK}`,'✓ '+s));
+ d.yt=ticket(d.yp,'YOUR TEST','FITS ✓',36,300,SUN);
+ return d},(c,t)=>{const T=t-CS[18];const S=CS[19]-CS[18];
+ shuffleIn(c.fr,T,.05,.6,-8);slam(c.x,T,1.0,-6);c.fr.style.filter=T>1.0?'grayscale(.8)':'none';
+ shuffleIn(c.yp,T,S,.6,8);c.list.forEach((e,i)=>{e.style.opacity=pr(T,S+.4+i*.25,.15)});
+ rb(c.yt,T,S+.9,.5);const g=T>S+1.2?(Math.sin(T*6)+1)/2:0;c.yt.style.boxShadow=`0 0 ${20+g*40}px ${SUN}`});
+
+/* ===== 13 CTA ===== */
+scene(13,root=>{const d={};
+ d.ph=D(root,`left:290px;top:600px;width:500px;height:700px;border-radius:60px;background:${INK};border:6px solid ${INK};box-shadow:0 20px 0 rgba(0,0,0,.3)`);
+ d.sc=D(d.ph,`left:20px;top:20px;width:448px;height:648px;border-radius:44px;background:#fff;overflow:hidden`);
+ D(d.sc,`left:0;top:0;width:448px;height:110px;background:${MINT};border-bottom:3px solid ${INK}`,`<div style="position:absolute;left:24px;top:22px;width:66px;height:66px;border-radius:33px;background:#fff;border:3px solid ${INK};overflow:hidden"><img src="logo.png" style="width:60px;margin:18px 0 0 1px"></div><div style="position:absolute;left:104px;top:20px;font-weight:900;font-size:32px;color:${INK}">V-Visa</div><div style="position:absolute;left:104px;top:60px;font-size:22px;color:${INK};opacity:.6">vvisa.in</div>`);
+ d.m1=D(d.sc,`left:24px;top:150px;max-width:340px;padding:18px 24px;border-radius:28px 28px 28px 6px;background:${MINT};border:3px solid ${INK};font-size:30px;font-weight:700;color:${INK}`,'IELTS, PTE or TOEFL? Not sure which fits you?');
+ d.m2=D(d.sc,`left:250px;top:330px;padding:18px 30px;border-radius:28px 28px 6px 28px;background:${TAN};border:3px solid ${INK};font-size:44px;font-weight:900;color:#fff`,'START');
+ d.m3=D(d.sc,`left:24px;top:450px;max-width:360px;padding:18px 24px;border-radius:28px 28px 28px 6px;background:${MINT};border:3px solid ${INK};font-size:30px;font-weight:700;color:${INK}`,"Let's pick your test together ✓");
+ d.btn=D(root,`left:140px;top:1330px;width:800px;height:110px;border-radius:55px;background:#fff;border:6px solid ${INK};box-shadow:0 10px 0 ${INK};text-align:center;line-height:96px;font-size:50px;font-weight:900;color:${INK}`,'DM "START" · vvisa.in');
+ return d},(c,t)=>{const T=t-CS[20];
+ shuffleIn(c.ph,T,.05,.6,-6);rb(c.m1,T,.7,.5);rb(c.m2,T,2.1,.5);rb(c.m3,T,3.2,.5);
+ rb(c.btn,T,2.4,.6);c.btn.style.transform+=` scale(${1+.04*Math.sin(T*5)*pr(T,3,.3)})`});
+
+/* ---------- master seek ---------- */
+function seek(t){drawBg(t);const k=worldAt(t);
+ SC.forEach(s=>{const vis=s.i===k||(s.i===k-1&&t-PLAN[k][0]<.55);s.root.style.display=vis?'block':'none';
+  if(vis){s.root.style.opacity=s.i===k?1:1-pr(t-PLAN[k][0],0,.5);s.upd(s.c,t)}});
+ updCap(t);updAv(t);document.getElementById('barf').style.width=(t/DUR*960)+'px'}
+window.seek=seek;
+window.readyP=Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.fonts.ready);
+seek(0);
+</script></body></html>

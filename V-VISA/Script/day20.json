@@ -1,0 +1,72 @@
+{
+  "day": 20,
+  "date": "2026-12-04",
+  "country_focus": "General",
+  "theme": "Eligibility basics and documents",
+  "topic": "Biometrics and medicals explained",
+  "hook_text": "Your biometrics and your medical test are not the same thing.",
+  "script": [
+    {
+      "time": "0-4",
+      "voiceover": "Your biometrics and your medical test are not the same thing.",
+      "on_screen_text": "Biometrics is NOT a medical",
+      "visual": "fingerprint card vs medical form"
+    },
+    {
+      "time": "4-11",
+      "voiceover": "Many study visa applications ask for one or both, and the official immigration website tells you what applies to you.",
+      "on_screen_text": "Check the official site",
+      "visual": "browser checklist"
+    },
+    {
+      "time": "11-21",
+      "voiceover": "A common mistake is waiting till the last week... only approved doctors may be accepted.",
+      "on_screen_text": "Late booking / wrong clinic",
+      "visual": "full slot calendar, wrong clinic crossed"
+    },
+    {
+      "time": "21-23",
+      "voiceover": "So check three things.",
+      "on_screen_text": "3 checks",
+      "visual": "big 3"
+    },
+    {
+      "time": "23-41",
+      "voiceover": "First, check if you need them... Second, book the right place... Third, carry the right papers...",
+      "on_screen_text": "NEED? / RIGHT PLACE / PAPERS",
+      "visual": "three step cards"
+    },
+    {
+      "time": "41-45",
+      "voiceover": "Don't just book a test. Book the right test, early.",
+      "on_screen_text": "Right test, early",
+      "visual": "calendar tick"
+    },
+    {
+      "time": "45-50",
+      "voiceover": "Confused about your next step? DM START or visit V Visa dot in.",
+      "on_screen_text": "DM START / vvisa.in",
+      "visual": "phone DM"
+    }
+  ],
+  "video_generation_prompts": [
+    "Vertical 9:16 illustrated explainer: fingerprint card, medical form, appointment calendar, three step cards, phone chat"
+  ],
+  "voiceover_full": "Your biometrics and your medical test are not the same thing. Many study visa applications ask for one or both, and the official immigration website tells you what applies to you. A common mistake is waiting till the last week, then finding no appointment slot. Another is walking into any random clinic for the medical, when only approved doctors may be accepted. So check three things. First, check if you need them. It depends on your country, your course and sometimes where you have lived. Second, book the right place. Use the official biometrics centre and an approved doctor. Third, carry the right papers. Your passport, appointment letter and any documents the instructions list. Don't just book a test. Book the right test, early. Confused about your next step? DM START or visit V Visa dot in.",
+  "music_mood": "light, upbeat, curious",
+  "caption": "Day 20 of knowing study visa: biometrics and medicals explained. Check if you need them, book the right place, and carry the right papers. Save this and send it to a friend who is applying. DM START or visit vvisa.in.\n\nGeneral guidance only. Rules change, so confirm with official sources or talk to our counsellors.",
+  "hashtags": [
+    "#studyabroad",
+    "#studyvisa",
+    "#indianstudents",
+    "#biometrics",
+    "#visatips",
+    "#studyoverseas",
+    "#vvisa",
+    "#mittoX"
+  ],
+  "cta": "DM START or visit vvisa.in",
+  "alt_text": "Day 20 of knowing study visa: a short explainer on biometrics and medical exams for study visa applicants.",
+  "cover_text": "Day 20 of knowing study visa",
+  "confidence_check": "Only states that requirements depend on the case and that official centres or approved doctors may be required; no fees, dates or validity periods, and points to official websites."
+}

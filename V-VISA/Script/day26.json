@@ -1,0 +1,78 @@
+{
+ "day": 26,
+ "date": "2026-12-11",
+ "country_focus": "General (UK and Australia examples)",
+ "theme": "eligibility basics / documents",
+ "topic": "Student health insurance basics",
+ "hook_text": "Student health insurance abroad is not just another receipt.",
+ "script": [
+  {
+   "time": "0-4 s",
+   "voiceover": "Student health insurance abroad is not just another receipt.",
+   "on_screen_text": "NOT just a receipt",
+   "visual": "Insurance card with a magnifier over it"
+  },
+  {
+   "time": "4-9 s",
+   "voiceover": "Many countries expect international students to have health cover. Official visa and university websites explain the rule.",
+   "on_screen_text": "Many countries expect HEALTH COVER",
+   "visual": "Official website page with a shield tick"
+  },
+  {
+   "time": "9-20 s",
+   "voiceover": "Many students buy the cheapest plan without reading it. Others think it pays for everything. Then a dentist visit becomes a surprise bill.",
+   "on_screen_text": "Cheapest plan? Covers everything?",
+   "visual": "Unread policy, then a dentist bill popping up"
+  },
+  {
+   "time": "20-24 s",
+   "voiceover": "So run three checks.",
+   "on_screen_text": "3 CHECKS",
+   "visual": "Large 3 and a three-step bar"
+  },
+  {
+   "time": "24-42 s",
+   "voiceover": "First, what is required? The UK usually adds a health surcharge to the visa application, while Australia asks for student health cover. Second, what is covered? Check doctor visits, hospital care, medicines, dental and existing conditions. Third, what are the dates? Match your cover to your travel and course dates.",
+   "on_screen_text": "STEP 1 REQUIRED / STEP 2 COVERED / STEP 3 DATES",
+   "visual": "Three checklist cards that tick one by one"
+  },
+  {
+   "time": "42-47 s",
+   "voiceover": "Do not just buy a policy. Know what it covers.",
+   "on_screen_text": "Know what it COVERS",
+   "visual": "Save-able checklist card"
+  },
+  {
+   "time": "47-54 s",
+   "voiceover": "Save this checklist. Need help? DM START or visit V Visa dot in.",
+   "on_screen_text": "DM START - vvisa.in",
+   "visual": "Brand-blue CTA with phone chat"
+  }
+ ],
+ "video_generation_prompts": [
+  "Insurance card with a magnifier over it",
+  "Official website page with a shield tick",
+  "Unread policy, then a dentist bill popping up",
+  "Large 3 and a three-step bar",
+  "Three checklist cards that tick one by one",
+  "Save-able checklist card",
+  "Brand-blue CTA with phone chat"
+ ],
+ "voiceover_full": "Student health insurance abroad is not just another receipt. Many countries expect international students to have health cover. Official visa and university websites explain the rule. Many students buy the cheapest plan without reading it. Others think it pays for everything. Then a dentist visit becomes a surprise bill. So run three checks. First, what is required? The UK usually adds a health surcharge to the visa application, while Australia asks for student health cover. Second, what is covered? Check doctor visits, hospital care, medicines, dental and existing conditions. Third, what are the dates? Match your cover to your travel and course dates. Do not just buy a policy. Know what it covers. Save this checklist. Need help? DM START or visit V Visa dot in.",
+ "music_mood": "light, upbeat, reassuring",
+ "caption": "Day 26 of knowing study visa. Student health insurance: 3 checks before you pay.\n\n1. What is required for your country, visa and university?\n2. What is covered - doctor, hospital, medicines, dental, existing conditions?\n3. Do the cover dates match your travel and course dates?\n\nSave this checklist. DM START or visit vvisa.in.\n\nGeneral guidance only. Rules change, so confirm with official sources or talk to our counsellors.",
+ "hashtags": [
+  "#studyabroad",
+  "#studyvisa",
+  "#indianstudents",
+  "#healthinsurance",
+  "#internationalstudents",
+  "#visatips",
+  "#vvisa",
+  "#mittoX"
+ ],
+ "cta": "DM START or visit vvisa.in",
+ "alt_text": "Reel explaining three checks for student health insurance: what is required, what is covered, and the cover dates.",
+ "cover_text": "Day 26 of knowing study visa",
+ "confidence_check": "No amounts or dates; UK health surcharge paid with the visa application and Australian student health cover are long-standing requirements listed on official sites."
+}

@@ -1,0 +1,347 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-ExtraBold.otf);font-weight:800}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf);font-weight:900}
+@font-face{font-family:L;src:url(file:///usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf);font-style:italic}
+@font-face{font-family:M;src:url(file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf);font-weight:400}
+@font-face{font-family:M;src:url(file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf);font-weight:700}
+:root{--acc:#ff6a1a;--navy:#0b1640;--blue:#2f6bff;--grn:#22c37a;--red:#ff3d4d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a1433}
+body{font-family:I,sans-serif;color:#fff}
+.a{position:absolute}.mono{font-family:M}
+#bg{position:absolute;inset:0}
+#floor{position:absolute;left:-1080px;width:3240px;top:1150px;height:1500px;transform-origin:50% 0;transform:perspective(700px) rotateX(72deg)}
+#orbs div{position:absolute;border-radius:50%;filter:blur(90px)}
+#stars{position:absolute;inset:0}
+#stars i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff}
+.sc{position:absolute;inset:0;display:none}
+#logoTL{position:absolute;left:56px;top:46px;width:236px;height:86px;background:#fff;border-radius:43px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:55;display:flex;align-items:center;justify-content:center}
+#logoTL img{width:190px}
+#hdr{position:absolute;right:60px;top:74px;font-family:M;font-size:22px;letter-spacing:2px;z-index:55;display:flex;gap:14px;align-items:center}
+#hdr .pill{border:2px solid currentColor;border-radius:20px;padding:6px 16px}
+#hdr .dot{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+#title{position:absolute;left:60px;top:190px;width:960px;z-index:30;font-weight:900;font-size:92px;line-height:1.02;letter-spacing:-3px}
+#title .w{display:inline-block;margin-right:.22em}
+#title .x{color:var(--acc)}
+#cap{position:absolute;left:52px;top:1380px;width:560px;z-index:45;font-weight:700;font-size:46px;line-height:1.32}
+#cap .w{display:inline-block;padding:0 8px;border-radius:10px;margin-right:2px}
+.glass{position:absolute;border-radius:30px;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.28);box-shadow:0 30px 60px rgba(0,0,0,.35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.light .glass{background:#fff;border:2px solid #dbe4ff;box-shadow:0 30px 60px rgba(30,60,160,.18);color:var(--navy)}
+.card{position:absolute;border-radius:28px;background:#fff;color:var(--navy);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.hd{height:66px;display:flex;align-items:center;gap:12px;padding:0 26px;font-family:M;font-size:22px;opacity:.75;border-bottom:2px solid rgba(127,140,180,.25)}
+.hd i{width:14px;height:14px;border-radius:50%;background:var(--acc);display:inline-block}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:40px;padding:10px 22px;font-weight:800;font-size:30px;background:var(--acc);color:#fff;white-space:nowrap}
+.sk{height:18px;border-radius:9px;background:rgba(127,140,180,.28);margin:14px 0}
+#av{position:absolute;right:-10px;bottom:-150px;width:600px;height:900px;z-index:25;transform-origin:60% 100%}
+#av img{position:absolute;bottom:0;right:0;width:600px;display:none;filter:drop-shadow(0 20px 40px rgba(0,0,0,.35))}
+#sweep{position:absolute;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+#sweep div{position:absolute;left:-1400px;top:-700px;width:900px;height:3400px;transform:rotate(20deg)}
+#conf{position:absolute;inset:0;z-index:28;pointer-events:none}
+.tick{width:52px;height:52px;border-radius:50%;background:var(--grn);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;flex:none}
+</style></head><body>
+<div id="bg"></div>
+<div id="orbs"><div id="o1"></div><div id="o2"></div><div id="o3"></div></div>
+<div id="stars"></div>
+<div id="floor"></div>
+<div id="title"></div>
+
+<!-- INTRO -->
+<div class="sc" id="s0">
+  <div class="a mono" id="i_day" style="left:0;width:1080px;top:470px;text-align:center;font-size:44px;letter-spacing:18px;color:#9db4ff">DAY</div>
+  <div class="a" id="i_num" style="left:0;width:1080px;top:520px;text-align:center;font-weight:900;font-size:440px;letter-spacing:-20px;line-height:1"><span style="display:inline-block">0</span><span style="display:inline-block;color:var(--acc)">2</span></div>
+  <div class="a" id="i_sub" style="left:0;width:1080px;top:1010px;text-align:center;font-size:62px;letter-spacing:-1px"><span class="iw">of</span> <span class="iw">knowing</span> <span class="iw" style="font-family:L;font-style:italic;color:var(--acc)">study visa</span></div>
+  <div class="a chip" id="i_tag" style="left:330px;top:1120px;font-family:M;font-size:32px;background:#fff;color:var(--navy)">STUDY VISA 101 · SERIES</div>
+</div>
+
+<!-- S1 hook -->
+<div class="sc" id="s1">
+  <div class="card" id="toast" style="left:90px;top:470px;width:900px;height:150px;display:flex;align-items:center;gap:26px;padding:0 30px">
+    <div style="width:92px;height:92px;border-radius:22px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:52px">🎓</div>
+    <div><div class="mono" style="font-size:22px;color:#7a86a8">ADMISSIONS · now</div><div style="font-size:40px;font-weight:800">Congratulations! You're accepted 🎉</div></div>
+  </div>
+  <div class="card" id="mail" style="left:90px;top:660px;width:900px;height:520px">
+    <div class="hd" style="color:#3a4466"><i></i>inbox / offer-of-admission</div>
+    <div class="a" style="left:40px;top:100px;font-size:30px;color:#7a86a8" >Dear Student,</div>
+    <div class="a" style="left:40px;top:150px;font-size:58px;font-weight:900;line-height:1.05">We're delighted to offer you a place.</div>
+    <div class="a" style="left:40px;top:320px;width:820px"><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div></div>
+    <div class="a" id="accst" style="left:500px;top:380px;border:8px solid var(--grn);color:var(--grn);border-radius:18px;padding:4px 26px;font-size:64px;font-weight:900;background:#fff">ACCEPTED</div>
+  </div>
+  <div class="glass" id="req" style="left:90px;top:520px;width:900px;height:660px;padding:40px">
+    <div class="mono" style="font-size:24px;opacity:.7">STUDENT VISA · REQUIREMENTS</div>
+    <div id="reqrows" style="margin-top:30px"></div>
+  </div>
+  <div class="a" id="bigq" style="left:780px;top:430px;font-size:260px;font-weight:900;color:var(--acc)">?</div>
+</div>
+
+<!-- S2 problems (storm) -->
+<div class="sc" id="s2">
+  <div class="card" id="p1" style="left:70px;top:470px;width:600px;height:330px">
+    <div class="hd"><i style="background:var(--red)"></i>visa-rules.txt<span style="margin-left:auto;background:var(--red);color:#fff;border-radius:12px;padding:2px 12px;opacity:1" id="upd">UPDATED</span></div>
+    <div class="a mono" style="left:30px;top:96px;font-size:26px;line-height:1.8;width:540px"><div id="r1">funds: <s style="color:#c33">old amount</s> → new</div><div id="r2">docs: <s style="color:#c33">v1 list</s> → v3 list</div><div id="r3">fee: <s style="color:#c33">last year</s> → revised</div></div>
+  </div>
+  <div class="a" id="p2" style="left:560px;top:560px;width:420px;height:420px"></div>
+  <div class="card" id="p3" style="left:110px;top:840px;width:520px;height:360px">
+    <div class="hd"><i style="background:var(--red)"></i>deadlines.cal</div>
+    <div class="a" style="left:30px;top:90px;display:grid;grid-template-columns:repeat(7,58px);gap:8px" id="calg"></div>
+    <div class="a" id="due" style="left:30px;top:300px;font-family:M;font-weight:700;font-size:30px;color:var(--red)"></div>
+  </div>
+  <div class="card" id="p4" style="left:450px;top:900px;width:560px;height:300px">
+    <div class="hd"><i style="background:var(--red)"></i>interview · room 3</div>
+    <div class="a" style="left:30px;top:96px;background:#eef1fa;border-radius:20px;padding:16px 22px;font-size:32px;font-weight:700">"Why this university?"</div>
+    <div class="a" id="dots4" style="left:30px;top:200px;background:var(--navy);color:#fff;border-radius:20px;padding:12px 26px;font-size:40px;font-weight:900;letter-spacing:6px">•••</div>
+    <svg class="a" style="left:300px;top:200px" width="230" height="70" viewBox="0 0 230 70"><path id="ekg" d="" fill="none" stroke="#ff3d4d" stroke-width="5"/></svg>
+  </div>
+  <div class="a" id="lbls" style="left:60px;top:1230px;width:960px"></div>
+  <div class="a" id="warn" style="inset:0;background:radial-gradient(circle at 50% 50%,transparent 40%,rgba(255,40,40,.35));pointer-events:none"></div>
+</div>
+
+<!-- S3 introducing -->
+<div class="sc" id="s3">
+  <svg class="a" id="path3" style="left:90px;top:560px" width="900" height="600" viewBox="0 0 900 600"><path id="pth" fill="none" stroke="#2f6bff" stroke-width="12" stroke-linecap="round"/><circle id="pdot" r="22" fill="#ff6a1a"/><g id="pflag"><line x1="0" y1="0" x2="0" y2="-80" stroke="#0b1640" stroke-width="8"/><path d="M0 -80 h56 l-12 16 l12 16 h-56z" fill="#22c37a"/></g></svg>
+  <div class="a" id="rings" style="left:540px;top:820px"></div>
+  <div class="a" id="lcard" style="left:190px;top:640px;width:700px;height:330px;background:#fff;border-radius:40px;box-shadow:0 40px 90px rgba(30,60,160,.30);display:flex;align-items:center;justify-content:center;overflow:hidden">
+    <img src="assets/logo.png" style="width:600px">
+    <div id="glint" class="a" style="top:-100px;width:120px;height:600px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:rotate(20deg)"></div>
+  </div>
+  <div class="a" id="intro_t" style="left:0;width:1080px;top:1010px;text-align:center;font-family:M;font-weight:700;font-size:34px;letter-spacing:8px;color:var(--navy)"></div>
+  <div class="a" id="tagl" style="left:0;width:1080px;top:1080px;text-align:center;font-size:52px;font-weight:800;color:var(--navy)"></div>
+</div>
+
+<!-- S4 solution -->
+<div class="sc" id="s4">
+  <div class="glass" id="panel" style="left:60px;top:440px;width:960px;height:590px;overflow:hidden">
+    <div class="hd" style="color:var(--navy)"><i></i><span id="pfile">v-visa · dashboard</span><span style="margin-left:auto" class="mono" id="pn">1/4</span></div>
+    <div id="pbody" class="a" style="left:0;right:0;top:66px;bottom:0"></div>
+  </div>
+  <div class="a" id="feat" style="left:60px;top:1060px;width:960px;height:220px"></div>
+</div>
+
+<!-- S5 payoff -->
+<div class="sc" id="s5">
+  <svg class="a" id="map" style="left:0;top:470px" width="1080" height="700" viewBox="0 0 1080 700"></svg>
+  <div class="card" id="vok" style="left:120px;top:520px;width:420px;height:250px;padding:30px">
+    <div class="mono" style="font-size:22px;color:#7a86a8">VISA DECISION</div>
+    <div style="font-size:46px;font-weight:900;margin-top:6px">Student Visa</div>
+    <div id="vst" class="a" style="left:90px;top:140px;border:7px solid var(--grn);color:var(--grn);border-radius:14px;padding:2px 20px;font-size:54px;font-weight:900;background:#fff">APPROVED</div>
+  </div>
+  <svg class="a" id="lug" style="left:620px;top:520px;overflow:visible" width="260" height="260" viewBox="0 0 260 260"><rect x="85" y="20" width="90" height="56" rx="18" fill="none" stroke="#fff" stroke-width="12"/><rect x="25" y="66" width="210" height="170" rx="28" fill="var(--acc)" stroke="#fff" stroke-width="8"/><line x1="85" y1="66" x2="85" y2="236" stroke="#fff" stroke-width="8"/><line x1="175" y1="66" x2="175" y2="236" stroke="#fff" stroke-width="8"/><circle cx="70" cy="248" r="12" fill="#fff"/><circle cx="190" cy="248" r="12" fill="#fff"/></svg>
+  <div class="card" id="board" style="left:120px;top:820px;width:840px;height:200px;background:#10172e;color:#ffd75a;font-family:M;padding:26px 34px">
+    <div style="font-size:22px;color:#8b95b8">DEPARTURES</div>
+    <div style="font-size:44px;font-weight:700;margin-top:14px;display:flex;justify-content:space-between"><span>BLR → <span id="bdst"></span></span><span id="bst" style="color:#22c37a">BOARDING</span></div>
+  </div>
+  <div class="card" id="uni" style="left:300px;top:560px;width:480px;height:420px;padding:0;overflow:hidden">
+    <div class="hd" style="color:#3a4466"><i style="background:var(--grn)"></i>arrived · campus</div>
+    <svg class="a" style="left:40px;top:96px" width="400" height="260" viewBox="0 0 400 260"><rect x="40" y="110" width="320" height="140" fill="#eef1fa" stroke="#0b1640" stroke-width="6"/><polygon points="20,112 200,30 380,112" fill="#2f6bff" stroke="#0b1640" stroke-width="6" stroke-linejoin="round"/><g fill="#0b1640"><rect x="80" y="140" width="26" height="110"/><rect x="150" y="140" width="26" height="110"/><rect x="224" y="140" width="26" height="110"/><rect x="294" y="140" width="26" height="110"/></g></svg>
+    <div class="a" style="left:0;width:480px;bottom:22px;text-align:center;font-weight:900;font-size:36px">WELCOME, STUDENT 👋</div>
+  </div>
+</div>
+
+<!-- S6 CTA -->
+<div class="sc" id="s6">
+  <div class="a" id="guess" style="left:0;top:470px;width:1080px;height:560px"></div>
+  <div class="a" id="clogo" style="left:190px;top:520px;width:700px;height:280px;background:#fff;border-radius:40px;box-shadow:0 40px 90px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="assets/logo.png" style="width:600px"><div id="glint2" class="a" style="top:-100px;width:120px;height:600px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:rotate(20deg)"></div></div>
+  <div class="a" id="cl1" style="left:0;width:1080px;top:850px;text-align:center;font-family:M;font-weight:700;font-size:34px;letter-spacing:8px">V-VISA BY MITTOX</div>
+  <div class="a" id="cl2" style="left:0;width:1080px;top:910px;text-align:center;font-size:54px;font-weight:900">Your global journey starts here.</div>
+  <div class="a chip" id="cbtn" style="left:300px;top:1030px;font-size:56px;padding:22px 50px;box-shadow:0 20px 40px rgba(255,106,26,.45)">DM "START" TODAY!</div>
+</div>
+
+<div id="conf"><canvas id="cv" width="1080" height="1920"></canvas></div>
+<div id="cap"></div>
+<div id="logoTL"><img src="assets/logo.png"></div>
+<div id="hdr"><span class="dot"></span><span id="hl">DAY 02</span><span class="pill" id="hr">V-VISA</span></div>
+<div id="av">
+  <img id="av_think" src="assets/av_think.png" style="width:550px"><img id="av_thumbs" src="assets/av_thumbs.png">
+  <img id="av_angry" src="assets/av_angry.png"><img id="av_sad" src="assets/av_sad.png"><img id="av_headache" src="assets/av_headache.png">
+</div>
+<div id="sweep"><div id="sw1"></div><div id="sw2"></div><div id="sw3"></div></div>
+
+<script src="words.js"></script>
+<script>
+let _sd=12345;Math.random=function(){_sd=(_sd*16807)%2147483647;return (_sd-1)/2147483646};
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const k=(t,a,b)=>cl((t-a)/(b-a));
+const oc=x=>1-Math.pow(1-x,3);
+const ob=x=>{const c1=1.8,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ioc=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,p)=>a+(b-a)*p;
+const INTRO=3.0;
+function T(el,o){const x=o.x||0,y=o.y||0,s=o.s==null?1:o.s,r=o.r||0,rx=o.rx||0,ry=o.ry||0;el.style.transform=`perspective(1600px) translate(${x}px,${y}px) rotateX(${rx}deg) rotateY(${ry}deg) rotate(${r}deg) scale(${s})`;if(o.o!=null)el.style.opacity=o.o}
+function pop(el,t,t0,d=.45){const p=k(t,t0,t0+d);T(el,{s:lerp(.6,1,ob(p)),y:(1-oc(p))*60,o:p});return p}
+function rise(el,t,t0,d=.6){const p=k(t,t0,t0+d);T(el,{y:(1-oc(p))*260,rx:(1-oc(p))*-25,s:lerp(.9,1,oc(p)),o:oc(p)});return p}
+function drop(el,t,t0,d=.5){const p=k(t,t0,t0+d);T(el,{y:-(1-ob(p))*300,o:p>0?1:0});return p}
+function out(el,t,t0,d=.4,dx=0,dy=-200){const p=ioc(k(t,t0,t0+d));if(p>0)T(el,{x:dx*p,y:dy*p,s:1-.2*p,o:1-p});return p}
+function slam(el,t,t0,base=-8){const p=k(t,t0,t0+.22);el.style.opacity=p>0?1:0;T(el,{s:lerp(2.4,1,oc(p)),r:base})}
+
+// ---------- scenes (audio time) ----------
+const SC=[['s1',0,'night'],['s2',9.6,'storm'],['s3',20.9,'light'],['s4',31.15,'light'],['s5',41.3,'sunrise'],['s6',50.8,'brand']];
+const MODE={
+ night:{bg:'linear-gradient(180deg,#071030 0%,#0d1f5c 60%,#1a2f86 100%)',grid:'rgba(120,160,255,.35)',o:['#2f6bff','#7a3cff','#ff6a1a'],txt:'#fff'},
+ storm:{bg:'linear-gradient(180deg,#120a0e 0%,#2a1016 60%,#4a1418 100%)',grid:'rgba(255,80,70,.30)',o:['#ff3d4d','#7a1020','#ff8a3d'],txt:'#fff'},
+ light:{bg:'linear-gradient(180deg,#f6f8ff 0%,#e3ebff 70%,#cddbff 100%)',grid:'rgba(47,107,255,.22)',o:['#9db8ff','#ffd2b8','#c7d6ff'],txt:'#0b1640'},
+ sunrise:{bg:'linear-gradient(180deg,#0f1d5c 0%,#4b3a8c 40%,#d0566a 72%,#ffb257 100%)',grid:'rgba(255,220,180,.35)',o:['#ff9a3d','#ff5d8a','#6b7dff'],txt:'#fff'},
+ brand:{bg:'linear-gradient(180deg,#0a1a5c 0%,#1238c9 70%,#2f6bff 100%)',grid:'rgba(160,190,255,.35)',o:['#ff6a1a','#5f8dff','#9a6bff'],txt:'#fff'}};
+const TITLES=[
+ [0.35,'Your university |accepted you!'],[5.33,'But are you |visa-ready?'],
+ [10.0,'Changing |visa rules'],[11.76,'Documentation |challenges'],[13.51,'Application |deadlines'],[15.79,'Interview |preparation'],[18.4,'Overwhelming?'],
+ [21.05,"You don't have to |do it alone."],[24.08,''],
+ [31.35,'✓ Stay |updated'],[33.7,'✓ Organise your |documents'],[35.98,'✓ Prepare for |interviews'],[38.05,'✓ Navigate your |application'],
+ [41.49,'Your |dream.'],[45.12,'Your |future.'],[48.26,'Your global |journey.'],
+ [51.01,"Don't leave it to |guesswork."],[56.17,'']];
+for(let i=0;i<40;i++){const s=document.createElement('i');s.style.left=(Math.random()*1080)+'px';s.style.top=(Math.random()*1100)+'px';s.dataset.p=Math.random()*6;$('stars').appendChild(s)}
+function sceneAt(t){let s=0;for(let i=0;i<SC.length;i++)if(t>=SC[i][1])s=i;return s}
+let curMode='';
+function background(mode,t){const m=MODE[mode];
+  if(curMode!==mode){curMode=mode;$('bg').style.background=m.bg;$('floor').style.backgroundImage=`linear-gradient(${m.grid} 3px,transparent 3px),linear-gradient(90deg,${m.grid} 3px,transparent 3px)`;$('floor').style.backgroundSize='120px 120px';
+    ['o1','o2','o3'].forEach((id,i)=>{const o=$(id);o.style.background=m.o[i];o.style.width=o.style.height=[620,520,460][i]+'px';o.style.opacity=mode=='light'?.55:.45});
+    $('stars').style.opacity=mode=='light'||mode=='brand'?0:1}
+  $('floor').style.backgroundPosition=`0 ${t*90%120}px`;
+  [[$('o1'),-120,300,.31],[$('o2'),640,140,.23],[$('o3'),320,900,.19]].forEach(([o,x,y,f],i)=>{o.style.left=(x+Math.sin(t*f+i)*140)+'px';o.style.top=(y+Math.cos(t*f*1.3+i)*120)+'px'});
+  [...$('stars').children].forEach(s=>{s.style.opacity=.3+.7*Math.abs(Math.sin(t*1.5+ +s.dataset.p))});
+  const j=mode=='storm'&&t>18.9&&t<20.6?Math.sin(t*70)*6:0;$('bg').style.transform=`translate(${j}px,0)`;
+}
+// title
+let curTitle=null;
+function title(t,col){let cur=null;for(const x of TITLES)if(t>=x[0])cur=x;const el=$('title');
+  if(cur!==curTitle){curTitle=cur;el.innerHTML='';if(cur&&cur[1]){cur[1].split('|').forEach((part,pi)=>part.trim().split(' ').forEach(w=>{const s=document.createElement('span');s.className='w'+(pi>0?' x':'');s.textContent=w;el.appendChild(s)}))}}
+  el.style.color=col;if(!cur)return;
+  [...el.children].forEach((s,i)=>{const p=k(t,cur[0]+i*.06,cur[0]+i*.06+.35);s.style.opacity=p;s.style.transform=`translateY(${(1-ob(p))*50}px) scale(${lerp(.85,1,ob(p))})`;s.style.filter=`blur(${(1-p)*8}px)`})}
+// captions (bottom-left, active word pill)
+const G=[];{let g=[],ch=0;WORDS.forEach((w,i)=>{g.push(i);ch+=w[0].length+1;const nx=WORDS[i+1];if(/[.?!,]$/.test(w[0])&&ch>14||ch>26||!nx){G.push(g);g=[];ch=0}})}
+const GT=G.map((g,i)=>({g,t0:WORDS[g[0]][1]-.1,t1:G[i+1]?WORDS[G[i+1][0]][1]-.12:WORDS[g[g.length-1]][2]+.8}));
+let curG=-2;
+function caps(t,light){const cap=$('cap');const gi=GT.findIndex(x=>t>=x.t0&&t<x.t1);
+  if(gi!==curG){curG=gi;cap.innerHTML='';if(gi>=0)GT[gi].g.forEach(i=>{const s=document.createElement('span');s.className='w';s.textContent=WORDS[i][0];s.dataset.i=i;cap.appendChild(s);cap.appendChild(document.createTextNode(' '))})}
+  if(gi<0)return;const pin=oc(k(t,GT[gi].t0,GT[gi].t0+.2));cap.style.opacity=pin;cap.style.transform=`translateY(${(1-pin)*20}px)`;
+  cap.querySelectorAll('.w').forEach(s=>{const i=+s.dataset.i,w=WORDS[i];const on=t>=w[1]-.05;const nx=WORDS[i+1];const act=on&&(!nx||t<nx[1]-.05||t<w[2]);
+    s.style.background=act?'var(--acc)':light?'rgba(255,255,255,.85)':'rgba(8,14,40,.65)';s.style.color=act?'#fff':light?'#0b1640':'#fff';s.style.opacity=on?1:.0})}
+// avatar
+const AV=[[0,'thumbs'],[5.33,'think'],[7.0,'sad'],[10.0,'think'],[13.5,'headache'],[15.8,'sad'],[18.9,'headache'],[21.05,'think'],[24.08,'thumbs'],[41.49,'thumbs'],[51.0,'think'],[54.24,'thumbs']];
+function avatar(t,intro){let cur=AV[0];if(!intro)for(const a of AV)if(t>=a[0])cur=a;
+  ['think','thumbs','angry','sad','headache'].forEach(n=>$('av_'+n).style.display=n==cur[1]?'block':'none');
+  const p=k(t,cur[0],cur[0]+.3);const sq=!intro&&cur[0]>0&&p<1?Math.sin(p*Math.PI)*.07:0;
+  return {sq}}
+// sweep transition
+function sweep(T0){const cols=['#ff6a1a','#ffffff','#0b1640'];let any=false;
+  const cuts=[INTRO,...SC.slice(1).map(s=>s[1]+INTRO)];
+  ['sw1','sw2','sw3'].forEach((id,i)=>{const e=$(id);e.style.display='none'});
+  for(const c of cuts){const p=(T0-(c-.42))/.84;if(p<=0||p>=1)continue;
+    ['sw1','sw2','sw3'].forEach((id,i)=>{const e=$(id);e.style.display='block';e.style.background=cols[i];const q=ioc(cl(p*1.25-i*.12));e.style.left=lerp(-1500,2300,q)+'px';e.style.width=(900-i*220)+'px'})}}
+// confetti canvas
+const cv=$('cv').getContext('2d');const CF=[...Array(120)].map((_,i)=>({x:540+(Math.random()-.5)*200,y:900,vx:(Math.random()-.5)*1400,vy:-600-Math.random()*1300,c:['#ff6a1a','#2f6bff','#22c37a','#ffd23f','#fff'][i%5],r:Math.random()*6,s:8+Math.random()*10}));
+function confetti(t,t0,dur){cv.clearRect(0,0,1080,1920);const d=t-t0;if(d<0||d>dur)return;CF.forEach(p=>{const x=p.x+p.vx*d,y=p.y+p.vy*d+900*d*d;cv.save();cv.translate(x,y);cv.rotate(p.r+d*8);cv.globalAlpha=cl(1-(d-dur+.6)/.6);cv.fillStyle=p.c;cv.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cv.restore()})}
+
+// ---------- S1 ----------
+const REQ=['Offer letter','Proof of funds','Passport + photos','Language test score','Visa fee + biometrics'];
+$('reqrows').innerHTML=REQ.map((r,i)=>`<div id="rq${i}" style="display:flex;align-items:center;gap:22px;height:96px;border-bottom:2px solid rgba(255,255,255,.15);font-size:40px;font-weight:700"><span style="width:52px;height:52px;border-radius:14px;border:4px solid rgba(255,255,255,.6);display:inline-flex;align-items:center;justify-content:center;font-size:34px;color:#ff6a1a" id="rqb${i}"></span>${r}</div>`).join('');
+function s1(t){
+  const to=$('toast');drop(to,t,0.05,.5);
+  const ml=$('mail');rise(ml,t,0.6,.6);slam($('accst'),t,1.4,-8);
+  const o=out(to,t,5.2,.45,0,-300);out(ml,t,5.2,.45,0,600);
+  const rq=$('req');const rp=k(t,5.5,6.1);T(rq,{y:(1-oc(rp))*300,o:rp,s:lerp(.92,1,oc(rp))});
+  REQ.forEach((r,i)=>{const e=$('rq'+i);const p=k(t,6.0+i*.25,6.3+i*.25);e.style.opacity=p;e.style.transform=`translateX(${(1-oc(p))*-60}px)`;$('rqb'+i).textContent=t>7.4+i*.2?'?':''});
+  const q=$('bigq');const qp=k(t,7.0,7.4);q.style.opacity=qp;q.style.transform=`scale(${ob(qp)*(1+Math.sin(t*6)*.05)}) rotate(${Math.sin(t*3)*8}deg)`;
+}
+// ---------- S2 ----------
+$('calg').innerHTML=[...Array(21)].map((_,i)=>`<div id="cd${i}" style="height:50px;border-radius:10px;background:#eef1fa;font-family:M;font-size:20px;display:flex;align-items:center;justify-content:center">${i+1}</div>`).join('');
+$('p2').innerHTML=[0,1,2,3,4].map(i=>`<div class="card" id="dc${i}" style="left:60px;top:40px;width:300px;height:380px;padding:30px"><div class="mono" style="font-size:20px;color:#7a86a8">FORM ${['DS-160','I-20','SOP','CAS','LOA'][i]}</div><div class="sk" style="width:90%;margin-top:26px"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:85%"></div><div class="sk" style="width:60%"></div><div style="margin-top:30px;color:#ff3d4d;font-weight:900;font-size:26px">${['MISSING','PENDING','REVISE','SIGN','UPLOAD'][i]}</div></div>`).join('');
+const LB=[['Changing Visa Rules',10.0],['Documentation Challenges',11.76],['Application Deadlines',13.51],['Interview Preparation',15.79]];
+$('lbls').innerHTML=LB.map((l,i)=>`<span class="chip" id="lb${i}" style="background:rgba(255,61,77,.9);margin:0 12px 14px 0;font-size:28px">⚠ ${l[0]}</span>`).join('');
+function s2(t){
+  const ps=[['p1',10.0],['p2',11.76],['p3',13.51],['p4',15.79]];
+  ps.forEach(([id,t0],i)=>{const e=$(id);const p=k(t,t0-.1,t0+.4);const sh=t>18.9&&t<20.5?Math.sin(t*50+i*2)*12:0;T(e,{s:lerp(.5,1,ob(p)),r:[-4,5,-3,4][i]+sh*.3,x:sh,o:p});});
+  $('upd').style.opacity=Math.floor(t*4)%2?1:.35;
+  [0,1,2].forEach(i=>{$('r'+(i+1)).style.opacity=k(t,10.3+i*.3,10.5+i*.3)});
+  [0,1,2,3,4].forEach(i=>{const p=oc(k(t,11.9,12.7));const e=$('dc'+i);e.style.transform=`rotate(${(i-2)*p*12}deg) translate(${(i-2)*p*40}px,${Math.abs(i-2)*p*20}px)`});
+  const days=Math.max(1,Math.ceil(lerp(9,1,k(t,13.8,16.0))));$('due').textContent=`DUE IN ${days} DAY${days>1?'S':''} ⏰`;
+  [...Array(21)].forEach((_,i)=>{$('cd'+i).style.background=i>=11&&i<11+(9-days)?'#ff3d4d':'#eef1fa';$('cd'+i).style.color=i>=11&&i<11+(9-days)?'#fff':'#0b1640'});
+  $('dots4').textContent=['•  ','•• ','•••'][Math.floor(t*4)%3];
+  let d='M0 35';for(let x=0;x<=230;x+=5){const ph=(x/230*3+t*2)%1;const y=ph>.4&&ph<.5?35-30*Math.sin((ph-.4)*31.4):35;d+=` L${x} ${y}`}$('ekg').setAttribute('d',d);
+  LB.forEach((l,i)=>{const p=k(t,l[1],l[1]+.3);const e=$('lb'+i);e.style.opacity=p;e.style.transform=`scale(${ob(p)})`});
+  $('warn').style.opacity=k(t,18.8,19.3)*(.6+.4*Math.sin(t*10));
+}
+// ---------- S3 ----------
+$('rings').innerHTML=[0,1,2].map(i=>`<div id="rg${i}" style="position:absolute;border:4px solid rgba(47,107,255,.5);border-radius:50%"></div>`).join('');
+function s3(t){
+  const lc=$('lcard');const p=k(t,24.0,24.7);T(lc,{ry:(1-oc(p))*-100,s:lerp(.6,1,ob(p)),o:p>0?1:0});
+  $('glint').style.left=lerp(-200,900,ioc(k(t,24.8,25.6)))+'px';
+  [0,1,2].forEach(i=>{const e=$('rg'+i);const q=((t-24.3-i*.5)%1.5)/1.5;const on=t>24.3+i*.5;const r=lerp(200,700,q);e.style.width=e.style.height=r+'px';e.style.left=-r/2+'px';e.style.top=-r/2+'px';e.style.opacity=on?(1-q)*.8:0});
+  const it='INTRODUCING V-VISA BY MITTOX';$('intro_t').textContent=it.slice(0,Math.floor(it.length*k(t,24.2,25.6)));
+  const tg='Your Smart Study Visa Companion.';const n=Math.floor(tg.length*k(t,26.85,28.6));$('tagl').innerHTML=tg.slice(0,n)+(t<30&&Math.floor(t*3)%2?'<span style="color:var(--acc)">|</span>':'');
+  {const calm=k(t,21.3,23.0);let d='';for(let i=0;i<=80;i++){const x=40+i*10;const y=300+Math.sin(i*.9)*120*(1-calm)+Math.sin(i*.31)*40*(1-calm)-(i*1.2)*calm;d+=(i?'L':'M')+x+' '+y}$('pth').setAttribute('d',d);
+   const q=k(t,21.2,23.6);const px=40+800*q,py=300-(80*q)*1.2*calm-(0);$('pdot').setAttribute('cx',px);$('pdot').setAttribute('cy',300+Math.sin(q*80*.9)*120*(1-calm)+Math.sin(q*80*.31)*40*(1-calm)-(q*80*1.2)*calm);
+   $('pflag').setAttribute('transform',`translate(840,${300-96*calm})`);$('path3').style.opacity=k(t,21.0,21.4)*(1-k(t,23.7,24.1))}
+  $('lcard').style.display=t>23.9?'flex':'none';
+}
+// ---------- S4 ----------
+const FT=[['Stay Updated',31.35,'🔔'],['Organise Your Documents',33.7,'📁'],['Prepare for Interviews',35.98,'🎤'],['Navigate Your Application',38.05,'🧭']];
+$('feat').innerHTML=FT.map((f,i)=>`<div id="ft${i}" class="a" style="left:${(i%2)*486}px;top:${Math.floor(i/2)*112}px;width:470px;height:96px;border-radius:24px;background:#fff;color:#0b1640;display:flex;align-items:center;gap:16px;padding:0 20px;font-size:30px;font-weight:800;box-shadow:0 14px 30px rgba(30,60,160,.15)"><span class="tick" id="tk${i}">✓</span>${f[0]}</div>`).join('');
+let curP=-1;
+function pbuild(i){const B=$('pbody');$('pn').textContent=(i+1)+'/4';$('pfile').textContent=['v-visa · updates','v-visa · document vault','v-visa · interview prep','v-visa · application tracker'][i];
+ if(i==0)B.innerHTML=['Visa update: checklist revised','Reminder: fee change notice','New: processing time update'].map((x,j)=>`<div class="a" id="nt${j}" style="left:30px;right:30px;top:${30+j*150}px;height:126px;border-radius:22px;background:#f2f5ff;display:flex;align-items:center;gap:22px;padding:0 24px"><div style="width:76px;height:76px;border-radius:20px;background:${['#2f6bff','#ff6a1a','#22c37a'][j]};display:flex;align-items:center;justify-content:center;font-size:40px">🔔</div><div><div style="font-size:32px;font-weight:800">${x}</div><div class="mono" style="font-size:20px;color:#7a86a8">just now · V-Visa</div></div></div>`).join('');
+ if(i==1)B.innerHTML=['Passport','Offer letter','Bank statements','Test scores','Photos','SOP'].map((x,j)=>`<div class="a" id="fl${j}" style="left:${30+(j%3)*300}px;top:${30+Math.floor(j/3)*230}px;width:270px;height:200px;border-radius:22px;background:#f2f5ff;padding:22px"><div style="font-size:54px">📄</div><div style="font-size:30px;font-weight:800;margin-top:6px">${x}</div><div style="height:10px;border-radius:5px;background:#dbe4ff;margin-top:14px;overflow:hidden"><div id="fb${j}" style="height:100%;width:0;background:#22c37a"></div></div></div>`).join('');
+ if(i==2)B.innerHTML=`<div class="a" style="left:30px;top:30px;right:30px;height:140px;border-radius:22px;background:#0b1640;color:#fff;padding:26px"><div class="mono" style="font-size:20px;color:#9db4ff">MOCK QUESTION 3/10</div><div style="font-size:40px;font-weight:800;margin-top:8px">"Why did you choose this course?"</div></div><svg class="a" style="left:30px;top:200px" width="900" height="180" viewBox="0 0 900 180" id="wave"></svg><div class="a chip" id="conf3" style="left:30px;top:410px;background:#22c37a">Confidence ▲ 86%</div>`;
+ if(i==3)B.innerHTML=`<div class="a" style="left:80px;top:110px;width:760px;height:12px;border-radius:6px;background:#dbe4ff"><div id="tl" style="height:100%;width:0;background:#2f6bff;border-radius:6px"></div></div>`+['Shortlist','Apply','Funds','Docs','Visa'].map((x,j)=>`<div class="a" style="left:${40+j*190}px;top:70px;width:90px;text-align:center"><div id="tn${j}" style="width:90px;height:90px;border-radius:50%;background:#fff;border:5px solid #dbe4ff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:36px">${j+1}</div><div style="font-weight:800;font-size:26px;margin-top:12px;margin-left:-30px;width:150px">${x}</div></div>`).join('')+`<div class="a" style="left:30px;top:300px;right:30px;height:120px;border-radius:22px;background:#f2f5ff;display:flex;align-items:center;padding:0 30px;font-size:34px;font-weight:800">Next step: <span style="color:#2f6bff;margin-left:12px" id="nxt"></span></div>`;}
+function s4(t){
+  const pa=$('panel');rise(pa,t,31.2,.6);
+  let pi=0;FT.forEach((f,i)=>{if(t>=f[1]-.2)pi=i});if(pi!==curP){curP=pi;pbuild(pi)}
+  const f=FT[pi];const sw=k(t,f[1]-.2,f[1]+.25);$('pbody').style.transform=`translateX(${(1-oc(sw))*300}px)`;$('pbody').style.opacity=oc(sw);
+  FT.forEach((x,i)=>{const e=$('ft'+i);const p=k(t,x[1],x[1]+.35);T(e,{s:lerp(.7,1,ob(p)),o:lerp(.0,1,p)});e.style.outline=i==pi?'5px solid #ff6a1a':'none';$('tk'+i).style.transform=`scale(${ob(k(t,x[1]+.15,x[1]+.45))})`});
+  if(pi==0)[0,1,2].forEach(j=>{const e=$('nt'+j);const p=k(t,31.5+j*.45,31.9+j*.45);e.style.transform=`translateX(${(1-ob(p))*900}px)`});
+  if(pi==1)[0,1,2,3,4,5].forEach(j=>{const e=$('fl'+j);const p=k(t,33.9+j*.15,34.25+j*.15);e.style.transform=`translateY(${(1-ob(p))*-300}px) rotate(${(1-p)*(j%2?10:-10)}deg)`;e.style.opacity=p>0?1:0;$('fb'+j).style.width=(100*oc(k(t,34.4+j*.2,35.0+j*.2)))+'%'});
+  if(pi==2){let s='';for(let x=0;x<90;x++){const h=8+Math.abs(Math.sin(x*.7+t*9)*Math.sin(x*.13+t*2))*70*(k(t,36.3,36.8));s+=`<rect x="${x*10}" y="${90-h}" width="6" height="${h*2}" rx="3" fill="#2f6bff"/>`}const w=$('wave');if(w)w.innerHTML=s;const c=$('conf3');if(c)c.textContent=`Confidence ▲ ${Math.round(lerp(40,86,k(t,36.4,37.8)))}%`}
+  if(pi==3){const p=k(t,38.3,40.4);$('tl').style.width=(100*p)+'%';[0,1,2,3,4].forEach(j=>{const on=p>=j/4-.01;const e=$('tn'+j);e.style.background=on?'#2f6bff':'#fff';e.style.color=on?'#fff':'#0b1640';e.style.borderColor=on?'#2f6bff':'#dbe4ff';e.textContent=on?'✓':j+1});$('nxt').textContent=['Apply','Funds','Docs','Visa','Fly! ✈'][Math.min(4,Math.floor(p*4.99))]}
+}
+// ---------- S5 ----------
+(function(){let s='';for(let y=0;y<700;y+=26)for(let x=0;x<1080;x+=26){const nx=x/1080,ny=y/700;const land=(Math.sin(nx*9)+Math.cos(ny*7+nx*3)+Math.sin(nx*4+ny*5))>0.9;if(land)s+=`<circle cx="${x}" cy="${y}" r="5" fill="rgba(255,255,255,.28)"/>`}
+ s+='<path id="arc" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/><circle id="ap0" cx="190" cy="520" r="14" fill="#ff6a1a"/><circle id="ap1" cx="880" cy="230" r="14" fill="#22c37a"/><g id="pl5"><path d="M-40 0 L40 0 M6 0 L-14 -32 M6 0 L-14 32 M-34 0 L-44 -16 M-34 0 L-44 16" stroke="#fff" stroke-width="13" stroke-linecap="round"/></g>';$('map').innerHTML=s})();
+const DST=['TORONTO','BERLIN','DUBLIN','SYDNEY','PARIS','MILAN'];
+function s5(t){
+  $('map').style.opacity=k(t,41.3,41.8)*.95;
+  rise($('vok'),t,41.5,.5);slam($('vst'),t,42.0,-8);
+  const lg=$('lug');const lp=k(t,43.0,43.4);lg.style.opacity=lp>0?1:0;lg.style.transform=`scale(${ob(lp)}) rotate(${Math.sin(t*7)*4}deg) translateY(${-Math.abs(Math.sin(t*7))*14}px)`;
+  const bd=$('board');rise(bd,t,45.1,.5);$('bdst').textContent=t<46.6?DST[Math.floor(t*8)%DST.length]:'DREAM UNI';$('bst').style.opacity=Math.floor(t*3)%2?1:.4;
+  const a=ioc(k(t,46.0,48.2));const P=q=>{const x=lerp(190,880,q),y=lerp(520,230,q)-Math.sin(q*Math.PI)*220;return[x,y]};let d='';for(let i=0;i<=50;i++){const[x,y]=P(a*i/50);d+=(i?'L':'M')+x+' '+y}$('arc').setAttribute('d',a>0?d:'');
+  const[x,y]=P(a),[x2,y2]=P(Math.min(1,a+.01));$('pl5').setAttribute('transform',`translate(${x},${y}) rotate(${Math.atan2(y2-y,x2-x)*57.3})`);$('pl5').style.opacity=t>46&&t<48.4?1:0;
+  const hide=ioc(k(t,47.9,48.3));if(hide>0){[$('vok'),lg,bd].forEach(e=>{e.style.opacity=1-hide})}
+  const u=$('uni');const up=k(t,48.3,48.9);T(u,{s:lerp(.5,1,ob(up)),o:up});
+}
+// ---------- S6 ----------
+$('guess').innerHTML=[...Array(9)].map((_,i)=>`<div class="a" id="gq${i}" style="left:${100+(i%3)*320}px;top:${40+Math.floor(i/3)*170}px;width:240px;height:140px;border-radius:24px;border:3px dashed rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:900">?</div>`).join('');
+function s6(t){
+  [...Array(9)].forEach((_,i)=>{const e=$('gq'+i);const p=k(t,51.0+i*.05,51.3+i*.05);const fly=ioc(k(t,54.1+i*.03,54.6+i*.03));e.style.opacity=p*(1-fly);e.style.transform=`scale(${ob(p)*(1-fly*.5)}) rotate(${Math.sin(t*4+i)*6+fly*90}deg) translateY(${fly*-400}px)`;e.style.color=t>53?'#ff6a1a':'#fff'});
+  const lg=$('clogo');const p=k(t,54.6,55.3);T(lg,{ry:(1-oc(p))*-100,s:lerp(.6,1,ob(p)),o:p>0?1:0});$('glint2').style.left=lerp(-200,900,ioc(k(t,55.4,56.2)))+'px';
+  [['cl1',56.2],['cl2',59.1]].forEach(([id,x])=>{const e=$(id);const q=k(t,x,x+.4);e.style.opacity=q;e.style.transform=`translateY(${(1-oc(q))*40}px)`});
+  const b=$('cbtn');const bp=k(t,60.3,60.7);b.style.opacity=bp;b.style.transform=`scale(${ob(bp)*(t>60.8?1+Math.sin((t-60.8)*6)*.04:1)})`;
+}
+const FN=[s1,s2,s3,s4,s5,s6];
+
+// ---------- intro ----------
+function intro(T0){
+  [...document.querySelectorAll('.sc')].forEach(e=>e.style.display='none');$('s0').style.display='block';
+  background('night',T0);$('title').innerHTML='';curTitle=null;$('cap').innerHTML='';curG=-2;
+  $('i_day').style.opacity=k(T0,.15,.4);$('i_day').style.letterSpacing=lerp(40,18,oc(k(T0,.15,.6)))+'px';
+  [...$('i_num').children].forEach((c,i)=>{const p=k(T0,.3+i*.16,.3+i*.16+.35);c.style.opacity=p>0?1:0;c.style.transform=`translateY(${(1-ob(p))*-420}px) rotate(${(1-p)*(i?16:-16)}deg)`});
+  [...document.querySelectorAll('.iw')].forEach((w,i)=>{const p=k(T0,1.05+i*.18,1.35+i*.18);w.style.display='inline-block';w.style.opacity=p;w.style.transform=`translateY(${(1-oc(p))*30}px)`});
+  slam($('i_tag'),T0,1.75,-4);
+}
+
+window.renderFull=function(T0){
+  const intr=T0<INTRO;const t=T0-INTRO;
+  let mode='night';
+  if(intr)intro(T0);else{$('s0').style.display='none';const si=sceneAt(t);mode=SC[si][2];SC.forEach((s,i)=>$(s[0]).style.display=i==si?'block':'none');background(mode,t);FN[si](t);
+    title(t,MODE[mode].txt);caps(t,mode=='light')}
+  $('hdr').style.color=intr||mode!='light'?'#fff':'#0b1640';
+  $('hr').textContent=intr?'STUDY VISA 101':'V-VISA';
+  const {sq}=avatar(intr?0:t,intr);const pin=ob(k(T0,.4,.95));
+  $('av').style.transform=`translateY(${(1-pin)*800+Math.sin(T0*2.1)*5}px) scale(${1+sq},${1-sq})`;
+  const lp=ob(k(T0,.05,.45));$('logoTL').style.transform=`scale(${lp}) rotate(${(1-lp)*-10}deg)`;
+  if(!intr)confetti(t,0.4,2.6);else cv.clearRect(0,0,1080,1920);
+  sweep(T0);
+};
+</script></body></html>

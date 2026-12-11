@@ -1,0 +1,358 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B3D2E}
+body{font-family:'Inter','DejaVu Sans',sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+.world{position:absolute;inset:0;overflow:hidden}
+.w-emerald{background:linear-gradient(175deg,#0A3528 0%,#0F5A40 55%,#0B442F 100%)}
+.w-linen{background:linear-gradient(175deg,#F7F2E5 0%,#F1E8D3 60%,#EADFC6 100%)}
+.w-orange{background:linear-gradient(165deg,#F39A3B 0%,#E9782A 55%,#D2621B 100%)}
+.deco{position:absolute;inset:0}
+.half{position:absolute;inset:0;display:none;z-index:40}
+.fringe{position:absolute;inset:0;z-index:42;display:none}
+#logo{position:absolute;left:36px;top:46px;z-index:90;background:#fff;border-radius:26px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+#logo img{height:64px;display:block}
+#head{position:absolute;left:0;right:0;top:186px;z-index:30;text-align:center;font-family:'Anton';font-size:104px;letter-spacing:2px;line-height:1.05;text-transform:uppercase}
+#head .lt{display:inline-block;white-space:pre}
+#scenes{position:absolute;inset:0;z-index:20}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.card{position:absolute;background:#fff;border-radius:26px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.mono{font-family:'Anonymous Pro','Courier',monospace}
+.seal{position:absolute;width:230px;height:230px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Anton';color:#fff;font-size:50px;line-height:1;letter-spacing:2px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.seal:before{content:'';position:absolute;inset:14px;border-radius:50%;border:5px dashed rgba(255,255,255,.75)}
+.ripple{position:absolute;border-radius:50%;border:8px solid;pointer-events:none}
+#cap{position:absolute;left:40px;right:40px;top:1300px;height:230px;z-index:50;display:flex;align-items:center;justify-content:center}
+#capbox{background:#FFFBF0;border-radius:28px;border-left:16px solid #F28C28;padding:22px 30px 22px 26px;box-shadow:0 12px 30px rgba(0,0,0,.28);text-align:center;font-weight:800;font-size:56px;line-height:1.24;color:#0B3D2E;max-width:1000px;position:relative}
+#capbox .ln{display:block;white-space:nowrap}
+.w{position:relative;display:inline-block;white-space:pre}
+.w .mk{position:absolute;left:50%;bottom:2px;height:18px;background:#F2C14E;border-radius:9px;z-index:-1;transform:translateX(-50%)}
+.w.hero{color:#0F7A4F}
+#capbox .tag{position:absolute;left:26px;top:-24px;background:#0F7A4F;color:#fff;font-size:24px;padding:4px 16px;border-radius:12px;letter-spacing:2px;font-family:'Anton'}
+#av{position:absolute;right:20px;bottom:40px;width:400px;height:400px;z-index:55}
+#av img{position:absolute;bottom:0;left:50%;max-width:390px;max-height:390px;transform-origin:50% 100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.3))}
+#prog{position:absolute;left:30px;top:1590px;width:640px;height:170px;z-index:45}
+#op{position:absolute;inset:0;z-index:70}
+.pill{display:inline-block;font-weight:800;border-radius:40px;padding:14px 26px;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+</style></head><body><div id="stage">
+<div class="world w-emerald" id="wA"><div class="deco" id="decoA"></div></div>
+<div class="half" id="hT"><div class="world" id="hTw"><div class="deco" id="hTd"></div></div></div>
+<div class="half" id="hB"><div class="world" id="hBw"><div class="deco" id="hBd"></div></div></div>
+<svg class="fringe" id="fr" width="1080" height="1920"></svg>
+<div id="scenes"></div>
+<div id="head"></div>
+<svg id="prog" viewBox="0 0 640 170"></svg>
+<div id="cap"><div id="capbox"></div></div>
+<div id="av"></div>
+<div id="logo"><img src="logo.png"></div>
+<div id="op"></div>
+</div>
+<script src="words.js"></script>
+<script>
+const OP=3.0;
+const $=id=>document.getElementById(id);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry32(1313);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const pr=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ebo=x=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d)return n*(x-=1.5/d)*x+.75;if(x<2.5/d)return n*(x-=2.25/d)*x+.9375;return n*(x-=2.625/d)*x+.984375};
+const CHs=window.CH; const C=i=>CHs[i].ks+OP; const W=(i,k)=>CHs[i].wt[Math.min(k,CHs[i].wt.length-1)]+OP; const KE=i=>CHs[i].ke+OP;
+const VEND=KE(CHs.length-1); const DUR=Math.ceil((VEND+1.6)*30)/30; window.DUR=DUR;
+const EVT=[];const EV=(t,k)=>EVT.push([+t.toFixed(3),k]);window.EVT=EVT;
+const EMR='#0B3D2E',GRN='#0F7A4F',SHAM='#3DBE6B',GOLD='#F2C14E',ORG='#F28C28',RED='#C0392B';
+// ---------- worlds + deco ----------
+const WC={emerald:'w-emerald',linen:'w-linen',orange:'w-orange'};
+const RAIN=[...Array(46)].map(()=>({x:R()*1200-60,y:R()*1920,l:26+R()*40,v:500+R()*500}));
+const SHM=[...Array(12)].map(()=>({x:R()*1080,y:R()*1920,s:26+R()*30,r:R()*360,v:(R()-.5)*20,dy:10+R()*20}));
+const SPI=[...Array(4)].map(()=>({x:100+R()*880,y:350+R()*1400,s:80+R()*70,v:(R()<.5?-1:1)*(6+R()*8)}));
+function hills(t,dark){const L=dark?[['#0E4D37',1500,.6,90],['#12603F',1640,1.1,70],['#0C4430',1780,1.8,55]]:[['rgba(15,122,79,.10)',1560,.6,80],['rgba(15,122,79,.14)',1700,1.2,60],['rgba(15,122,79,.18)',1820,1.9,45]];
+ let s='';L.forEach(([c,y,sp,a],k)=>{let d=`M-20 1940 L-20 ${y}`;for(let x=-20;x<=1100;x+=40){const yy=y-a*Math.sin((x+t*sp*30)/180+k*2)-a*.5*Math.sin((x-t*sp*18)/97+k)};d+='';
+  for(let x=-20;x<=1100;x+=40){const yy=y-a*Math.sin((x+t*sp*30)/180+k*2)-a*.5*Math.sin((x-t*sp*18)/97+k);d+=` L${x} ${yy.toFixed(1)}`}s+=`<path d="${d} L1100 1940Z" fill="${c}"/>`});return s}
+function shamrock(x,y,r,fill,stroke){let s='';for(let i=0;i<3;i++){const a=-Math.PI/2+i*2*Math.PI/3;s+=`<circle cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" r="${(r*.48).toFixed(1)}" fill="${fill}" stroke="${stroke||'none'}" stroke-width="3"/>`}return s+`<path d="M${x} ${y} q ${r*.2} ${r*.7} ${r*.55} ${r*1.05}" stroke="${stroke||fill}" stroke-width="${Math.max(3,r*.12)}" fill="none" stroke-linecap="round"/>`}
+function spiral(x,y,s,rot,col){let d='';for(let k=0;k<3;k++){const a0=k*2*Math.PI/3;let p='';for(let i=0;i<=40;i++){const th=i/40*Math.PI*2.4,rr=s*.08+s*.42*i/40;const xx=x+Math.cos(a0+th)*rr,yy=y+Math.sin(a0+th)*rr;p+=(i?'L':'M')+xx.toFixed(1)+' '+yy.toFixed(1)}d+=p}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" transform="rotate(${rot} ${x} ${y})"/>`}
+function deco(w,t){let s='<svg width="1080" height="1920" style="position:absolute;inset:0">';
+ if(w==='emerald'){
+  s+=`<ellipse cx="${540+Math.sin(t*.2)*120}" cy="760" rx="700" ry="160" fill="rgba(255,255,255,.035)"/><ellipse cx="${540-Math.sin(t*.17)*160}" cy="1180" rx="800" ry="140" fill="rgba(255,255,255,.04)"/>`;
+  s+=hills(t,true);
+  for(const r of RAIN){const y=((r.y+t*r.v)%2000+2000)%2000-80,x=r.x-((r.y+t*r.v)%2000)*.12;s+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x-r.l*.12).toFixed(1)}" y2="${(y+r.l).toFixed(1)}" stroke="rgba(190,235,215,.22)" stroke-width="3" stroke-linecap="round"/>`}
+ }else if(w==='linen'){
+  for(const p of SPI)s+=spiral(p.x,p.y,p.s,t*p.v,'rgba(15,122,79,.07)');
+  for(const m of SHM){const y=((m.y-t*m.dy)%1920+1920)%1920;s+=`<g transform="rotate(${m.r+t*m.v} ${m.x} ${y})">${shamrock(m.x,y,m.s,'none','rgba(15,122,79,.12)')}</g>`}
+  s+=hills(t,false);
+ }else{
+  s+=`<g opacity=".16">`;for(let i=0;i<14;i++){const a=i/14*Math.PI*2+t*.12;s+=`<path d="M540 1100 L${540+Math.cos(a)*1600} ${1100+Math.sin(a)*1600} L${540+Math.cos(a+.13)*1600} ${1100+Math.sin(a+.13)*1600}Z" fill="#fff"/>`}s+='</g>';
+  for(const m of SHM){const y=((m.y-t*m.dy*2)%1920+1920)%1920;s+=`<g transform="rotate(${m.r+t*m.v} ${m.x} ${y})" opacity=".35">${shamrock(m.x,y,m.s,'#fff')}</g>`}
+ }
+ return s+'</svg>'}
+function setWorld(el,w){el.className='world '+WC[w]}
+// ---------- motion helpers (day 13 set) ----------
+function T(el,tr,op){el.style.transform=tr;if(op!==undefined)el.style.opacity=op}
+// kite: flies in on a curved path with decaying flutter
+function kite(el,t,a,fx,fy,d=.8){const p=pr(t,a,d),e=eo(p);const x=(1-e)*fx,y=(1-e)*fy-Math.sin(Math.PI*e)*120*(fy>0?1:-1)*0;const fl=(1-p)*18*Math.sin(p*14);el.style.opacity=p>0?1:0;el.style.transform=`translate(${x}px,${y-Math.sin(Math.PI*p)*90}px) rotate(${fl+(1-e)*(fx>0?14:-14)}deg)`}
+// raindrop: falls with gravity, stretches, squashes on landing
+function drop(el,t,a,h=900){const p=pr(t,a,.42);const q=pr(t,a+.42,.3);let y=-(1-p*p)*h;let sx=1,sy=1;if(p<1){sy=1+.18*p;sx=1-.1*p}else{const w=Math.sin(q*Math.PI*2)*(1-q);sy=1-.16*w;sx=1+.12*w}el.style.opacity=p>0?1:0;el.style.transformOrigin='50% 100%';el.style.transform=`translateY(${y}px) scale(${sx},${sy})`}
+// accordion: unfolds downward with zigzag skew
+function accord(el,t,a,d=.55){const p=pr(t,a,d);el.style.transformOrigin='50% 0%';el.style.opacity=p>0?1:0;el.style.transform=`scaleY(${eb(p)}) skewY(${(1-p)*Math.sin(p*18)*6}deg)`}
+// wax seal: press down with spin + ripple
+function seal(el,t,a,rot=-10){const p=pr(t,a,.32);el.style.opacity=p>0?Math.min(1,p*3):0;el.style.transform=`rotate(${rot-(1-eo(p))*60}deg) scale(${1.9-.9*eo(p)})`;el.style.filter=`blur(${(1-p)*5}px)`;const rp=el.querySelector('.ripple');if(rp){const q=pr(t,a+.3,.6);rp.style.opacity=q>0&&q<1?1-q:0;rp.style.inset=`${-q*80}px`}}
+// fog reveal: from blur + haze
+function fog(el,t,a,d=.6){const p=pr(t,a,d);el.style.opacity=p;el.style.filter=`blur(${(1-eo(p))*22}px)`;el.style.transform=`translateY(${(1-eo(p))*40}px) scale(${1.06-.06*eo(p)})`}
+function sway(t,k){return 1.6*Math.sin(t*1.7+k)}
+function stroke(el,t,a,d){el.style.strokeDasharray='1';el.style.strokeDashoffset=1-eo(pr(t,a,d))}
+function sealHTML(id,txt,col,x,y,size=230,fs=50){return `<div class="seal" id="${id}" style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;background:radial-gradient(circle at 40% 35%,${col}ee,${col});font-size:${fs}px"><div class="ripple" style="border-color:${col};inset:0;opacity:0"></div><span style="position:relative">${txt}</span></div>`}
+// ---------- scenes ----------
+const SC=[];
+function scene(t0,world,head,html,upd){const d=document.createElement('div');d.className='scene';d.innerHTML=html;$('scenes').appendChild(d);SC.push({t0,world,head,el:d,upd,q:s=>d.querySelector(s),qa:s=>d.querySelectorAll(s)})}
+const FLAG=`<div style="display:flex;height:16px;border-radius:8px;overflow:hidden"><div style="flex:1;background:#169B62"></div><div style="flex:1;background:#fff;border:1px solid #ddd"></div><div style="flex:1;background:#FF883E"></div></div>`;
+
+// S1 hook (linen)
+const S1=C(0)-.05;
+scene(S1,'linen',[['Offer ',EMR],['is not ',ORG],['your visa',EMR]],`
+<div class="card" id="offer" style="left:60px;top:440px;width:470px;height:560px;padding:34px">
+ <div style="display:flex;gap:16px;align-items:center"><svg width="74" height="74" viewBox="0 0 74 74"><path d="M37 4 L68 16 V38 C68 54 54 64 37 70 C20 64 6 54 6 38 V16Z" fill="${GRN}"/>${shamrock(37,32,16,'#fff')}</svg>
+ <div style="font-weight:800;font-size:28px;color:${EMR};line-height:1.15">UNIVERSITY<br>IN IRELAND</div></div>
+ <div style="margin-top:30px;font-family:'Anton';font-size:58px;color:${EMR};letter-spacing:1px">OFFER OF A PLACE</div>
+ <div style="margin-top:6px;font-size:28px;color:#4b6b5d;font-weight:700">Congratulations!</div>
+ ${[0,1,2].map(i=>`<div style="height:14px;border-radius:7px;background:#e4ece7;margin-top:22px;width:${[92,78,64][i]}%"></div>`).join('')}
+ <div style="position:absolute;left:34px;right:34px;bottom:34px">${FLAG}</div>
+</div>
+<div class="card" id="pass" style="left:560px;top:480px;width:460px;height:520px;background:#123F2F;padding:30px;color:#fff">
+ <div style="font-weight:800;font-size:25px;letter-spacing:3px;opacity:.85">PASSPORT · VISA PAGE</div>
+ <div id="slot" style="margin-top:28px;height:330px;border:6px dashed rgba(255,255,255,.6);border-radius:24px;display:flex;align-items:center;justify-content:center;flex-direction:column">
+  <div style="font-family:'Anton';font-size:120px;color:${GOLD};line-height:1">D</div><div style="font-weight:800;font-size:30px">STUDY VISA</div><div id="qm" style="font-family:'Anton';font-size:80px;line-height:1.1">?</div></div>
+</div>
+${sealHTML('notyet','NOT<br>YET',RED,770,820,210,52)}
+<div id="three" class="abs" style="left:50px;top:1040px;width:980px;height:220px;display:flex;justify-content:space-between">
+ ${['COURSE','APPLY ONLINE','REGISTER'].map((s,i)=>`<div class="b3" style="width:310px;height:210px;background:${GRN};border-radius:110px 110px 28px 28px;color:#fff;text-align:center;padding-top:22px;box-shadow:0 12px 26px rgba(0,0,0,.22)"><svg width="90" height="90" viewBox="0 0 90 90">${shamrock(45,40,34,GOLD)}<text x="45" y="56" text-anchor="middle" font-family="Anton" font-size="34" fill="${EMR}">${i+1}</text></svg><div style="font-family:'Anton';font-size:40px;letter-spacing:1px;margin-top:6px">${s}</div></div>`).join('')}
+</div>`,(t,s)=>{
+ kite(s.q('#offer'),t,C(0)+.05,-700,500);
+ drop(s.q('#pass'),t,W(1,1)-.1,1100);
+ seal(s.q('#notyet'),t,W(1,5)-.15,-12);
+ s.q('#qm').style.transform=`scale(${1+.12*Math.sin(t*6)})`;
+ const g=pr(t,W(2,10)-.1,.4);s.q('#slot').style.borderColor=g>0?`rgba(242,193,78,${.5+.5*g})`:'';s.q('#slot').style.background=g>0?`rgba(242,193,78,${.15*g})`:'';
+ s.qa('.b3').forEach((b,i)=>accord(b,t,C(3)+i*.2));
+});
+EV(C(0)+.1,'whoosh');EV(W(1,1)+.3,'card');EV(W(1,5)-.05,'stamp');EV(W(2,10),'ding');[0,1,2].forEach(i=>EV(C(3)+i*.2+.1,'pop'));
+
+// S2 Step 1 course list (emerald)
+const S2=C(4)-.3;
+const ROWS=['Course A · part-time','Course B · short','YOUR COURSE · FULL-TIME','Course D · online','Course E · part-time'];
+scene(S2,'emerald',[['Step 1 · ','#fff'],['The right course',GOLD]],`
+<div class="card" id="list" style="left:110px;top:440px;width:860px;height:600px;padding:46px 44px 30px;background:#FBF8EF">
+ <div style="position:absolute;left:330px;top:-26px;width:200px;height:56px;border-radius:14px;background:#8B6B3E;box-shadow:0 6px 10px rgba(0,0,0,.25)"></div>
+ <div style="font-weight:800;font-size:26px;color:#5b7a6b;letter-spacing:3px">OFFICIAL LIST</div>
+ <div style="font-family:'Anton';font-size:52px;color:${EMR}">ELIGIBLE PROGRAMMES</div>
+ <div id="rows" style="position:relative;margin-top:16px">
+  <div id="hlbar" style="position:absolute;left:-14px;right:-14px;height:72px;border-radius:16px;background:rgba(242,193,78,.55);top:0"></div>
+  ${ROWS.map((r,i)=>`<div class="row" style="position:relative;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:3px solid #e6e0cf;font-weight:${i==2?900:700};font-size:${i==2?34:30}px;color:${i==2?EMR:'#8a9a90'}"><span>${r}</span>${i==2?`<svg class="tk" width="58" height="58" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${SHAM}"/><path class="dr2" pathLength="1" d="M17 33 L28 44 L48 22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`:''}</div>`).join('')}
+ </div>
+ <svg id="mag" class="abs" style="left:640px;top:200px" width="190" height="190" viewBox="0 0 190 190"><circle cx="80" cy="80" r="62" fill="rgba(255,255,255,.35)" stroke="${EMR}" stroke-width="14"/><path d="M126 126 L178 178" stroke="${EMR}" stroke-width="22" stroke-linecap="round"/></svg>
+</div>
+<div id="keep" class="abs" style="left:80px;top:1070px;width:920px;height:200px;display:flex;gap:30px;justify-content:center">
+ ${[['OFFER LETTER','✉'],['FEE RECEIPT','€']].map(([s,ic])=>`<div class="kp" style="width:380px;height:180px;background:#fff;border-radius:24px;box-shadow:0 12px 26px rgba(0,0,0,.3);display:flex;align-items:center;gap:20px;padding:0 26px;border-bottom:12px solid ${GOLD}"><div style="width:96px;height:96px;border-radius:24px;background:${GRN};color:#fff;font-size:56px;display:flex;align-items:center;justify-content:center;font-weight:800">${ic}</div><div style="font-family:'Anton';font-size:42px;color:${EMR};line-height:1.05">${s}</div></div>`).join('')}
+</div>
+${sealHTML('safe','KEEP<br>SAFE',GRN,820,960,190,44)}`,(t,s)=>{
+ accord(s.q('#list'),t,C(4)-.1,.6);
+ // highlight bar scans rows then lands on row 2
+ const a=C(5)-.2,b=W(5,2);const sc=pr(t,a,b-a);const pos=sc<1?Math.abs(Math.sin(sc*Math.PI*1.25))*4:2;const land=pr(t,b,.5);const y=(sc<1?pos:2)*72;
+ s.q('#hlbar').style.top=y+'px';s.q('#hlbar').style.opacity=t>a?1:0;s.q('#hlbar').style.background=land>0?`rgba(61,190,107,${.35+.2*land})`:'rgba(242,193,78,.55)';
+ const mg=s.q('#mag');mg.style.opacity=t>a-.2&&t<W(6,0)?1:0;mg.style.transform=`translate(${Math.sin(t*2)*20}px,${y-60}px) rotate(${Math.sin(t*3)*6}deg)`;
+ const tk=s.q('.tk');const tp=pr(t,W(5,5),.35);tk.style.opacity=tp>0?1:0;tk.style.transform=`scale(${eb(tp)})`;stroke(s.q('.dr2'),t,W(5,5)+.15,.35);
+ const rws=s.qa('.row');rws[2].style.transform=`scale(${1+.05*Math.sin(Math.PI*land)})`;
+ s.qa('.kp').forEach((k,i)=>drop(k,t,[W(6,2),W(6,6)][i]-.2,700));
+ seal(s.q('#safe'),t,W(6,8)-.05,-8);
+});
+EV(S2,'whoosh');EV(C(4),'card');EV(C(5),'type');EV(W(5,2),'ding');EV(W(5,5)+.1,'pop');EV(W(6,2)+.2,'card');EV(W(6,6)+.2,'card');EV(W(6,8)+.05,'stamp');
+
+// S3 Step 2 apply online (linen)
+const S3=C(7)-.3;
+const AF=[['Purpose','STUDY'],['Visa type','LONG STAY (D)'],['Course','FULL-TIME']];
+const DOCS=['PASSPORT','OFFER LETTER','PROOF OF FUNDS','ENGLISH TEST','MEDICAL INSURANCE'];
+scene(S3,'linen',[['Step 2 · ',EMR],['Apply online',ORG]],`
+<div id="lap" class="abs" style="left:90px;top:420px;width:900px;height:520px">
+ <div class="card" style="left:30px;top:0;width:840px;height:460px;background:#1c2b25;padding:18px;border-radius:30px">
+  <div style="width:100%;height:100%;background:#fff;border-radius:16px;overflow:hidden">
+   <div style="height:60px;background:#e9efe9;display:flex;align-items:center;gap:10px;padding:0 20px">${['#ff5f57','#febc2e','#28c840'].map(c=>`<span style="width:18px;height:18px;border-radius:9px;background:${c}"></span>`).join('')}<span style="margin-left:12px;font-weight:800;color:${EMR};font-size:25px">AVATS · Online visa application</span></div>
+   <div style="padding:22px 30px">${AF.map(f=>`<div style="display:flex;align-items:center;gap:18px;margin-bottom:18px"><div style="width:190px;font-weight:800;color:#5b7a6b;font-size:26px">${f[0]}</div><div class="mono inp" style="flex:1;height:64px;border:4px solid #cfdcd3;border-radius:12px;padding:10px 14px;font-size:32px;font-weight:700;color:${EMR}"></div></div>`).join('')}</div>
+  </div></div>
+ <div style="position:absolute;left:0;top:452px;width:900px;height:44px;background:linear-gradient(#b9c2bd,#8e9893);border-radius:6px 6px 30px 30px"></div>
+</div>
+<div id="docs" class="abs" style="left:40px;top:960px;width:1000px;height:300px">
+ ${DOCS.map((d,i)=>`<div class="dc" style="position:absolute;left:${i<3?i*335:170+(i-3)*335}px;top:${i<3?0:150}px;width:${i==4?360:315}px;height:120px;background:${GRN};border-radius:22px;box-shadow:0 10px 22px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-family:'Anton';font-size:${i==4?36:38}px;letter-spacing:1px"><span>${d}</span><svg class="dt" width="44" height="44" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${GOLD}"/><path d="M17 33 L28 44 L48 22" fill="none" stroke="${EMR}" stroke-width="9" stroke-linecap="round"/></svg></div>`).join('')}
+</div>
+${sealHTML('match','MATCH<br>✓',SHAM,820,800,200,48)}`,(t,s)=>{
+ kite(s.q('#lap'),t,C(7)-.15,900,-300,.75);
+ const a0=W(8,1),a1=KE(8)+.3;s.qa('.inp').forEach((inp,i)=>{const tx=AF[i][1];const a=a0+i*(a1-a0)/3,b=a+(a1-a0)/3-.1;const n=Math.floor(tx.length*cl((t-a)/(b-a)));inp.textContent=tx.slice(0,n)+((t>a&&t<b+.2&&Math.floor(t*4)%2)?'|':'');inp.style.borderColor=t>a&&t<b+.2?ORG:'#cfdcd3'});
+ const ks=[W(9,0),W(9,1),W(9,3),W(9,6),W(9,9)];s.qa('.dc').forEach((d,i)=>{drop(d,t,ks[i]-.25,600);const tk=d.querySelector('.dt');const q=pr(t,C(10)+i*.12,.3);tk.style.opacity=q>0?1:0;tk.style.transform=`scale(${eb(q)})`});
+ seal(s.q('#match'),t,W(10,4)-.1,-8);
+});
+EV(S3,'whoosh');EV(C(7),'card');EV(W(8,1),'type');EV(W(8,1)+1.2,'type');[0,1,3,6,9].forEach(k=>EV(W(9,k),'pop'));[0,1,2,3,4].forEach(i=>EV(C(10)+i*.12,'tick'));EV(W(10,4)+.05,'stamp');
+
+// S4 Step 3 register (emerald)
+const S4=C(11)-.3;
+scene(S4,'emerald',[['Step 3 · ','#fff'],['Register',GOLD]],`
+<svg id="plane" class="abs" style="left:0;top:0" width="1080" height="700"><g id="pl"><path d="M-70 0 L60 -8 C80 -8 90 0 80 6 L-70 12Z" fill="#fff"/><path d="M-10 2 L-50 50 L-30 50 L30 4Z M-10 -2 L-40 -40 L-24 -40 L24 -4Z" fill="#dfe9e3"/><path d="M-70 0 L-90 -30 L-74 -30 L-50 0Z" fill="${ORG}"/></g><line id="rw" x1="560" y1="600" x2="1040" y2="600" stroke="rgba(255,255,255,.6)" stroke-width="8" stroke-dasharray="40 26"/></svg>
+<div class="card" id="irp" style="left:120px;top:650px;width:840px;height:470px;background:linear-gradient(135deg,#E8F6EE,#CFEBDC 60%,#F9E3C9);padding:34px 40px;overflow:hidden">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:'Anton';font-size:46px;color:${EMR};letter-spacing:1px">IRISH RESIDENCE PERMIT</div><svg width="70" height="70" viewBox="0 0 70 70">${shamrock(35,30,26,GRN)}</svg></div>
+ ${FLAG}
+ <div style="display:flex;gap:34px;margin-top:30px"><div style="width:200px;height:240px;border-radius:20px;background:#fff;display:flex;align-items:flex-end;justify-content:center;overflow:hidden"><svg width="180" height="210" viewBox="0 0 180 210"><circle cx="90" cy="80" r="46" fill="#9bb8a8"/><path d="M10 210 C10 140 170 140 170 210Z" fill="#9bb8a8"/></svg></div>
+ <div style="flex:1">${['NAME','PERMISSION'].map((l,i)=>`<div style="font-weight:800;color:#5b7a6b;font-size:24px;margin-top:${i?22:4}px">${l}</div><div style="height:20px;border-radius:10px;background:#fff;margin-top:10px;width:${[88,70][i]}%"></div>`).join('')}
+  <div style="margin-top:26px;width:110px;height:80px;border-radius:14px;background:linear-gradient(135deg,#E9C46A,#C9973A)"></div></div></div>
+</div>
+${sealHTML('st2','STAMP<br>2',ORG,770,560,220,56)}
+<div id="ok" class="abs" style="left:0;right:0;top:1150px;display:flex;gap:30px;justify-content:center">${['STAY ✓','STUDY ✓'].map(s=>`<div class="pill okp" style="background:${GOLD};color:${EMR};font-family:'Anton';font-size:48px;padding:12px 40px">${s}</div>`).join('')}</div>`,(t,s)=>{
+ const pp=eio(pr(t,C(11)-.2,1.6));const x=-150+800*pp,y=200+380*Math.pow(pp,1.4);const pl=s.q('#pl');pl.setAttribute('transform',`translate(${x} ${y}) rotate(${12*(1-pp)})`);
+ const rw=s.q('#rw');rw.style.opacity=eo(pr(t,C(11),.5));rw.setAttribute('stroke-dashoffset',-t*120*(1-pp));
+ fog(s.q('#irp'),t,C(12)-.15,.7);
+ seal(s.q('#st2'),t,W(12,8)-.15,-14);
+ s.qa('.okp').forEach((o,i)=>drop(o,t,W(13,3)+i*.2-.2,500));
+});
+EV(S4,'whoosh');EV(C(11)-.2,'plane');EV(C(12),'card');EV(W(12,8)-.05,'stamp');EV(W(13,3)+.2,'pop');EV(W(13,3)+.4,'pop');
+
+// S5 story simple (linen)
+const S5=C(14)-.3;
+const QS=['Why Ireland?','Why this course?',"How will you pay?"];
+scene(S5,'linen',[['Keep it ',EMR],['simple',ORG]],`
+<div id="qs" class="abs" style="left:0;top:420px;width:1080px;height:520px">${QS.map((q,i)=>`<div class="qc" style="position:absolute;left:${[110,190,130][i]}px;top:${i*165}px;width:800px;height:140px;background:#fff;border-radius:70px;box-shadow:0 12px 26px rgba(0,0,0,.18);display:flex;align-items:center;gap:26px;padding:0 34px;border:6px solid ${[GRN,ORG,GRN][i]}"><div style="width:86px;height:86px;border-radius:43px;background:${[GRN,ORG,GRN][i]};color:#fff;font-family:'Anton';font-size:52px;display:flex;align-items:center;justify-content:center">${i+1}</div><div style="font-weight:900;font-size:52px;color:${EMR}">${q}</div></div>`).join('')}</div>
+<div id="bub" class="abs" style="left:120px;top:960px;width:840px;height:220px;background:${GRN};border-radius:44px;box-shadow:0 14px 30px rgba(0,0,0,.25);padding:34px 44px;color:#fff">
+ <div style="font-weight:800;font-size:44px;line-height:1.25">"In my own words: simple, clear and true."</div>
+ <div style="position:absolute;left:110px;bottom:-44px;border-left:30px solid transparent;border-right:30px solid transparent;border-top:46px solid ${GRN}"></div>
+ <svg style="position:absolute;right:-28px;top:-28px" width="96" height="96" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${GOLD}"/><path id="bt" pathLength="1" d="M17 33 L28 44 L48 22" fill="none" stroke="${EMR}" stroke-width="8" stroke-linecap="round"/></svg></div>`,(t,s)=>{
+ const ks=[W(14,3),W(14,5),W(14,8)];s.qa('.qc').forEach((c,i)=>{kite(c,t,ks[i]-.3,i%2?900:-900,200,.7);if(pr(t,ks[i]+.4,.1)>=1)c.style.transform+=` rotate(${sway(t,i)}deg)`});
+ fog(s.q('#bub'),t,C(15)-.1,.6);stroke(s.q('#bt'),t,W(15,1),.4);
+});
+EV(S5,'whoosh');[3,5,8].forEach(k=>EV(W(14,k)-.2,'card'));EV(C(15),'whoosh');EV(W(15,1)+.1,'ding');
+
+// S6 official (emerald)
+const S6=C(16)-.3;
+scene(S6,'emerald',[['Check ','#fff'],['official',GOLD],[' sites','#fff']],`
+<div class="card" id="br" style="left:70px;top:440px;width:940px;height:560px;overflow:hidden">
+ <div style="height:76px;background:#e9efe9;display:flex;align-items:center;gap:12px;padding:0 24px">${['#ff5f57','#febc2e','#28c840'].map(c=>`<span style="width:20px;height:20px;border-radius:10px;background:${c}"></span>`).join('')}
+ <div id="url" class="mono" style="margin-left:16px;flex:1;height:50px;background:#fff;border-radius:25px;padding:8px 22px;font-size:30px;font-weight:700;color:${EMR}"></div></div>
+ <div style="padding:40px 50px;display:flex;gap:40px;align-items:center">
+  <svg width="230" height="270" viewBox="0 0 230 270"><path d="M115 10 L215 50 V130 C215 200 165 245 115 262 C65 245 15 200 15 130 V50Z" fill="${GRN}"/><path class="sh" pathLength="1" d="M65 135 L102 172 L168 100" fill="none" stroke="${GOLD}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div style="flex:1">${['Study visa (D)','Registration · IRP','Rules & amounts'].map(s=>`<div class="row" style="display:flex;align-items:center;gap:16px;margin-bottom:26px;font-weight:800;font-size:36px;color:${EMR}"><span style="width:40px;height:40px;border-radius:10px;background:${SHAM};color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:28px">✓</span>${s}</div>`).join('')}</div></div></div>
+<div id="chg" class="abs" style="left:190px;top:1060px;width:700px;height:150px;background:${ORG};border-radius:75px;display:flex;align-items:center;justify-content:center;gap:24px;font-family:'Anton';font-size:58px;letter-spacing:2px;color:#fff;box-shadow:0 12px 26px rgba(0,0,0,.3)">
+ <svg id="ref" width="80" height="80" viewBox="0 0 80 80"><path d="M64 40a24 24 0 1 1-8-18" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M48 8 L62 22 L44 30Z" fill="#fff"/></svg>RULES CHANGE</div>`,(t,s)=>{
+ drop(s.q('#br'),t,C(16)-.15,1000);
+ accord(s.q('#chg'),t,W(16,2)-.1,.5);s.q('#ref').style.transform=`rotate(${t*240}deg)`;
+ const url='irishimmigration.ie';const ua=W(16,5),n=Math.floor(url.length*pr(t,ua,1.2));s.q('#url').textContent='https://'+url.slice(0,n)+(Math.floor(t*4)%2?'|':'');
+ stroke(s.q('.sh'),t,W(16,8),.5);
+ s.qa('.row').forEach((r,i)=>fog(r,t,W(16,6)+i*.25,.45));
+});
+EV(S6,'whoosh');EV(C(16),'card');EV(W(16,2),'pop');EV(W(16,5),'type');EV(W(16,8)+.2,'ding');
+
+// S7 CTA (orange)
+const S7=C(17)-.3;
+scene(S7,'orange',[['Get ','#fff'],['visa ready',EMR]],`
+<div class="card" id="ph" style="left:270px;top:400px;width:540px;height:600px;border-radius:60px;background:#111;padding:22px">
+ <div style="width:100%;height:100%;border-radius:44px;background:#F3F6F2;overflow:hidden;position:relative">
+  <div style="height:120px;background:#fff;display:flex;align-items:center;gap:18px;padding:30px 24px 0">
+   <div style="width:70px;height:70px;border-radius:35px;background:#fff;border:3px solid #ddd;overflow:hidden;display:flex;align-items:center;justify-content:center"><img src="logo.png" style="width:64px"></div>
+   <div><div style="font-weight:800;font-size:30px;color:${EMR}">V-Visa</div><div style="font-size:20px;color:#7a8a80;font-weight:600">by mittoX · vvisa.in</div></div></div>
+  <div id="m1" style="position:absolute;right:26px;top:150px;background:${GRN};color:#fff;font-family:'Anton';font-size:60px;letter-spacing:2px;padding:16px 36px;border-radius:34px 34px 8px 34px">START</div>
+  <div id="m2" style="position:absolute;left:26px;top:280px;width:430px;background:#fff;color:${EMR};font-weight:700;font-size:28px;padding:22px 28px;border-radius:34px 34px 34px 8px;box-shadow:0 4px 10px rgba(0,0,0,.08)">Hi! Let's plan your Ireland study visa, step by step.</div>
+  <div id="dots" style="position:absolute;left:26px;top:280px;background:#fff;padding:24px 30px;border-radius:30px;display:flex;gap:10px">${[0,1,2].map(()=>`<span class="dt" style="width:16px;height:16px;border-radius:8px;background:#9aaba0"></span>`).join('')}</div>
+  <div style="position:absolute;left:20px;right:20px;bottom:24px;height:80px;border-radius:40px;background:#fff;border:3px solid #dde6e0;display:flex;align-items:center;padding:0 28px;font-size:28px;color:#9aaba0;font-weight:600">Message...</div></div></div>
+<div id="dm" class="abs" style="left:0;right:0;top:1035px;text-align:center"><span style="display:inline-block;background:${EMR};color:#fff;font-family:'Anton';font-size:84px;letter-spacing:3px;padding:10px 50px;border-radius:30px;box-shadow:0 14px 30px rgba(0,0,0,.35)">DM "START"</span></div>
+<div id="site" class="abs" style="left:0;right:0;top:1178px;text-align:center;color:#fff;font-family:'Anton';font-size:60px;letter-spacing:3px">vvisa.in</div>`,(t,s)=>{
+ drop(s.q('#ph'),t,C(17)-.2,1100);
+ const m1=s.q('#m1');const q=pr(t,W(17,4)-.2,.4);m1.style.opacity=q>0?1:0;m1.style.transform=`scale(${eb(q)})`;m1.style.transformOrigin='100% 100%';
+ const dots=s.q('#dots'),m2=s.q('#m2');const d0=W(17,4)+.4,d1=d0+1.1;dots.style.opacity=t>d0&&t<d1?1:0;dots.querySelectorAll('.dt').forEach((d,i)=>d.style.transform=`translateY(${-8*Math.max(0,Math.sin(t*10-i))}px)`);
+ const r=pr(t,d1,.4);m2.style.opacity=r>0?1:0;m2.style.transform=`scale(${eb(r)})`;m2.style.transformOrigin='0% 100%';
+ const dm=s.q('#dm');const k=pr(t,W(17,3),.5);dm.style.opacity=k>0?1:0;dm.style.transform=`scale(${eb(k)*(1+.04*Math.sin(t*5))})`;
+ fog(s.q('#site'),t,W(17,6),.5);
+});
+EV(S7,'whoosh');EV(C(17),'card');EV(W(17,3),'pop');EV(W(17,4),'pop');EV(W(17,4)+1.5,'ding');EV(W(17,6),'coin');EV(KE(17)+.2,'ding2');
+
+// ---------- progress: stepping stones over a river ----------
+const PG=[S2,S3,S4];const PL=['COURSE','APPLY','REGISTER'];
+function prog(t,w){const show=pr(t,C(3),.5)*(1-pr(t,S5-.2,.3))+pr(t,S7+.6,.4);const el=$('prog');el.style.opacity=cl(show);if(show<=0)return;
+ const dark=w!=='linen';const tx=dark?'#fff':EMR;
+ let d='M10 92';for(let x=10;x<=630;x+=10)d+=` L${x} ${(92+6*Math.sin(x/30+t*3)).toFixed(1)}`;
+ let s=`<path d="${d}" fill="none" stroke="${dark?'rgba(170,225,255,.55)':'rgba(15,122,79,.35)'}" stroke-width="6" stroke-linecap="round"/>`;
+ const xs=[80,320,560];
+ xs.forEach((x,i)=>{const on=pr(t,PG[i]+.4,.4);s+=`<ellipse cx="${x}" cy="94" rx="62" ry="22" fill="${on>0?GOLD:(dark?'rgba(255,255,255,.25)':'rgba(15,122,79,.18)')}"/><text x="${x}" y="158" text-anchor="middle" font-family="Anton" font-size="30" letter-spacing="1" fill="${tx}">${PL[i]}</text>`});
+ let k=-1;PG.forEach((p,i)=>{if(t>=p+.1)k=i});
+ let hx,hy;if(k<0){hx=xs[0]-120;hy=70}else{const hp=pr(t,PG[k]+.1,.5);const from=k?xs[k-1]:xs[0]-120;hx=from+(xs[k]-from)*eio(hp);hy=70-Math.sin(Math.PI*hp)*55}
+ s+=`<g transform="translate(${hx} ${hy}) rotate(${Math.sin(t*4)*8})">${shamrock(0,-6,22,SHAM,'#fff')}</g>`;
+ el.innerHTML=s}
+
+// ---------- captions: fog-clear words ----------
+const HERO=CHs.map(ch=>{const out=[];let inH=false;ch.text.replace(/\|/g,' ').split(/\s+/).filter(Boolean).forEach(w=>{if(w.startsWith('*'))inH=true;out.push(inH);if(w.replace(/[.,?!:]+$/,'').endsWith('*'))inH=false});return out});
+function caption(t){const box=$('capbox');let ci=-1;for(let i=0;i<CHs.length;i++){if(t>=C(i)-.08)ci=i}
+ const vis=t>=OP&&ci>=0&&t<(KE(ci)+(ci==CHs.length-1?1.6:.7))&&!(ci<CHs.length-1&&t>=C(ci+1)-.08);
+ $('cap').style.opacity=vis?1:0;if(!vis)return;
+ const ch=CHs[ci];let k=0,h='<span class="tag">DAY 13</span>';
+ ch.text.split('|').forEach(L=>{h+='<span class="ln">';const ws=L.trim().split(' ');ws.forEach((wd,j)=>{const clean=wd.replace(/\*/g,'');const st=ch.wt[k]+OP;const p=pr(t,st-.05,.3);const e=eo(p);const hero=HERO[ci][k];
+   h+=`<span class="w${hero?' hero':''}" style="opacity:${.08+.92*e};filter:blur(${((1-e)*9).toFixed(2)}px);transform:scale(${(1.25-.25*e).toFixed(3)}) translateY(${((1-e)*-10).toFixed(1)}px)">${hero?`<span class="mk" style="width:${(eo(pr(t,st+.1,.3))*100).toFixed(1)}%"></span>`:''}${clean}</span>${j<ws.length-1?' ':''}`;k++});h+='</span>'});
+ box.innerHTML=h;box.style.fontSize='56px';const sw=box.scrollWidth;if(sw>1000)box.style.fontSize=(56*1000/sw-1)+'px';
+ const ip=pr(t,C(ci)-.08,.3);box.style.transform=`translateY(${(1-eo(ip))*24}px)`;box.style.opacity=.3+.7*eo(ip)}
+
+// ---------- avatars: gust swap ----------
+const AVS=[];CHs.forEach((ch,i)=>{const a=C(i)-.1,b=i<CHs.length-1?C(i+1)-.1:DUR+1;ch.av.forEach((n,j)=>AVS.push({n,t:a+j*(b-a)/ch.av.length}))});
+const imgs={};AVS.forEach(a=>{if(!imgs[a.n]){const im=document.createElement('img');im.src='av/'+a.n+'.png';im.style.display='none';$('av').appendChild(im);imgs[a.n]=im}});
+window.AVUSED=Object.keys(imgs);
+function avatar(t){Object.values(imgs).forEach(i=>i.style.display='none');if(t<OP-.1)return;let k=0;for(let i=0;i<AVS.length;i++)if(t>=AVS[i].t)k=i;
+ const lt=t-AVS[k].t;
+ if(lt<.16&&k>0){const im=imgs[AVS[k-1].n],q=lt/.16;im.style.display='block';im.style.opacity=1-q;im.style.filter=`blur(${q*8}px) drop-shadow(0 12px 18px rgba(0,0,0,.3))`;im.style.transform=`translateX(calc(-50% - ${q*260}px)) skewX(${q*22}deg)`}
+ const im=imgs[AVS[k].n];const p=cl((lt-.1)/.55);if(lt<.1&&k>0)return;im.style.display='block';im.style.opacity=cl(p*3);im.style.filter='drop-shadow(0 12px 18px rgba(0,0,0,.3))';
+ const wob=(1-p)*Math.sin(p*16)*10;im.style.transform=`translateX(calc(-50% + ${(1-eo(p))*300}px)) skewX(${-(1-eo(p))*22+wob*.4}deg) rotate(${wob+1.8*Math.sin(t*1.9+k)}deg) scale(${1+.025*Math.sin(t*2.6+k)})`}
+
+// ---------- headline: letter cascade ----------
+let lastHead=-1;function headline(t,si){const h=$('head');if(si<0){h.style.opacity=0;return}const s=SC[si];
+ if(lastHead!==si){let n=0;h.innerHTML='<span id="hw" style="display:inline-block;white-space:nowrap">'+s.head.map(([tx,col])=>[...tx].map(ch=>`<span class="lt" data-i="${n++}" style="color:${col}">${ch}</span>`).join('')).join('')+'</span>';h.style.fontSize='104px';const hw=$('hw').offsetWidth;if(hw>960)h.style.fontSize=(104*960/hw)+'px';lastHead=si}
+ h.style.opacity=1;const lt=t-s.t0-.4;h.querySelectorAll('.lt').forEach(l=>{const i=+l.dataset.i;const p=pr(lt,i*.03,.4);l.style.opacity=p;l.style.transform=`translateY(${(1-eb(p))*70}px) rotate(${(1-p)*(i%2?14:-14)}deg)`})
+ h.style.textShadow=s.world==='linen'?'none':'0 6px 18px rgba(0,0,0,.25)'}
+
+// ---------- opener: rain-drop DAY + fog-clear 13 + rainbow arc ----------
+$('op').innerHTML=`<div class="world w-emerald" style="position:absolute;inset:0"></div><div id="opd" class="deco"></div>
+<svg width="1080" height="1920" style="position:absolute;inset:0">
+<g id="rb" fill="none" stroke-width="26" stroke-linecap="round">${['#E94F37','#F28C28','#F2C14E','#3DBE6B','#4EA8DE','#7B5EA7'].map((c,i)=>`<path class="arc" pathLength="1" d="M${140+i*28} 1180 A ${400-i*28} ${400-i*28} 0 0 1 ${940-i*28} 1180" stroke="${c}" opacity=".85"/>`).join('')}</g>
+<g font-family="Anton" text-anchor="middle">${['D','A','Y'].map((c,i)=>`<g class="dl" data-i="${i}"><text x="${380+i*160}" y="640" font-size="230" fill="#fff">${c}</text></g>`).join('')}
+<circle class="rip" cx="540" cy="650" r="10" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="6"/>
+<text id="o13" x="540" y="1130" font-size="480" fill="${GOLD}">13</text></g></svg>
+<div id="osub" style="position:absolute;left:0;right:0;top:1250px;text-align:center;color:#fff;font-weight:800;font-size:66px"></div>`;
+function opener(t){const op=$('op');if(t>=SC[0].t0){op.style.display='none';return}op.style.display='block';
+ $('opd').innerHTML=deco('emerald',t);
+ op.querySelectorAll('.dl').forEach(g=>{const i=+g.dataset.i;const a=.1+i*.22;const p=pr(t,a,.38);const q=pr(t,a+.38,.35);let y=-(1-p*p)*900,sx=1,sy=1;if(p<1){sy=1+.3*p;sx=1-.15*p}else{const w=Math.sin(q*Math.PI*2)*(1-q);sy=1-.22*w;sx=1+.15*w}const x=380+i*160;g.setAttribute('transform',`translate(${x} ${640+y}) scale(${sx} ${sy}) translate(${-x} -640)`);g.style.opacity=p>0?1:0});
+ const rp=op.querySelector('.rip');const rq=pr(t,.95,.7);rp.setAttribute('r',20+rq*420);rp.style.opacity=rq>0&&rq<1?1-rq:0;
+ op.querySelectorAll('.arc').forEach((a,i)=>{a.style.strokeDasharray='1';a.style.strokeDashoffset=1-eio(pr(t,.9+i*.08,.8))});
+ const n=$('o13');const f=pr(t,1.05,.8);n.style.opacity=f;n.style.filter=`blur(${(1-eo(f))*30}px)`;n.setAttribute('transform',`translate(540 1000) scale(${1.25-.25*eo(f)+.05*Math.sin(Math.PI*pr(t,1.9,.4))}) translate(-540 -1000)`);
+ const words='of knowing study visa'.split(' ');$('osub').innerHTML=words.map((w,i)=>{const p=eo(pr(t,1.7+i*.18,.35));return `<span style="display:inline-block;opacity:${p};filter:blur(${(1-p)*10}px);transform:scale(${1.3-.3*p})">${w}</span>`}).join(' ');
+ op.style.opacity=1}
+EV(.1,'whoosh');[0,1,2].forEach(i=>EV(.1+i*.22+.38,'pop'));EV(1.05,'ding');EV(1.7,'whoosh');EV(2.5,'ding2');
+
+// ---------- transitions: torn-paper clap ----------
+const TD=.55;
+const TEAR=SC.map(()=>{const pts=[];for(let x=0;x<=1080;x+=36)pts.push([x,960+(R()-.5)*70]);return pts});
+function tearPoly(pts,top){const p=pts.map(([x,y])=>`${x}px ${y}px`).join(',');return top?`polygon(0 0,1080px 0,${[...pts].reverse().map(([x,y])=>`${x}px ${y}px`).join(',')})`:`polygon(${p},1080px 1920px,0 1920px)`}
+function sceneIdx(t){let k=-1;SC.forEach((s,i)=>{if(t>=s.t0)k=i});return k}
+window.seek=function(t){
+ opener(t);
+ const si=sceneIdx(t);
+ const cur=si<0?'emerald':SC[si].world;setWorld($('wA'),cur);$('decoA').innerHTML=deco(cur,t);
+ let tr=null;for(let i=0;i<SC.length;i++){const s=SC[i];if(t>=s.t0-TD&&t<s.t0)tr={i,p:pr(t,s.t0-TD,TD)}}
+ const hT=$('hT'),hB=$('hB'),fr=$('fr');
+ if(tr){const w=SC[tr.i].world,pts=TEAR[tr.i];setWorld($('hTw'),w);setWorld($('hBw'),w);$('hTd').innerHTML=$('hBd').innerHTML=deco(w,t);
+  hT.style.clipPath=tearPoly(pts,true);hB.style.clipPath=tearPoly(pts,false);const e=ebo(tr.p);
+  hT.style.display=hB.style.display='block';hT.style.transform=`translateY(${-(1-e)*1100}px) rotate(${-(1-e)*6}deg)`;hB.style.transform=`translateY(${(1-e)*1100}px) rotate(${(1-e)*6}deg)`;
+  const z=t<OP?80:40;hT.style.zIndex=hB.style.zIndex=z;fr.style.zIndex=z+1;fr.style.display='none'}
+ else{hT.style.display=hB.style.display='none';const after=si>=0?t-SC[si].t0:9;
+  if(after<.45&&si>0){const pts=TEAR[si];const col=SC[si].world==='linen'?'rgba(255,255,255,.95)':'rgba(255,255,255,.8)';let d='M'+pts.map(([x,y])=>`${x} ${y}`).join(' L');
+   let fl='';const r2=mulberry32(si*99);for(let k=0;k<22;k++){const x=r2()*1080,y=960+(r2()-.5)*60-after*(200+r2()*500)*(r2()<.5?1:-1);fl+=`<rect x="${x}" y="${y}" width="${8+r2()*14}" height="${6+r2()*10}" fill="${col}" transform="rotate(${r2()*180+after*400} ${x} ${y})"/>`}
+   fr.innerHTML=`<path d="${d}" stroke="${col}" stroke-width="${10*(1-after/.45)}" fill="none"/>${fl}`;fr.style.opacity=1-after/.45;fr.style.display='block';fr.style.zIndex=t<OP+.1?81:41}else fr.style.display='none'}
+ SC.forEach((s,i)=>{s.el.style.display=i===si?'block':'none'});
+ if(si>=0)SC[si].upd(t,SC[si]);
+ headline(t,si);prog(t,cur);caption(t);avatar(t);
+};
+SC.forEach((s,i)=>{if(i>0)EV(s.t0-.2,'stamp')});
+window.SECT=[[0,'intro'],[3,'half'],[S2,'full'],[S3,'half'],[S4,'full'],[S5,'half'],[S6,'full'],[S7,'outro'],[DUR-.1,'end']];
+window.MFX=[[3,'impact'],[S2,'impact'],[S4,'impact'],[S6,'riser_short'],[S7,'impact'],[S7,'riser_short']];
+window.readyP=Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.fonts.ready);
+seek(0);
+</script></body></html>

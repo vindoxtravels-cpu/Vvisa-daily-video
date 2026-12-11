@@ -1,0 +1,77 @@
+{
+ "day": 9,
+ "date": "2026-11-12",
+ "country_focus": "Canada",
+ "theme": "eligibility basics / documents (permit vs offer letter)",
+ "topic": "Canada study permit basics (an offer letter is not the permit)",
+ "hook_text": "Got a Canadian offer letter? That is not your study permit yet.",
+ "script": [
+  {
+   "time": "0-3",
+   "voiceover": "",
+   "on_screen_text": "DAY 09 of knowing study visa",
+   "visual": "boarding pass with stamped 09"
+  },
+  {
+   "time": "3-7",
+   "voiceover": "Got a Canadian offer letter? That is not your study permit yet.",
+   "on_screen_text": "offer != permit",
+   "visual": "offer letter with CONGRATS stamp vs dashed STUDY PERMIT card, NOT YET"
+  },
+  {
+   "time": "7-11",
+   "voiceover": "The permit is a separate application, and the official Canadian immigration website lists exactly what you need.",
+   "on_screen_text": "separate application",
+   "visual": "offer -> application form fields fill; official-website checklist with highlight bar"
+  },
+  {
+   "time": "11-21",
+   "voiceover": "Many students celebrate the offer, then start the permit late. Others apply without checking that their school is approved. Both can slow everything down.",
+   "on_screen_text": "late / school approved? / on hold",
+   "visual": "confetti Offer card + spinning clock LATE; school cards ON THE LIST vs NOT LISTED; stalled progress bar"
+  },
+  {
+   "time": "21-24",
+   "voiceover": "So remember three steps.",
+   "on_screen_text": "3 steps",
+   "visual": "hexagon 3 with School/Funds/Apply labels"
+  },
+  {
+   "time": "24-45",
+   "voiceover": "First, check your school... Second, show your funds clearly... Third, apply online with a clear reason for your course. Biometrics may follow, so leave time.",
+   "on_screen_text": "snow-trail step bar",
+   "visual": "official list highlight bar + ticks; funds bars + matching documents MATCH; online form typewriter + cursor click SENT; biometrics fingerprint card"
+  },
+  {
+   "time": "46-48",
+   "voiceover": "Don't just get an offer. Get permit-ready.",
+   "on_screen_text": "offer to permit-ready",
+   "visual": "base camp to summit climb with flag"
+  },
+  {
+   "time": "48-55",
+   "voiceover": "Want a simple checklist? DM START to V Visa, or visit V Visa dot in.",
+   "on_screen_text": "DM START vvisa.in",
+   "visual": "Canada checklist + phone DM chat CTA"
+  }
+ ],
+ "video_generation_prompts": [],
+ "voiceover_full": "Got a Canadian offer letter? That is not your study permit yet. The permit is a separate application, and the official Canadian immigration website lists exactly what you need. Many students celebrate the offer, then start the permit late. Others apply without checking that their school is approved. Both can slow everything down. So remember three steps. First, check your school. It must be an approved institution on the official government list. Second, show your funds clearly. Tuition and living costs, with documents that match. Check the official site for current numbers. Third, apply online with a clear reason for your course. Biometrics may follow, so leave time. Don't just get an offer. Get permit-ready. Want a simple checklist? DM START to V Visa, or visit V Visa dot in.",
+ "music_mood": "upbeat 112 BPM synthesized score, ducked under voice",
+ "caption": "Day 9 of knowing study visa 🇨🇦 Got a Canadian offer letter? That is step one, not your study permit.\n\nThe permit is a separate application, and the official Canadian immigration website lists exactly what you need.\n1️⃣ School → check it is an approved institution on the official government list\n2️⃣ Funds → show tuition and living costs clearly, with documents that match (check the official site for current numbers)\n3️⃣ Apply online → give a clear reason for your course, and leave time in case biometrics follow\n\nStarting late, or applying without checking your school, slows everything down. Don't just get an offer. Get permit-ready.\n\n💬 Want a simple checklist? DM \"START\" to V-Visa or visit vvisa.in\n\nGeneral guidance only. Rules change, so confirm with official sources or talk to our counsellors.\n\n#studyabroad #studyincanada #studypermit #studyvisa #indianstudents #visatips #vvisa #mittox",
+ "hashtags": [
+  "#studyabroad",
+  "#studyincanada",
+  "#studypermit",
+  "#studyvisa",
+  "#indianstudents",
+  "#visatips",
+  "#vvisa",
+  "#mittox"
+ ],
+ "cta": "DM START to V-Visa or visit vvisa.in",
+ "alt_text": "Animated explainer: a Canadian offer letter is not a study permit; check your school is approved, show funds clearly, apply online and leave time for biometrics.",
+ "cover_text": "Day 9 of knowing study visa",
+ "confidence_check": "Evergreen principle only: an offer is separate from the study permit application, the school must be an approved institution, funds and documents must be clear and matching, biometrics may follow. No fees, amounts, quotas or dates; points to official sources for current numbers.",
+ "first_comment": "Which step feels trickiest: the school check, the funds, or the online application? Comment below and we will cover it. DM \"START\" or visit vvisa.in"
+}

@@ -1,0 +1,429 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1C1F2B}
+body{font-family:'Inter','DejaVu Sans',sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+.world{position:absolute;inset:0;overflow:hidden}
+.w-sky{background:linear-gradient(170deg,#F4FAFF 0%,#E6F3FD 50%,#D3E9FA 100%)}
+.w-night{background:radial-gradient(ellipse at 50% 40%,#2C3244 0%,#222737 55%,#171A25 100%)}
+.w-cob{background:linear-gradient(160deg,#4A72FF 0%,#2F5BFF 50%,#1E3FD0 100%)}
+.deco{position:absolute;inset:0}
+#nw{position:absolute;inset:0;display:none;z-index:40}
+#edge{position:absolute;inset:0;display:none;z-index:41}
+#logo{position:absolute;left:36px;top:46px;z-index:90;background:#fff;border-radius:26px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#logo img{height:64px;display:block}
+#head{position:absolute;left:0;right:0;top:205px;z-index:30;text-align:center;font-family:'Bitter';font-weight:900;font-size:96px;line-height:1.05}
+#head .hl{display:inline-block;white-space:pre}
+#scenes{position:absolute;inset:0;z-index:20}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.card{position:absolute;background:#fff;border-radius:26px;box-shadow:0 18px 40px rgba(10,20,60,.25)}
+.fb{font-family:'Bitter';font-weight:900}
+.lbl{font-weight:800;letter-spacing:3px;font-size:24px}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;font-family:'Inter';font-weight:900;border-radius:22px;padding:14px 26px;box-shadow:0 10px 22px rgba(0,0,0,.25);white-space:nowrap}
+.stampx{position:absolute;font-family:'Bitter';font-weight:900;border:8px solid;border-radius:18px;padding:6px 22px;letter-spacing:2px;white-space:nowrap}
+.row{display:flex;align-items:center;gap:16px;font-weight:800;font-size:32px;color:#16203A;margin-top:16px}
+#cap{position:absolute;left:40px;right:40px;top:1300px;height:230px;z-index:50;display:flex;align-items:center;justify-content:center}
+#capbox{background:#fff;border-radius:24px;padding:34px 34px 24px;box-shadow:0 14px 34px rgba(10,20,60,.35);text-align:center;font-weight:800;font-size:56px;line-height:1.28;color:#16203A;max-width:1000px;position:relative;border-top:10px solid #2F5BFF}
+#capbox .rings{position:absolute;left:0;right:0;top:-26px;display:flex;justify-content:space-around;padding:0 40px}
+#capbox .rings i{display:block;width:16px;height:34px;border-radius:8px;background:#C9D3E8;border:4px solid #16203A}
+#capbox .ln{display:block;white-space:nowrap}
+.w{position:relative;display:inline-block;white-space:pre}
+.hg{position:relative;display:inline-block;white-space:pre}
+.w.hero{color:#2F5BFF}
+.hg svg{position:absolute;pointer-events:none;overflow:visible}
+#capbox .tag{position:absolute;right:30px;top:-50px;background:#FFB800;color:#16203A;font-size:26px;padding:6px 18px;border-radius:12px;font-family:'Bitter';font-weight:900;letter-spacing:2px}
+#av{position:absolute;right:16px;bottom:34px;width:380px;height:380px;z-index:55;perspective:900px}
+#av img{position:absolute;top:10px;left:50%;max-width:360px;max-height:360px;transform-origin:50% 0;filter:drop-shadow(0 12px 18px rgba(0,0,0,.3))}
+#prog{position:absolute;left:28px;top:1590px;width:640px;height:200px;z-index:45}
+#op{position:absolute;inset:0;z-index:70}
+</style></head><body><div id="stage">
+<div class="world w-sky" id="wA"><div class="deco" id="decoA"></div></div>
+<div id="nw"><div class="world" id="nww"><div class="deco" id="nwd"></div></div></div>
+<svg id="edge" width="1080" height="1920"></svg>
+<div id="scenes"></div>
+<div id="head"></div>
+<svg id="prog" viewBox="0 0 640 200"></svg>
+<div id="cap"><div id="capbox"></div></div>
+<div id="av"></div>
+<div id="logo"><img src="logo.png"></div>
+<div id="op"></div>
+</div>
+<script src="words.js"></script>
+<script>
+const OP=3.0;
+const $=id=>document.getElementById(id);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry32(1717);
+const hsh=(a,b)=>{let x=Math.imul(a*374761393+b*668265263,1274126177);x^=x>>>13;return (x>>>0)/4294967296};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const pr=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const CHs=window.CH; const C=i=>CHs[i].ks+OP; const W=(i,k)=>CHs[i].wt[Math.min(k,CHs[i].wt.length-1)]+OP; const KE=i=>CHs[i].ke+OP;
+const VEND=KE(CHs.length-1); const DUR=Math.ceil((VEND+1.6)*30)/30; window.DUR=DUR;
+const EVT=[];const EV=(t,k)=>EVT.push([+t.toFixed(3),k]);window.EVT=EVT;
+const INK='#16203A',COB='#2F5BFF',SUN='#FFB800',PINK='#FF5C8A',LEAF='#22B573',WH='#FFFFFF',SKY='#E6F3FD',GRY='#8A93AD',RED='#E5384F';
+// ---------- worlds + deco ----------
+const WC={sky:'w-sky',night:'w-night',cob:'w-cob'};
+const PAGES=[...Array(9)].map(()=>({x:R()*1080,y:R()*1920,s:.6+R()*.7,v:12+R()*20,rot:R()*360,sp:(R()-.5)*20}));
+const STARS=[...Array(80)].map(()=>({x:R()*1080,y:R()*1920,r:1+R()*2.4,ph:R()*6,f:.6+R()*1.6}));
+const CONF=[...Array(26)].map(()=>({x:R()*1080,y:R()*1920,s:10+R()*14,v:40+R()*60,ph:R()*6,c:[SUN,PINK,'#fff',LEAF][Math.floor(R()*4)]}));
+const MON='JFMAMJJASOND';
+function pageIcon(x,y,s,rot,col){return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(2)})" fill="none" stroke="${col}" stroke-width="5"><rect x="-50" y="-56" width="100" height="112" rx="12"/><line x1="-50" y1="-26" x2="50" y2="-26"/><line x1="-24" y1="-70" x2="-24" y2="-44"/><line x1="24" y1="-70" x2="24" y2="-44"/><circle cx="-18" cy="6" r="4"/><circle cx="0" cy="6" r="4"/><circle cx="18" cy="6" r="4"/><circle cx="-18" cy="28" r="4"/></g>`}
+function deco(w,t){let s='<svg width="1080" height="1920" style="position:absolute;inset:0">';
+ if(w==='sky'){
+  s+=`<g stroke="rgba(47,91,255,.07)" stroke-width="2">${[...Array(28)].map((_,i)=>`<line x1="${i*40}" y1="0" x2="${i*40}" y2="1920"/>`).join('')}${[...Array(49)].map((_,i)=>`<line x1="0" y1="${i*40}" x2="1080" y2="${i*40}"/>`).join('')}</g>`;
+  s+=`<g stroke="rgba(47,91,255,.12)" stroke-width="3">${[...Array(6)].map((_,i)=>`<line x1="${i*200}" y1="0" x2="${i*200}" y2="1920"/>`).join('')}${[...Array(10)].map((_,i)=>`<line x1="0" y1="${i*200}" x2="1080" y2="${i*200}"/>`).join('')}</g>`;
+  const ro=t*8;s+=`<g transform="translate(1080 1500) rotate(${ro.toFixed(1)})"><circle r="420" fill="none" stroke="rgba(255,184,0,.25)" stroke-width="16" stroke-dasharray="70 40"/>${[...Array(12)].map((_,i)=>`<text transform="rotate(${i*30}) translate(0 -470)" text-anchor="middle" font-family="Bitter" font-weight="900" font-size="44" fill="rgba(47,91,255,.13)">${MON[i]}</text>`).join('')}</g>`;
+  for(const p of PAGES){const y=((p.y-t*p.v)%2050+2050)%2050-60;s+=pageIcon(p.x,y,p.s,p.rot+t*p.sp,'rgba(47,91,255,.13)')}
+ }else if(w==='night'){
+  s+=`<g fill="#fff">${STARS.map(d=>`<circle cx="${d.x}" cy="${d.y}" r="${d.r}" opacity="${(.12+.4*(.5+.5*Math.sin(t*d.f+d.ph))).toFixed(3)}"/>`).join('')}</g>`;
+  const ro=t*6;s+=`<g transform="translate(540 960) rotate(${ro.toFixed(1)})"><circle r="640" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="90"/><circle r="700" fill="none" stroke="rgba(255,184,0,.14)" stroke-width="4" stroke-dasharray="6 18"/>${[...Array(12)].map((_,i)=>`<g transform="rotate(${i*30})"><line x1="0" y1="-595" x2="0" y2="-685" stroke="rgba(255,255,255,.12)" stroke-width="4"/><text transform="rotate(15) translate(0 -625)" text-anchor="middle" font-family="Bitter" font-weight="900" font-size="46" fill="rgba(255,255,255,.12)">${MON[i]}</text></g>`).join('')}</g>`;
+  const a=t*.35;s+=`<circle cx="${(540+700*Math.cos(a)).toFixed(1)}" cy="${(960+700*Math.sin(a)).toFixed(1)}" r="22" fill="${SUN}" opacity=".55"/>`;
+ }else{
+  s+=`<g opacity=".1" stroke="#fff" stroke-width="40">${[...Array(16)].map((_,i)=>`<line x1="${-900+i*180+(t*40)%180}" y1="0" x2="${i*180+(t*40)%180}" y2="1920"/>`).join('')}</g>`;
+  s+=`<g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14">${[0,1,2,3].map(i=>`<circle cx="540" cy="760" r="${(300+i*180+(t*60)%180).toFixed(1)}"/>`).join('')}</g>`;
+  for(const c of CONF){const y=((c.y+t*c.v)%2000+2000)%2000-40;s+=`<rect x="${(c.x+Math.sin(t+c.ph)*20).toFixed(1)}" y="${y.toFixed(1)}" width="${c.s}" height="${(c.s*.6).toFixed(1)}" fill="${c.c}" opacity=".7" transform="rotate(${(t*120+c.ph*60).toFixed(1)} ${c.x} ${y.toFixed(1)})"/>`}
+ }
+ return s+'</svg>'}
+function setWorld(el,w){el.className='world '+WC[w]}
+// ---------- motion helpers (day 17 set) ----------
+// SPIRAL-IN: orbits in on a shrinking spiral, spinning and growing into place
+function spiral(el,t,a,d=.85,dir=1){const p=pr(t,a,d);const e=eo(p);const ang=(1-e)*Math.PI*2*dir;const r=(1-e)*320;el.style.opacity=cl(p*3);el.style.transform=`translate(${(r*Math.cos(ang)).toFixed(1)}px,${(r*Math.sin(ang)).toFixed(1)}px) rotate(${((1-e)*-200*dir).toFixed(1)}deg) scale(${(.25+.75*e).toFixed(3)})`}
+// ZIP-LINE: rides in fast along a diagonal from a corner with speed-skew, small landing bounce
+function zip(el,t,a,dir=1,d=.55){const p=pr(t,a,d);const e=eb(p);const x=(1-e)*-900*dir,y=(1-e)*-520;const q=pr(t,a+d,.4);const bo=p>=1?-12*Math.exp(-6*q)*Math.sin(16*q):0;el.style.opacity=p>0?1:0;el.style.transform=`translate(${x.toFixed(1)}px,${(y+bo).toFixed(1)}px) skewX(${(p<1?(1-p)*-22*dir:0).toFixed(1)}deg)`;el.style.filter=p<.8&&p>0?`blur(${((1-p)*6).toFixed(1)}px)`:'none'}
+// MAGNET-SNAP: drifts slowly toward its spot, then snaps the rest of the way with a flash ring
+function snap(el,t,a,dx=0,dy=260,d=.7){const p=pr(t,a,d);let k=p<.65?.25*(p/.65):.25+.75*eo((p-.65)/.35);el.style.opacity=cl(p*3);const q=pr(t,a+d,.45);el.style.transform=`translate(${((1-k)*dx).toFixed(1)}px,${((1-k)*dy).toFixed(1)}px) scale(${(1+.06*Math.exp(-6*q)*Math.sin(18*q)*(p>=1?1:0)).toFixed(3)})`;el.style.boxShadow=p>=1&&q<1?`0 0 0 ${(q*40).toFixed(1)}px rgba(255,184,0,${(.6*(1-q)).toFixed(2)}),0 18px 40px rgba(10,20,60,.25)`:''}
+// INK-PRESS stamp
+function press(el,t,a,rot=-8){const p=pr(t,a,.25);el.style.opacity=p>0?cl(p*3):0;el.style.transform=`rotate(${rot}deg) scale(${(1+1.2*(1-eo(p))).toFixed(3)})`}
+// FADE-UP small
+function fup(el,t,a,d=.4,dy=40){const p=pr(t,a,d);el.style.opacity=p;el.style.transform=`translateY(${((1-eo(p))*dy).toFixed(1)}px)`}
+function strokeIt(el,t,a,d){el.style.strokeDasharray='1';el.style.strokeDashoffset=(1-eo(pr(t,a,d))).toFixed(3)}
+const TICK=(c=LEAF,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${c}"/><path d="M17 33 L28 44 L48 22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const CROSS=(s=50)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${RED}"/><path d="M20 20 L44 44 M44 20 L20 44" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`;
+const GLOBE=(c=COB,s=90)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="${c}" stroke-width="5"/><path d="M4 32 H60 M32 4 C14 20 14 44 32 60 M32 4 C50 20 50 44 32 60" fill="none" stroke="${c}" stroke-width="4"/></svg>`;
+const BOOK=(c=COB,s=90)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><path d="M6 12 Q20 6 32 14 Q44 6 58 12 V54 Q44 48 32 56 Q20 48 6 54Z" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M32 14 V56" stroke="${c}" stroke-width="5"/></svg>`;
+const UNI=(c=COB,s=90)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><path d="M4 24 L32 8 L60 24Z" fill="${c}"/>${[0,1,2,3].map(i=>`<rect x="${11+i*12}" y="28" width="6" height="22" fill="${c}"/>`).join('')}<rect x="6" y="52" width="52" height="7" rx="2" fill="${c}"/></svg>`;
+const CAL=(c=COB,n='',s=90)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="48" rx="7" fill="#fff" stroke="${c}" stroke-width="5"/><rect x="6" y="10" width="52" height="14" rx="5" fill="${c}"/><line x1="20" y1="4" x2="20" y2="16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><line x1="44" y1="4" x2="44" y2="16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><text x="32" y="50" text-anchor="middle" font-family="Bitter" font-weight="900" font-size="22" fill="${INK}">${n}</text></svg>`;
+// ---------- scenes ----------
+const SC=[];
+function scene(t0,world,head,html,upd){const d=document.createElement('div');d.className='scene';d.innerHTML=html;$('scenes').appendChild(d);SC.push({t0,world,head,el:d,upd,q:s=>d.querySelector(s),qa:s=>d.querySelectorAll(s)})}
+// S1 hook (sky): 12-month wall calendar
+const S1=C(0)-.05;
+scene(S1,'sky',[['Your ',INK],['12-month',COB],[' plan',INK]],`
+<div class="card" id="wall" style="left:90px;top:380px;width:900px;height:820px;overflow:hidden">
+ <div style="height:130px;background:${COB};color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 40px" class="fb"><span style="font-size:50px">STUDY ABROAD</span><span style="font-size:34px;background:${SUN};color:${INK};padding:6px 18px;border-radius:12px">NEXT YEAR</span></div>
+ <div style="position:absolute;left:0;right:0;top:-18px;display:flex;justify-content:space-around;padding:0 120px">${[0,1,2,3].map(()=>`<i style="display:block;width:22px;height:48px;border-radius:11px;background:#C9D3E8;border:5px solid ${INK}"></i>`).join('')}</div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:30px 36px">
+ ${[12,11,10,9,8,7,6,5,4,3,2,1].map((n,i)=>`<div class="tile" style="height:190px;border-radius:20px;background:${SKY};border:4px solid #C9D9F2;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="fb" style="font-size:78px;color:${INK};line-height:1">${n}</div><div style="font-weight:800;font-size:20px;letter-spacing:2px;color:${GRY}">MONTHS TO GO</div></div>`).join('')}
+ </div>
+</div>
+<div class="chip" id="nos" style="left:560px;top:1150px;background:${LEAF};color:#fff;font-size:40px">${TICK('#168a55',54)} NO SURPRISES</div>
+<div class="abs fb" id="intake" style="left:760px;top:330px;background:${PINK};color:#fff;font-size:34px;padding:10px 22px;border-radius:14px;transform-origin:50% 100%">INTAKE ✈</div>`,(t,s)=>{
+ spiral(s.q('#wall'),t,S1+.05,.9);
+ s.qa('.tile').forEach((e,i)=>{const p=pr(t,W(1,3)-.2+i*.12,.3);const on=p>0;e.style.transform=`scale(${(on?1+.18*Math.sin(Math.PI*p):1).toFixed(3)})`;e.style.background=on?[COB,COB,COB,'#5B7DFF','#5B7DFF','#5B7DFF','#8AA2FF','#8AA2FF','#8AA2FF',SUN,SUN,PINK][i]:SKY;e.style.borderColor=on?'transparent':'#C9D9F2';e.querySelectorAll('div').forEach(d=>d.style.color=on?'#fff':'')});
+ press(s.q('#intake'),t,W(0,4)-.1,6);
+ snap(s.q('#nos'),t,W(1,6)-.5,0,240,.7);
+});
+EV(S1+.05,'whoosh');EV(W(0,4)-.1,'stamp');for(let i=0;i<12;i++)EV(W(1,3)-.2+i*.12,'tick');EV(W(1,6)+.2,'ding');
+
+// S2 12-10 research (night)
+const S2=C(2)-.3;
+scene(S2,'night',[['12–10: ','#fff'],['Research',SUN]],`
+${[['COUNTRY',GLOBE(COB,96)],['COURSE',BOOK(COB,96)],['UNIVERSITY',UNI(COB,96)]].map(([l,ic],i)=>`<div class="card rc" style="left:${60+i*330}px;top:400px;width:300px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">${ic}<div class="fb" style="font-size:${l.length>8?34:42}px;color:${INK}">${l}</div><div class="rt" style="position:absolute;right:-14px;top:-14px">${TICK(LEAF,60)}</div></div>`).join('')}
+<svg id="mag" class="abs" style="left:0;top:0" width="200" height="200" viewBox="0 0 200 200"><circle cx="80" cy="80" r="56" fill="rgba(255,255,255,.25)" stroke="${SUN}" stroke-width="16"/><line x1="122" y1="122" x2="182" y2="182" stroke="${SUN}" stroke-width="24" stroke-linecap="round"/></svg>
+<div class="card" id="req" style="left:60px;top:760px;width:520px;height:420px;padding:34px;border-top:16px solid ${COB}">
+ <div class="lbl" style="color:${GRY}">ENTRY REQUIREMENTS</div>
+ ${['Academic marks','English level','Documents'].map(x=>`<div class="row rq">${TICK(LEAF,48)} ${x}</div>`).join('')}
+</div>
+<div class="card" id="cost" style="left:620px;top:760px;width:400px;height:420px;padding:34px;border-top:16px solid ${SUN};text-align:center">
+ <div class="lbl" style="color:${GRY}">TOTAL COST</div>
+ <div class="fb" style="font-size:40px;color:${INK};margin-top:26px">Fees</div><div class="fb" style="font-size:40px;color:${COB}">+ Living</div><div class="fb" style="font-size:40px;color:${PINK}">+ Travel</div>
+ <div id="tot" class="fb" style="margin-top:18px;font-size:58px;color:#fff;background:${INK};border-radius:16px;padding:6px 0">= ? ? ?</div>
+</div>`,(t,s)=>{
+ s.qa('.rc').forEach((e,i)=>zip(e,t,W(2,5)-.25+i*.35,1,.55));
+ const mp=pr(t,W(2,6)-.2,1.6);const mx=110+mp*660,my=480+Math.sin(mp*Math.PI*3)*40;const m=s.q('#mag');m.style.opacity=cl(mp*5)*(1-pr(t,C(3),.3));m.style.transform=`translate(${mx.toFixed(1)}px,${my.toFixed(1)}px) rotate(${(-10+mp*20).toFixed(1)}deg)`;
+ s.qa('.rt').forEach((e,i)=>{const p=pr(t,W(2,6)+i*.5,.3);e.style.opacity=p;e.style.transform=`scale(${(p>0?eb(p):0).toFixed(3)})`});
+ snap(s.q('#req'),t,W(3,1)-.4,-200,0,.6);
+ s.qa('.rq').forEach((e,i)=>fup(e,t,W(3,2)+i*.2,.3,20));
+ snap(s.q('#cost'),t,W(3,5)-.5,200,0,.6);
+ const tt=s.q('#tot');tt.textContent=t>W(3,6)+.2?'= YOUR BUDGET':'= ? ? ?';tt.style.fontSize=t>W(3,6)+.2?'40px':'58px';
+});
+EV(S2,'whoosh');[0,1,2].forEach(i=>EV(W(2,5)-.25+i*.35,'whoosh'));[0,1,2].forEach(i=>EV(W(2,6)+i*.5,'pop'));EV(W(3,1)-.1,'card');EV(W(3,5)-.2,'card');EV(W(3,6)+.2,'ding');
+
+// S3 10-8 test + docs (sky)
+const S3=C(4)-.3;
+scene(S3,'sky',[['10–8: ',INK],['Test + docs',COB]],`
+<div class="card" id="tkt" style="left:60px;top:400px;width:560px;height:250px;overflow:hidden;display:flex">
+ <div style="width:150px;background:${COB};display:flex;align-items:center;justify-content:center">${CAL(SUN,'✓',100)}</div>
+ <div style="padding:28px"><div class="lbl" style="color:${GRY}">BOOKED</div><div class="fb" style="font-size:52px;color:${INK};line-height:1.1">ENGLISH<br>TEST</div></div>
+ <div id="ifn" class="abs fb" style="right:20px;bottom:20px;background:${SUN};color:${INK};font-size:26px;padding:6px 14px;border-radius:10px">IF NEEDED</div>
+</div>
+<div class="card" id="sop" style="left:660px;top:390px;width:360px;height:470px;padding:30px">
+ <div class="fb" style="font-size:44px;color:${COB}">SOP</div>
+ <svg width="300" height="330" viewBox="0 0 300 330">${[0,1,2,3,4,5,6,7].map(i=>`<path class="sl" pathLength="1" d="M0 ${30+i*40} H${[290,260,280,230,290,250,270,170][i]}" stroke="${INK}" stroke-width="10" stroke-linecap="round" opacity=".35"/>`).join('')}</svg>
+ <svg id="pen" class="abs" style="left:0;top:0" width="60" height="60" viewBox="0 0 60 60"><path d="M10 50 L18 30 L44 4 L56 16 L30 42Z" fill="${SUN}" stroke="${INK}" stroke-width="4"/><path d="M10 50 L18 30 L30 42Z" fill="${INK}"/></svg>
+</div>
+<div class="card" id="refs" style="left:60px;top:700px;width:560px;height:220px;padding:26px 30px">
+ <div class="lbl" style="color:${GRY}">REFERENCES</div>
+ <div style="display:flex;gap:30px;margin-top:16px">${[0,1].map(i=>`<svg class="env" width="200" height="120" viewBox="0 0 200 120"><rect x="4" y="4" width="192" height="112" rx="12" fill="${i?'#FFE9F0':'#E4EBFF'}" stroke="${INK}" stroke-width="5"/><path d="M4 8 L100 70 L196 8" fill="none" stroke="${INK}" stroke-width="5"/><circle cx="100" cy="70" r="14" fill="${PINK}"/></svg>`).join('')}</div>
+</div>
+<div class="card" id="fold" style="left:240px;top:960px;width:600px;height:280px;background:${SUN};border-radius:20px 20px 26px 26px;padding:30px 36px">
+ <div style="position:absolute;left:0;top:-40px;width:220px;height:50px;background:${SUN};border-radius:18px 18px 0 0"></div>
+ <div class="fb" style="font-size:52px;color:${INK}">DOCUMENTS</div>
+ <div style="display:flex;gap:14px;margin-top:20px">${['Marks','Passport','CV','Certificates'].map(x=>`<div class="dc" style="background:#fff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:24px;color:${INK}">${x}</div>`).join('')}</div>
+</div>`,(t,s)=>{
+ spiral(s.q('#tkt'),t,W(4,4)-.45,.8,1);
+ press(s.q('#ifn'),t,W(4,8),-6);
+ spiral(s.q('#sop'),t,W(4,13)-.6,.8,-1);
+ s.qa('.sl').forEach((e,i)=>strokeIt(e,t,W(4,15)-.2+i*.12,.25));
+ const pi=Math.min(7,Math.floor(cl((t-(W(4,15)-.2))/.12,0,8)));const pp=cl((t-(W(4,15)-.2)-pi*.12)/.25);const pen=s.q('#pen');pen.style.opacity=t>W(4,15)-.3&&t<W(4,15)+1.4?1:0;pen.style.transform=`translate(${(30+pp*[290,260,280,230,290,250,270,170][pi]).toFixed(1)}px,${(105+pi*40-50).toFixed(1)}px)`;
+ zip(s.q('#refs'),t,W(4,16)-.35,1,.5);
+ s.qa('.env').forEach((e,i)=>{const p=pr(t,W(4,16)+i*.2,.35);e.style.transform=`translateY(${((1-eb(p))*60).toFixed(1)}px)`;e.style.opacity=p});
+ snap(s.q('#fold'),t,W(4,18)-.6,0,300,.7);
+ s.qa('.dc').forEach((e,i)=>fup(e,t,W(4,18)+.15+i*.12,.3,30));
+});
+EV(S3,'whoosh');EV(W(4,4)-.4,'whoosh');EV(W(4,8),'stamp');EV(W(4,13)-.6,'whoosh');EV(W(4,15)-.2,'type');EV(W(4,16)-.3,'whoosh');EV(W(4,18)-.1,'card');[0,1,2,3].forEach(i=>EV(W(4,18)+.15+i*.12,'tick'));
+
+// S4 8-6 apply (night)
+const S4=C(5)-.3;
+scene(S4,'night',[['8–6: ','#fff'],['Apply',SUN]],`
+${[0,1,2].map(i=>`<div class="card frm" style="left:${80+i*40}px;top:${410+i*26}px;width:420px;height:300px;padding:28px;transform-origin:50% 50%">
+ <div style="display:flex;align-items:center;gap:14px">${UNI(COB,56)}<span class="fb" style="font-size:34px;color:${INK}">UNI ${'ABC'[i]}</span></div>
+ ${[0,1,2].map(k=>`<div style="height:18px;border-radius:9px;background:#E4EBFF;margin-top:22px;width:${[90,70,80][k]}%"></div>`).join('')}</div>`).join('')}
+<div class="stampx" id="sent" style="left:150px;top:620px;color:${LEAF};border-color:${LEAF};font-size:54px;background:rgba(255,255,255,.9)">SUBMITTED</div>
+<div class="card" id="dl" style="left:640px;top:400px;width:380px;height:400px;overflow:hidden;text-align:center">
+ <div class="fb" style="height:90px;background:${PINK};color:#fff;font-size:40px;line-height:90px">DEADLINE</div>
+ <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:22px">${[...Array(15)].map((_,i)=>`<div style="height:62px;border-radius:10px;background:${i===11?'#FFE9F0':SKY};font-weight:800;font-size:24px;color:${INK};line-height:62px">${i+10}</div>`).join('')}</div>
+ <svg class="abs" style="left:0;top:0" width="380" height="400"><ellipse id="dring" pathLength="1" cx="${22+1.5*68+34}" cy="${90+22+2*72+31}" rx="50" ry="42" fill="none" stroke="${PINK}" stroke-width="8" transform="rotate(-8 ${22+1.5*68+34} ${90+22+2*72+31})"/></svg>
+</div>
+<div class="card" id="sch" style="left:120px;top:870px;width:840px;height:330px;padding:34px 40px;border-left:18px solid ${SUN}">
+ <div class="lbl" style="color:${GRY}">AT THE SAME TIME</div>
+ <div class="fb" style="font-size:66px;color:${INK};margin-top:6px">SCHOLARSHIPS</div>
+ <div style="display:flex;gap:16px;margin-top:22px">${['University','Government','Private'].map(x=>`<div class="sp" style="background:#E4EBFF;border-radius:14px;padding:10px 18px;font-weight:800;font-size:28px;color:${COB}">${x}</div>`).join('')}</div>
+ <svg id="alarm" class="abs" style="right:40px;top:40px" width="150" height="150" viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="#fff" stroke="${PINK}" stroke-width="6"/><path d="M32 24 V36 L40 42" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="12" cy="12" r="7" fill="${PINK}"/><circle cx="52" cy="12" r="7" fill="${PINK}"/></svg>
+ <div class="stampx" id="early" style="right:24px;bottom:22px;color:${PINK};border-color:${PINK};font-size:38px">CLOSE EARLY</div>
+</div>`,(t,s)=>{
+ s.qa('.frm').forEach((e,i)=>zip(e,t,W(5,4)-.3+i*.22,-1,.5));
+ press(s.q('#sent'),t,W(5,6)+.1,-10);
+ spiral(s.q('#dl'),t,W(5,7)-.5,.7,1);strokeIt(s.q('#dring'),t,W(5,9)-.1,.5);
+ snap(s.q('#sch'),t,C(6)-.3,0,300,.7);
+ s.qa('.sp').forEach((e,i)=>fup(e,t,W(6,3)+i*.15,.3,30));
+ const al=s.q('#alarm');const ap=pr(t,W(6,8),.3);al.style.opacity=ap;al.style.transform=`rotate(${(t>W(6,8)&&t<W(6,8)+1.2?8*Math.sin(t*50):0).toFixed(1)}deg)`;
+ press(s.q('#early'),t,W(6,9),-6);
+});
+EV(S4,'whoosh');[0,1,2].forEach(i=>EV(W(5,4)-.3+i*.22,'card'));EV(W(5,6)+.1,'stamp');EV(W(5,7)-.5,'whoosh');EV(W(5,9),'pop');EV(C(6)-.1,'card');EV(W(6,8),'buzz');EV(W(6,9),'stamp');
+
+// S5 6-4 offer + funds (sky)
+const S5=C(7)-.3;
+scene(S5,'sky',[['6–4: ',INK],['Offer + funds',COB]],`
+<div class="card" id="off" style="left:70px;top:400px;width:460px;height:520px;padding:34px;border-top:16px solid ${COB}">
+ <div style="display:flex;align-items:center;gap:14px">${UNI(COB,60)}<div class="fb" style="font-size:40px;color:${INK}">OFFER LETTER</div></div>
+ ${[0,1,2,3,4].map(k=>`<div style="height:16px;border-radius:8px;background:#E4EBFF;margin-top:24px;width:${[95,80,88,70,60][k]}%"></div>`).join('')}
+ <div class="stampx" id="acc" style="left:60px;bottom:50px;color:${LEAF};border-color:${LEAF};font-size:50px">ACCEPTED</div>
+</div>
+<div class="card" id="dep" style="left:570px;top:400px;width:440px;height:240px;padding:28px;background:#FFFBEA;border:4px dashed ${SUN}">
+ <div class="lbl" style="color:${GRY}">RECEIPT</div><div class="fb" style="font-size:50px;color:${INK}">DEPOSIT</div>
+ <div id="paid" class="chip" style="right:24px;bottom:20px;background:${LEAF};color:#fff;font-size:30px;padding:8px 18px">PAID ✓</div>
+</div>
+<div id="stack" class="abs" style="left:570px;top:680px;width:440px;height:420px">
+ ${[['BANK STATEMENT',COB],['LOAN SANCTION LETTER',PINK],['SPONSOR PROOF',SUN]].map(([l,c],i)=>`<div class="card fd" style="left:${i*14}px;top:${i*96}px;width:420px;height:180px;padding:24px;border-left:16px solid ${c}"><div class="fb" style="font-size:${l.length>15?30:34}px;color:${INK}">${l}</div><div style="height:14px;border-radius:7px;background:#E4EBFF;margin-top:18px;width:80%"></div><div style="height:14px;border-radius:7px;background:#E4EBFF;margin-top:14px;width:60%"></div></div>`).join('')}
+</div>
+<div class="chip" id="rdy" style="left:150px;top:1000px;background:${COB};color:#fff;font-size:44px">${TICK(LEAF,56)} FUNDS READY</div>`,(t,s)=>{
+ spiral(s.q('#off'),t,W(7,4)-.5,.8,-1);press(s.q('#acc'),t,W(7,6)-.05,-9);
+ zip(s.q('#dep'),t,W(7,7)-.35,-1,.5);snap(s.q('#paid'),t,W(7,9),0,80,.4);
+ s.qa('.fd').forEach((e,i)=>zip(e,t,W(7,12)-.35+i*.25,1,.5));
+ snap(s.q('#rdy'),t,W(7,16)-.45,0,260,.6);
+});
+EV(S5,'whoosh');EV(W(7,4)-.5,'whoosh');EV(W(7,6)-.05,'stamp');EV(W(7,7)-.3,'card');EV(W(7,9)+.3,'coin');[0,1,2].forEach(i=>EV(W(7,12)-.35+i*.25,'card'));EV(W(7,16)+.1,'ding');
+
+// S6 4-2 visa (night)
+const S6=C(8)-.3;
+scene(S6,'night',[['4–2: ','#fff'],['Visa',SUN]],`
+<div class="card" id="pp" style="left:80px;top:400px;width:330px;height:440px;background:#1F3A9E;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#F5D36A">
+ ${GLOBE('#F5D36A',130)}<div class="fb" style="font-size:44px;letter-spacing:4px">PASSPORT</div></div>
+<div class="card" id="vf" style="left:450px;top:400px;width:560px;height:440px;padding:34px;border-top:16px solid ${SUN}">
+ <div class="fb" style="font-size:44px;color:${INK}">VISA APPLICATION</div>
+ ${['Offer / admission','Funds proof','English / tests'].map(x=>`<div class="row vr">${TICK(LEAF,44)} ${x}</div>`).join('')}
+ <div class="lbl" style="color:${GRY};margin-top:26px">APPLICATION WINDOW</div>
+ <div style="position:relative;height:34px;border-radius:17px;background:#E4EBFF;margin-top:12px;overflow:hidden"><div id="win" style="position:absolute;left:0;top:0;bottom:0;width:0;background:${LEAF}"></div></div>
+ <div id="open" class="fb" style="font-size:30px;color:${LEAF};margin-top:10px">OPEN → APPLY</div>
+</div>
+<div class="card" id="hg" style="left:80px;top:890px;width:920px;height:320px;display:flex;align-items:center;gap:34px;padding:0 40px">
+ <svg id="hgl" width="170" height="250" viewBox="0 0 64 96"><path d="M8 4 H56 M8 92 H56" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M12 6 C12 34 30 40 32 48 C34 56 52 62 52 90 H12 C12 62 30 56 32 48 C34 40 52 34 52 6Z" fill="#E4EBFF" stroke="${INK}" stroke-width="4"/><path id="sandT" d="M18 14 H46 L32 44Z" fill="${SUN}"/><path id="sandB" d="M14 88 H50 L32 70Z" fill="${SUN}"/></svg>
+ <div><div class="fb" style="font-size:56px;color:${INK};line-height:1.1">PROCESSING<br>TIMES VARY</div><div style="font-weight:800;font-size:28px;color:${GRY};margin-top:8px">by country &amp; season</div></div>
+ <div class="stampx" id="dw" style="right:34px;top:30px;color:${PINK};border-color:${PINK};font-size:40px;background:#fff">DON’T WAIT</div>
+</div>`,(t,s)=>{
+ zip(s.q('#pp'),t,W(8,4)-.4,1,.5);spiral(s.q('#vf'),t,W(8,6)-.4,.7,1);
+ s.qa('.vr').forEach((e,i)=>fup(e,t,W(8,7)+i*.15,.3,20));
+ const wp=eo(pr(t,W(8,9),1.1));s.q('#win').style.width=(wp*100).toFixed(1)+'%';s.q('#open').style.opacity=pr(t,W(8,12),.3);
+ snap(s.q('#hg'),t,C(9)-.4,0,300,.6);
+ const hp=pr(t,C(9),3.2);const hgl=s.q('#hgl');hgl.style.transform=`rotate(${(t<C(9)+.05?0:0)}deg)`;s.q('#sandT').setAttribute('transform',`translate(32 44) scale(${(1-hp*.85).toFixed(3)}) translate(-32 -44)`);s.q('#sandB').setAttribute('transform',`translate(32 88) scale(${(.2+hp*.8).toFixed(3)}) translate(-32 -88)`);
+ press(s.q('#dw'),t,W(9,9)-.05,8);
+});
+EV(S6,'whoosh');EV(W(8,4)-.4,'whoosh');EV(W(8,6)-.4,'whoosh');[0,1,2].forEach(i=>EV(W(8,7)+i*.15,'tick'));EV(W(8,12),'ding');EV(C(9)-.2,'card');EV(W(9,9)-.05,'stamp');
+
+// S7 final month (sky)
+const S7=C(10)-.3;
+scene(S7,'sky',[['Final month: ',INK],['Go!',COB]],`
+<div class="card" id="bp" style="left:60px;top:400px;width:600px;height:240px;overflow:hidden;display:flex">
+ <div style="flex:1;padding:28px 30px"><div class="lbl" style="color:${GRY}">BOARDING PASS</div><div class="fb" style="font-size:52px;color:${INK};margin-top:10px">HOME → CAMPUS</div><div style="font-weight:800;font-size:26px;color:${COB};margin-top:10px">FLIGHT BOOKED ✓</div></div>
+ <div style="width:150px;background:${COB};border-left:6px dashed #fff;display:flex;align-items:center;justify-content:center"><svg width="90" height="90" viewBox="0 0 64 64"><path d="M4 36 L60 14 L50 26 L58 44 L48 44 L38 32 L20 40Z" fill="#fff"/></svg></div>
+</div>
+<div class="card" id="home" style="left:700px;top:400px;width:320px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
+ <svg width="150" height="130" viewBox="0 0 64 56"><path d="M4 26 L32 4 L60 26" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><rect x="12" y="24" width="40" height="30" fill="${SUN}" stroke="${INK}" stroke-width="5"/><rect x="27" y="34" width="10" height="20" fill="${INK}"/></svg>
+ <div class="fb" style="font-size:30px;color:${INK}">ACCOMMODATION</div></div>
+<div class="card" id="ins" style="left:60px;top:690px;width:440px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+ <svg width="120" height="130" viewBox="0 0 64 70"><path d="M32 4 L58 14 V34 C58 52 44 62 32 66 C20 62 6 52 6 34 V14Z" fill="${LEAF}"/><path d="M20 36 L29 45 L45 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="fb" style="font-size:40px;color:${INK}">INSURANCE</div><div style="font-weight:800;font-size:26px;color:${GRY}">if needed</div></div>
+<div id="cop" class="abs" style="left:560px;top:760px;width:460px;height:460px">
+ ${[0,1,2,3].map(i=>`<div class="card cp" style="left:${i*18}px;top:${i*30}px;width:380px;height:300px;padding:26px;border-top:14px solid ${[COB,PINK,SUN,LEAF][i]}"><div class="fb" style="font-size:34px;color:${INK}">${['Passport','Visa','Offer letter','Funds proof'][i]}</div><div style="height:14px;border-radius:7px;background:#E4EBFF;margin-top:18px;width:85%"></div><div style="height:14px;border-radius:7px;background:#E4EBFF;margin-top:14px;width:65%"></div></div>`).join('')}
+ <div class="stampx" id="cps" style="left:90px;top:250px;color:${COB};border-color:${COB};font-size:44px;background:#fff">COPIES ×2</div>
+</div>`,(t,s)=>{
+ zip(s.q('#bp'),t,W(10,2)-.35,1,.5);spiral(s.q('#home'),t,W(10,5)-.55,.7,-1);
+ snap(s.q('#ins'),t,W(10,7)-.5,-250,0,.6);
+ s.qa('.cp').forEach((e,i)=>zip(e,t,W(10,12)-.4+i*.18,-1,.45));
+ press(s.q('#cps'),t,W(10,15)-.05,-7);
+});
+EV(S7,'whoosh');EV(W(10,2)-.35,'whoosh');EV(W(10,5)-.5,'whoosh');EV(W(10,7)-.2,'card');[0,1,2,3].forEach(i=>EV(W(10,12)-.4+i*.18,'card'));EV(W(10,15)-.05,'stamp');
+
+// S8 check official dates (night)
+const S8=C(11)-.3;
+const CTR=['UK','USA','CANADA','AUSTRALIA','GERMANY','IRELAND'];
+scene(S8,'night',[['Check ','#fff'],['official dates',SUN]],`
+<div id="ctr" class="abs" style="left:60px;top:400px;width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+ ${CTR.map((c,i)=>`<div class="cc card" style="position:relative;height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><div class="fb" style="font-size:${c.length>7?32:38}px;color:${INK}">${c}</div><div style="font-weight:800;font-size:24px;color:${['#7A8199',COB,PINK,'#C98A00',LEAF,COB][i]}">intake · dates ?</div></div>`).join('')}
+</div>
+<div class="card" id="br" style="left:90px;top:790px;width:900px;height:400px;overflow:hidden">
+ <div style="height:70px;background:#E4EBFF;display:flex;align-items:center;gap:12px;padding:0 24px">${['#FF5C8A','#FFB800','#22B573'].map(c=>`<i style="display:block;width:22px;height:22px;border-radius:11px;background:${c}"></i>`).join('')}<div id="url" style="margin-left:16px;flex:1;background:#fff;border-radius:12px;height:44px;line-height:44px;padding:0 18px;font-weight:700;font-size:26px;color:${INK}"></div></div>
+ <div style="display:flex;align-items:center;gap:40px;padding:40px 50px">
+  <svg width="170" height="190" viewBox="0 0 64 70"><path d="M32 4 L58 14 V34 C58 52 44 62 32 66 C20 62 6 52 6 34 V14Z" fill="${COB}"/><path d="M20 36 L29 45 L45 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div><div class="fb" style="font-size:54px;color:${INK};line-height:1.1">OFFICIAL<br>KEY DATES</div><div style="font-weight:800;font-size:28px;color:${GRY};margin-top:10px">university + embassy sites</div></div>
+ </div>
+</div>`,(t,s)=>{
+ s.qa('.cc').forEach((e,i)=>spiral(e,t,C(11)-.3+i*.18,.6,i%2?1:-1));
+ snap(s.q('#br'),t,W(11,7)-.6,0,300,.6);
+ const u='official website › key dates';const n=Math.floor(cl((t-W(11,8))/.9)*u.length);s.q('#url').textContent=u.slice(0,n)+(t>W(11,8)&&t<W(11,8)+1.2&&Math.floor(t*6)%2?'|':'');
+});
+EV(S8,'whoosh');CTR.forEach((_,i)=>EV(C(11)-.2+i*.18,'pop'));EV(W(11,7)-.2,'card');EV(W(11,8),'type');EV(W(11,11)+.2,'ding');
+
+// S9 CTA (cob)
+const S9=C(12)-.3;
+scene(S9,'cob',[['Your month-by-month ','#fff'],['plan',SUN]],`
+<div class="card" id="ph" style="left:300px;top:380px;width:480px;height:840px;border-radius:60px;background:${INK};padding:26px">
+ <div style="position:absolute;left:0;right:0;top:0;bottom:0;margin:26px;border-radius:40px;background:#F4F7FF;overflow:hidden">
+  <div style="height:120px;background:#fff;display:flex;align-items:center;gap:16px;padding:0 26px;border-bottom:3px solid #E4EBFF"><div style="width:74px;height:74px;border-radius:37px;background:#fff;border:4px solid ${COB};display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="logo.png" style="width:62px"></div><div class="fb" style="font-size:34px;color:${INK}">V-Visa</div></div>
+  <div id="b1" class="abs" style="left:26px;top:170px;background:#fff;border-radius:22px 22px 22px 6px;padding:18px 22px;font-weight:700;font-size:28px;color:${INK};width:340px">Want a month-by-month study plan?</div>
+  <div id="b2" class="abs fb" style="right:26px;top:330px;background:${COB};color:#fff;border-radius:22px 22px 6px 22px;padding:18px 32px;font-size:52px">START</div>
+  <div id="b3" class="abs" style="left:26px;top:470px;background:#fff;border-radius:22px 22px 22px 6px;padding:18px 22px;font-weight:700;font-size:28px;color:${INK};width:330px">Let’s build your timeline ✓</div>
+ </div>
+</div>
+<div class="chip" id="dm" style="left:40px;top:1080px;background:${SUN};color:${INK};font-size:48px">DM “START”</div>
+<div class="chip" id="web" style="left:700px;top:1080px;background:#fff;color:${COB};font-size:48px">vvisa.in</div>`,(t,s)=>{
+ spiral(s.q('#ph'),t,S9+.1,.8,1);
+ fup(s.q('#b1'),t,W(12,1),.35);snap(s.q('#b2'),t,W(12,5)-.3,0,120,.5);fup(s.q('#b3'),t,W(12,8),.35);
+ zip(s.q('#dm'),t,W(12,5)-.2,1,.5);zip(s.q('#web'),t,W(12,9)-.25,-1,.5);
+});
+EV(S9,'whoosh');EV(S9+.1,'whoosh');EV(W(12,1),'pop');EV(W(12,5)+.2,'ding');EV(W(12,8),'pop');EV(W(12,9)-.1,'card');EV(VEND+.4,'ding2');
+// ---------- progress: 12-month runway (months left) ----------
+const PGS=[S2,S3,S4,S5,S6,S7];const PL=['12','10','8','6','4','2','GO'];
+function prog(t,w){const show=pr(t,S2-.2,.5)*(1-pr(t,S8-.3,.3));const el=$('prog');el.style.opacity=cl(show);if(show<=0)return;
+ const dark=w==='night';const tx=dark?'#fff':INK;const ln=dark?'rgba(255,255,255,.25)':'rgba(22,32,58,.2)';
+ const X=i=>40+i*93;let f=0;PGS.forEach((s0,i)=>{f+=eio(pr(t,s0+.2,.9))});
+ let s=`<text x="40" y="40" font-family="Inter" font-weight="900" font-size="24" letter-spacing="3" fill="${tx}" opacity=".7">MONTHS BEFORE INTAKE</text><line x1="${X(0)}" y1="100" x2="${X(6)}" y2="100" stroke="${ln}" stroke-width="12" stroke-linecap="round"/><line x1="${X(0)}" y1="100" x2="${(X(0)+93*f).toFixed(1)}" y2="100" stroke="${SUN}" stroke-width="12" stroke-linecap="round"/>`;
+ PL.forEach((l,i)=>{const on=f>=i-.02;s+=`<circle cx="${X(i)}" cy="100" r="${on?20:16}" fill="${on?SUN:(dark?'#2C3244':'#fff')}" stroke="${on?SUN:ln}" stroke-width="5"/><text x="${X(i)}" y="160" text-anchor="middle" font-family="Bitter" font-weight="900" font-size="${l==='GO'?30:32}" fill="${on?tx:(dark?'rgba(255,255,255,.4)':'rgba(22,32,58,.35)')}">${l}</text>`});
+ const mx=X(0)+93*f;const bob=4*Math.sin(t*4);s+=`<g transform="translate(${mx.toFixed(1)} ${(58+bob).toFixed(1)})"><path d="M0 26 C-16 6 -16 -14 0 -14 C16 -14 16 6 0 26Z" fill="${PINK}" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-2" r="6" fill="#fff"/></g>`;
+ el.innerHTML=s}
+
+// ---------- captions: INK-BLEED (centre-out reveal) + hand-drawn coral ellipse around hero groups ----------
+const HERO=CHs.map(ch=>{const out=[];let inH=false;ch.text.replace(/\|/g,' ').split(/\s+/).filter(Boolean).forEach(w=>{if(w.startsWith('*'))inH=true;out.push(inH);if(w.replace(/[.,?!:]+$/,'').endsWith('*'))inH=false});return out});
+function caption(t){const box=$('capbox');let ci=-1;for(let i=0;i<CHs.length;i++){if(t>=C(i)-.08)ci=i}
+ const vis=t>=OP&&ci>=0&&t<(KE(ci)+(ci==CHs.length-1?1.6:.7))&&!(ci<CHs.length-1&&t>=C(ci+1)-.08);
+ $('cap').style.opacity=vis?1:0;if(!vis)return;
+ const ch=CHs[ci];let k=0,h='<div class="rings">'+'<i></i>'.repeat(8)+'</div><span class="tag">DAY 17</span>';
+ const lines=ch.text.split('|');const fs=lines.length>2?50:56;box.style.fontSize=fs+'px';
+ lines.forEach(L=>{h+='<span class="ln">';const ws=L.trim().split(' ');let open=false;
+  ws.forEach((wd,j)=>{const clean=wd.replace(/\*/g,'');const st=ch.wt[k]+OP;const p=pr(t,st-.06,.24);const hero=HERO[ci][k];
+   if(hero&&!open){h+=`<span class="hg" data-st="${st}">`;open=true}
+   if(!hero&&open){h+='</span>';open=false}
+   const ins=((1-eo(p))*50).toFixed(1);const col=p<1&&p>0?`color:${SUN};`:'';
+   h+=`<span class="w${hero?' hero':''}" style="opacity:${p>0?1:0};clip-path:inset(-20% ${ins}% -20% ${ins}%);${col}">${clean}</span>`;
+   const nextHero=j<ws.length-1&&HERO[ci][k+1];
+   if(j<ws.length-1){if(open&&!nextHero){h+='</span>';open=false}h+=' '}
+   k++});
+  if(open)h+='</span>';h+='</span>'});
+ box.innerHTML=h;const sw=box.scrollWidth;if(sw>1000)box.style.fontSize=(fs*1000/sw-1)+'px';
+ box.querySelectorAll('.hg').forEach((g,gi)=>{const st=+g.dataset.st;const ww=g.offsetWidth,hh=g.offsetHeight;const d=eo(pr(t,st+.15,.45));const rx=ww/2+7,ry=hh/2-3;const cx=ww/2,cy=hh/2+2;let p='';const N=40;for(let i=0;i<=N+4;i++){const a=-2.2+i/N*Math.PI*2;const r=1+.04*Math.sin(i*1.7+gi);p+=(i?'L':'M')+(cx+rx*r*Math.cos(a)).toFixed(1)+' '+(cy+ry*r*Math.sin(a)+(i>N?3:0)).toFixed(1)}
+  g.insertAdjacentHTML('beforeend',`<svg style="left:0;top:0" width="${ww}" height="${hh}"><path pathLength="1" d="${p}" fill="none" stroke="${PINK}" stroke-width="4" stroke-linecap="round" opacity=".8" style="stroke-dasharray:1;stroke-dashoffset:${(1-d).toFixed(3)}"/></svg>`)});
+ const ip=pr(t,C(ci)-.08,.35);box.style.transform=`translateY(${((1-eo(ip))*30).toFixed(1)}px)`;box.style.opacity=.3+.7*eo(ip)}
+
+// ---------- avatars: PAGE-FLIP swap (rotateX around the top edge, like a calendar page) ----------
+const AVS=[];CHs.forEach((ch,i)=>{const a=C(i)-.1,b=i<CHs.length-1?C(i+1)-.1:DUR+1;ch.av.forEach((n,j)=>AVS.push({n,t:a+j*(b-a)/ch.av.length}))});
+const imgs={};AVS.forEach(a=>{if(!imgs[a.n]){const im=document.createElement('img');im.src='av/'+a.n+'.png';im.style.display='none';$('av').appendChild(im);imgs[a.n]=im}});
+window.AVUSED=Object.keys(imgs);
+function avatar(t){Object.values(imgs).forEach(i=>i.style.display='none');if(t<OP-.1)return;let k=0;for(let i=0;i<AVS.length;i++)if(t>=AVS[i].t)k=i;
+ const lt=t-AVS[k].t;
+ if(lt<.16&&k>0){const im=imgs[AVS[k-1].n],q=lt/.16;im.style.display='block';im.style.opacity=1-q*.5;im.style.transform=`translateX(-50%) rotateX(${(-88*q).toFixed(1)}deg)`;return}
+ const im=imgs[AVS[k].n];const p=cl((lt-.16)/.5);im.style.display='block';im.style.opacity=1;
+ const ang=p<=0?88:88*(1-eb(p));const sway=1.6*Math.sin(t*1.5+k),bob=5*Math.sin(t*2.2+k);
+ im.style.transform=`translateX(-50%) translateY(${bob.toFixed(1)}px) rotateX(${ang.toFixed(1)}deg) rotate(${sway.toFixed(2)}deg)`}
+
+// ---------- headline: SCRAMBLE-DECODE letters ----------
+const GL='ABCDEFGHJKLMNPRSTUVWXYZ0123456789#+?';
+let lastHead=-1;function headline(t,si){const h=$('head');if(si<0){h.style.opacity=0;return}const s=SC[si];
+ if(lastHead!==si){let n=0;h.innerHTML='<span id="hwrap" style="display:inline-block;white-space:nowrap">'+s.head.map(([tx,col])=>[...tx].map(c=>`<span class="hl" data-i="${n++}" data-c="${c}" style="color:${col}">${c}</span>`).join('')).join('')+'</span>';h.style.fontSize='96px';const hw=$('hwrap').offsetWidth;if(hw>990)h.style.fontSize=(96*990/hw)+'px';
+  h.querySelectorAll('.hl').forEach(l=>{l.style.width=l.offsetWidth+'px';l.style.textAlign='center'});lastHead=si}
+ h.style.opacity=1;const lt=t-s.t0-.15;h.querySelectorAll('.hl').forEach(l=>{const i=+l.dataset.i;const c=l.dataset.c;const settle=.25+i*.045;const st=lt-i*.02;
+  if(st<0){l.style.opacity=0;return}l.style.opacity=1;
+  if(lt<settle&&c!==' '){l.textContent=GL[Math.floor(hsh(i+si*50,Math.floor(t*24))*GL.length)];l.style.opacity=.55}else{l.textContent=c;const q=pr(lt,settle,.25);l.style.transform=`translateY(${(-14*Math.sin(Math.PI*q)).toFixed(1)}px)`}});
+ h.style.textShadow=s.world==='sky'?'none':'0 6px 18px rgba(0,0,0,.3)'}
+
+// ---------- opener: TEAR-OFF desk calendar 1 → 17 ----------
+$('op').innerHTML=`<div class="world w-night" style="position:absolute;inset:0"></div><div id="opd" class="deco"></div>
+<svg width="1080" height="1920" style="position:absolute;inset:0" id="osvg"></svg>
+<div id="osub" style="position:absolute;left:0;right:0;top:1440px;text-align:center;color:#fff;font-family:'Bitter';font-weight:900;font-size:78px;white-space:nowrap"></div>`;
+function page(n,x,y,rot,sc,o){return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})" opacity="${o.toFixed(2)}"><rect x="-300" y="0" width="600" height="640" rx="28" fill="#fff"/><rect x="-300" y="0" width="600" height="150" rx="28" fill="${n===17?PINK:COB}"/><rect x="-300" y="120" width="600" height="30" fill="${n===17?PINK:COB}"/><text x="0" y="112" text-anchor="middle" font-family="Bitter" font-weight="900" font-size="96" fill="#fff" letter-spacing="12">DAY</text><text x="0" y="${n===17?520:500}" text-anchor="middle" font-family="Bitter" font-weight="900" font-size="${n===17?330:290}" fill="${INK}">${n}</text></g>`}
+function opener(t){const op=$('op');if(t>=SC[0].t0){op.style.display='none';return}op.style.display='block';
+ $('opd').innerHTML=deco('night',t);
+ const T0=.25,dt=.068;const k=Math.floor(cl((t-T0)/dt,0,16));// pages torn so far
+ const drop=eo(pr(t,0,.35));const py=420-(1-drop)*900;
+ let s=`<rect x="250" y="${(py+40).toFixed(1)}" width="600" height="660" rx="30" fill="#000" opacity=".25"/>`;
+ s+=page(Math.min(17,k+1),540,py,0,k>=16?1+.08*Math.sin(Math.PI*pr(t,T0+16*dt,.3)):1,1);
+ for(let j=0;j<16;j++){const age=t-(T0+j*dt);if(age<0||age>.55)continue;const q=age/.55;s+=page(j+1,540+q*520*(j%2?1:-1)*.8,py-q*700+q*q*300,(j%2?1:-1)*q*70,1-q*.3,1-q)}
+ s+=`<rect x="250" y="${(py-40).toFixed(1)}" width="600" height="56" rx="20" fill="#3A4258"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${300+i*92}" y="${(py-62).toFixed(1)}" width="22" height="80" rx="11" fill="#C9D3E8" stroke="${INK}" stroke-width="5"/>`).join('');
+ const rp=pr(t,1.55,.5);if(rp>0){const cx=540,cy=py+410;let d='';for(let i=0;i<=44;i++){const a=-2+i/40*Math.PI*2*rp*1.1;const r=1+.05*Math.sin(i*1.3);d+=(i?'L':'M')+(cx+250*r*Math.cos(a)).toFixed(1)+' '+(cy+190*r*Math.sin(a)).toFixed(1)}s+=`<path d="${d}" fill="none" stroke="${SUN}" stroke-width="16" stroke-linecap="round"/>`}
+ $('osvg').innerHTML=s;
+ const words=['of','knowing','study','visa'];$('osub').innerHTML=words.map((w,i)=>{const p=pr(t,1.85+i*.14,.3);return `<span style="display:inline-block;opacity:${p.toFixed(2)};transform:translateY(${((1-eb(p))*60).toFixed(1)}px);color:${i>=2?SUN:'#fff'}">${w}</span>`}).join(' ');
+ op.style.opacity=1}
+EV(0,'whoosh');for(let j=0;j<16;j+=2)EV(.25+j*.068,'card');EV(.25+16*.068,'stamp');EV(1.55,'whoosh');[0,1,2,3].forEach(i=>EV(1.85+i*.14,'pop'));EV(2.6,'ding2');
+
+// ---------- transitions: CALENDAR-CELL FLIP (4x7 date cells flip diagonally to the new world) ----------
+const TD=.7,GC=4,GR=7,CW=270,CHh=1920/7;
+function sceneIdx(t){let k=-1;SC.forEach((s,i)=>{if(t>=s.t0)k=i});return k}
+window.seek=function(t){
+ opener(t);
+ const si=sceneIdx(t);
+ const cur=si<0?'sky':SC[si].world;setWorld($('wA'),cur);$('decoA').innerHTML=deco(cur,t);
+ let tr=null;for(let i=0;i<SC.length;i++){const s=SC[i];if(t>=s.t0-TD&&t<s.t0)tr={i,p:pr(t,s.t0-TD,TD)}}
+ const nw=$('nw'),ed=$('edge');
+ if(tr){const w=SC[tr.i].world;setWorld($('nww'),w);$('nwd').innerHTML=deco(w,t);
+  let path='',es='';const acc=w==='night'?SUN:COB;
+  for(let r=0;r<GR;r++)for(let c=0;c<GC;c++){const dl=(c+r)/(GC-1+GR-1)*.62;const q=cl((tr.p-dl)/.38);if(q<=0)continue;const x=c*CW,y=r*CHh;
+   if(q<.5){const sw=CW*(q/.5);const x0=x+(CW-sw)/2;es+=`<rect x="${(x0+4).toFixed(1)}" y="${(y+4).toFixed(1)}" width="${Math.max(0,sw-8).toFixed(1)}" height="${(CHh-8).toFixed(1)}" rx="14" fill="#fff" stroke="${acc}" stroke-width="4"/>`;if(q>.3)es+=`<text x="${x+CW/2}" y="${y+CHh/2+30}" text-anchor="middle" font-family="Bitter" font-weight="900" font-size="80" fill="${acc}" opacity=".5">${r*GC+c+1}</text>`}
+   else{const sw=CW*((q-.5)/.5);const x0=x+(CW-sw)/2;path+=`M${x0.toFixed(1)} ${y.toFixed(1)} h${sw.toFixed(1)} v${CHh.toFixed(1)} h${(-sw).toFixed(1)} Z `;if(q<1)es+=`<rect x="${x0.toFixed(1)}" y="${y.toFixed(1)}" width="${sw.toFixed(1)}" height="${CHh.toFixed(1)}" fill="none" stroke="${acc}" stroke-width="5"/>`}}
+  nw.style.clipPath=path?`path('${path}')`:'inset(50%)';nw.style.display='block';
+  ed.innerHTML=es;ed.style.display='block';const z=t<OP?80:40;nw.style.zIndex=z;ed.style.zIndex=z+1}
+ else{nw.style.display='none';ed.style.display='none'}
+ SC.forEach((s,i)=>{s.el.style.display=i===si?'block':'none'});
+ if(si>=0)SC[si].upd(t,SC[si]);
+ headline(t,si);prog(t,cur);caption(t);avatar(t);
+};
+SC.forEach((s,i)=>{EV(s.t0-TD+.05,'whoosh');[.2,.35,.5].forEach(x=>EV(s.t0-TD+x,'tick'));EV(s.t0-.1,'pop')});
+window.SECT=[[0,'intro'],[3,'half'],[S2,'full'],[S3,'half'],[S4,'full'],[S5,'half'],[S6,'full'],[S7,'half'],[S8,'half'],[S9,'outro'],[DUR-.1,'end']];
+window.MFX=[[3,'impact'],[S2,'impact'],[S4,'impact'],[S6,'impact'],[S8,'riser_short'],[S9,'impact'],[S9,'riser_short']];
+window.readyP=Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.fonts.ready);
+seek(0);
+</script></body></html>

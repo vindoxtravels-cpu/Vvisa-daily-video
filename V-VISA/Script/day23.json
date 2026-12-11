@@ -1,0 +1,90 @@
+{
+  "day": 23,
+  "date": "2026-12-08",
+  "country_focus": "General",
+  "theme": "Common risks: scams and fake agents",
+  "topic": "Spotting visa scams and fake agents",
+  "hook_text": "Someone promising you a guaranteed visa? That is your first warning sign.",
+  "script": [
+    {
+      "time": "0-5",
+      "voiceover": "Someone promising you a guaranteed visa? Ruk jao. That is your first warning sign.",
+      "on_screen_text": "Guaranteed visa? WARNING",
+      "visual": "Dark scene: flyer with a GUARANTEED stamp, red flag slams over it"
+    },
+    {
+      "time": "5-9",
+      "voiceover": "Only the immigration authority decides your visa. No agent can.",
+      "on_screen_text": "Only the authority decides",
+      "visual": "Official building card with a tick; agent card crossed out"
+    },
+    {
+      "time": "9-20",
+      "voiceover": "A common mistake is paying fast because the offer sounds urgent. Another is letting someone arrange documents you have never seen. Fake papers can mean refusal, even a ban.",
+      "on_screen_text": "Urgent payment / Unseen papers / Refusal or ban",
+      "visual": "Urgent chat bubble with countdown; sealed folder; REFUSED story-prop stamp"
+    },
+    {
+      "time": "20-23",
+      "voiceover": "So run three checks before you trust anyone.",
+      "on_screen_text": "3 CHECKS",
+      "visual": "Dial stopping on 3"
+    },
+    {
+      "time": "23-30",
+      "voiceover": "First, check the person. Where a country has an official register of licensed advisers, search the name there.",
+      "on_screen_text": "1. Check the person",
+      "visual": "Search bar over a generic 'official register' card; STEP 1 bar"
+    },
+    {
+      "time": "30-35",
+      "voiceover": "Second, check the offer. Confirm your admission letter directly with the university.",
+      "on_screen_text": "2. Check the offer",
+      "visual": "Letter with magnifier, mail sent to university; STEP 2 bar"
+    },
+    {
+      "time": "35-41",
+      "voiceover": "Third, check the money. Pay tuition to the school, and take a written receipt for every payment.",
+      "on_screen_text": "3. Check the money",
+      "visual": "Payment arrow to school building, receipt printing; STEP 3 bar"
+    },
+    {
+      "time": "41-44",
+      "voiceover": "Rules differ by country, so check the official website.",
+      "on_screen_text": "Check the official website",
+      "visual": "Typewriter URL: official website"
+    },
+    {
+      "time": "44-47",
+      "voiceover": "Don't trust big promises. Trust proof.",
+      "on_screen_text": "Promises < PROOF",
+      "visual": "Balance scale, proof side wins"
+    },
+    {
+      "time": "47-53",
+      "voiceover": "Save this checklist. Need guidance? DM START or visit V Visa dot in.",
+      "on_screen_text": "SAVE: Person, Offer, Money | DM START | vvisa.in",
+      "visual": "Save-able 3-line checklist card, then phone DM CTA"
+    }
+  ],
+  "video_generation_prompts": [
+    "Reference only, not used: vertical explainer, red-flag warning props, then a clean 3-item checklist card."
+  ],
+  "voiceover_full": "Someone promising you a guaranteed visa? Ruk jao. That is your first warning sign. Only the immigration authority decides your visa. No agent can. A common mistake is paying fast because the offer sounds urgent. Another is letting someone arrange documents you have never seen. Fake papers can mean refusal, even a ban. So run three checks before you trust anyone. First, check the person. Where a country has an official register of licensed advisers, search the name there. Second, check the offer. Confirm your admission letter directly with the university. Third, check the money. Pay tuition to the school, and take a written receipt for every payment. Rules differ by country, so check the official website. Don't trust big promises. Trust proof. Save this checklist. Need guidance? DM START or visit V Visa dot in.",
+  "music_mood": "tense at the hook, upbeat and confident from the three checks",
+  "caption": "Is that visa offer real? Run 3 checks before you pay anyone. 🚩\n\n1. Check the person: where there is an official register of licensed advisers, search it.\n2. Check the offer: confirm your admission letter directly with the university.\n3. Check the money: pay tuition to the school and keep a receipt for every payment.\n\nSave this and send it to a friend who is applying. DM START or visit vvisa.in.\n\nGeneral guidance only. Rules change, so confirm with official sources or talk to our counsellors.",
+  "hashtags": [
+    "#studyabroad",
+    "#studyvisa",
+    "#indianstudents",
+    "#visascam",
+    "#studyabroadtips",
+    "#studyoverseas",
+    "#vvisa",
+    "#mittoX"
+  ],
+  "cta": "DM START or visit vvisa.in",
+  "alt_text": "Animated reel showing three checks to spot study visa scams: the person, the offer and the money.",
+  "cover_text": "Day 23 of knowing study visa",
+  "confidence_check": "General fraud-safety advice with no amounts or dates; matches the IRCC study permit fraud page (modified 2025-01-06) on guarantees, authorised representatives, fake documents, paying the school and keeping receipts."
+}

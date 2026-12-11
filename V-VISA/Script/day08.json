@@ -1,0 +1,75 @@
+{
+ "day": 8,
+ "date": "2026-11-11",
+ "country_focus": "Germany",
+ "theme": "eligibility basics / documents",
+ "topic": "Germany study visa basics (admission is not the visa)",
+ "hook_text": "Got a German admission letter? That's not your visa yet.",
+ "script": [
+  {
+   "time": "0-3",
+   "voiceover": "",
+   "on_screen_text": "DAY 08 of knowing study visa",
+   "visual": "odometer opener, copper digits"
+  },
+  {
+   "time": "3-7",
+   "voiceover": "Got a German admission letter? That's not your visa yet.",
+   "on_screen_text": "admission != visa",
+   "visual": "admission letter + passport + ? + NOT A VISA stamp"
+  },
+  {
+   "time": "7-12",
+   "voiceover": "The visa is a separate step. Official German websites and embassy pages list exactly what's needed.",
+   "on_screen_text": "separate step",
+   "visual": "Admission card, Visa card, browser checklist with magnifier"
+  },
+  {
+   "time": "12-22",
+   "voiceover": "Many students celebrate the admission, then start the visa process late. Others send documents that don't match each other. Both slow everything down.",
+   "on_screen_text": "visa starts late / documents do not match / DELAYED",
+   "visual": "timeline with late start, mismatched documents, DELAYED stamp"
+  },
+  {
+   "time": "22-25",
+   "voiceover": "So remember three steps.",
+   "on_screen_text": "3 steps",
+   "visual": "dial lands on 3"
+  },
+  {
+   "time": "25-45",
+   "voiceover": "First, your admission... Second, your funds... Third, insurance and your appointment.",
+   "on_screen_text": "STEP 1 / STEP 2 / STEP 3",
+   "visual": "letter + English/German toggle; support rows + blocked account padlock + official site; health cover shield + embassy slot calendar"
+  },
+  {
+   "time": "46-52",
+   "voiceover": "Don't just get admitted. Get visa-ready.",
+   "on_screen_text": "admitted vs visa-ready",
+   "visual": "balance scale tips to visa-ready"
+  },
+  {
+   "time": "52-59",
+   "voiceover": "Want a simple checklist? DM START to V Visa, or visit V Visa dot in.",
+   "on_screen_text": "DM START vvisa.in",
+   "visual": "phone DM chat CTA"
+  }
+ ],
+ "voiceover_full": "see Script/day08.md",
+ "music_mood": "upbeat 112 BPM synthesized score, ducked under voice",
+ "caption": "Day 8 of knowing study visa \ud83c\udde9\ud83c\uddea Got a German admission letter? That is step one, not the visa.\n\nThree steps to remember:\n1\ufe0f\u20e3 Keep your admission ready and check your course language\n2\ufe0f\u20e3 Prepare your proof of funds (check the official site for current numbers)\n3\ufe0f\u20e3 Arrange health cover and book your appointment early\n\nDon't just get admitted. Get visa-ready.\n\n\ud83d\udcac Want a simple checklist? DM \"START\" to V-Visa or visit vvisa.in\n\nGeneral guidance only. Rules change, so confirm with official sources or talk to our counsellors.\n\n#studyabroad #studyingermany #studyvisa #indianstudents #visatips #studyabroadindia #vvisa #mittox",
+ "hashtags": [
+  "#studyabroad",
+  "#studyingermany",
+  "#studyvisa",
+  "#indianstudents",
+  "#visatips",
+  "#studyabroadindia",
+  "#vvisa",
+  "#mittox"
+ ],
+ "cta": "DM START or visit vvisa.in",
+ "alt_text": "Animated explainer: a German admission letter is not a visa; three steps are admission, funds, and insurance plus appointment.",
+ "cover_text": "Day 8 of knowing study visa",
+ "confidence_check": "Describes only the general structure (admission, proof of funds, health insurance, embassy appointment) and the widely known use of a blocked account, with no amounts, dates or approval claims; points to official German sites for current figures."
+}

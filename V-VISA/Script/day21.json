@@ -1,0 +1,72 @@
+{
+  "day": 21,
+  "date": "2026-12-05",
+  "country_focus": "General",
+  "theme": "Student-life budgeting",
+  "topic": "Budgeting your cost of living abroad",
+  "hook_text": "Your tuition fee is not your full study abroad budget.",
+  "script": [
+    {
+      "time": "0-4",
+      "voiceover": "Your tuition fee is not your full study abroad budget.",
+      "on_screen_text": "Tuition is NOT the full budget",
+      "visual": "fee receipt beside a much bigger empty budget box"
+    },
+    {
+      "time": "4-10",
+      "voiceover": "Living costs change a lot from city to city, and many universities publish estimates on their official websites.",
+      "on_screen_text": "Check official estimates",
+      "visual": "city map pins and a browser estimate card"
+    },
+    {
+      "time": "10-20",
+      "voiceover": "Many students plan only for fees. Others copy a friend's monthly budget from a different city, and then run short.",
+      "on_screen_text": "Only fees / copied budget",
+      "visual": "empty wallet, copied note crossed out"
+    },
+    {
+      "time": "20-23",
+      "voiceover": "So split your money into three buckets.",
+      "on_screen_text": "3 money buckets",
+      "visual": "big 3 and three jars"
+    },
+    {
+      "time": "23-41",
+      "voiceover": "First, one-time costs, like flights, deposits and setting up your room. Second, monthly costs, like rent, food, transport and phone. Check prices for your own city. Third, a safety buffer for emergencies and exchange rate changes. And never count part-time pay before you actually have a job.",
+      "on_screen_text": "ONE-TIME / MONTHLY / BUFFER",
+      "visual": "three jars filling, STEP 1-2-3 bar"
+    },
+    {
+      "time": "41-45",
+      "voiceover": "Don't just budget for admission. Budget for living.",
+      "on_screen_text": "Budget for LIVING",
+      "visual": "balance scale: admission vs living"
+    },
+    {
+      "time": "45-50",
+      "voiceover": "Want help planning? DM START or visit V Visa dot in.",
+      "on_screen_text": "DM START / vvisa.in",
+      "visual": "phone DM chat"
+    }
+  ],
+  "video_generation_prompts": [
+    "Reference only: vertical 9:16 illustrated explainer with fee receipt, city map, three money jars, balance scale, phone chat"
+  ],
+  "voiceover_full": "Your tuition fee is not your full study abroad budget. Living costs change a lot from city to city, and many universities publish estimates on their official websites. Many students plan only for fees. Others copy a friend's monthly budget from a different city, and then run short. So split your money into three buckets. First, one-time costs, like flights, deposits and setting up your room. Second, monthly costs, like rent, food, transport and phone. Check prices for your own city. Third, a safety buffer for emergencies and exchange rate changes. And never count part-time pay before you actually have a job. Don't just budget for admission. Budget for living. Want help planning? DM START or visit V Visa dot in.",
+  "music_mood": "light, upbeat, practical",
+  "caption": "Day 21 of knowing study visa: budgeting your cost of living abroad. Split your money into one-time costs, monthly costs and a safety buffer. Check estimates for your own city on official university websites. Save this and send it to a friend who is planning. DM START or visit vvisa.in.\n\nGeneral guidance only. Rules change, so confirm with official sources or talk to our counsellors.",
+  "hashtags": [
+    "#studyabroad",
+    "#studyvisa",
+    "#indianstudents",
+    "#studentbudget",
+    "#costofliving",
+    "#studyoverseas",
+    "#vvisa",
+    "#mittoX"
+  ],
+  "cta": "DM START or visit vvisa.in",
+  "alt_text": "Day 21 of knowing study visa: a short explainer on planning living costs while studying abroad.",
+  "cover_text": "Day 21 of knowing study visa",
+  "confidence_check": "General budgeting advice with no amounts, rates or dates; points to official university websites for city estimates."
+}

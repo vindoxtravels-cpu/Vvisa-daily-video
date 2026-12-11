@@ -1,0 +1,468 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Bold.otf);font-weight:700}
+@font-face{font-family:I;src:url(file:///usr/share/fonts/opentype/inter/Inter-Black.otf);font-weight:900}
+@font-face{font-family:L;src:url(file:///usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf);font-style:italic}
+@font-face{font-family:M;src:url(file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf);font-weight:400}
+@font-face{font-family:M;src:url(file:///usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf);font-weight:700}
+:root{--cream:#ecebe5;--paper:#f8f7f3;--ink:#121212;--dark:#151515;--acc:#ff4a1c;--grn:#1f9d55}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+body{font-family:I,sans-serif;color:var(--ink)}
+#bg{position:absolute;inset:0;background:var(--cream)}
+.sc{position:absolute;inset:0;display:none}
+.a{position:absolute}
+.mono{font-family:M}
+#hdr{position:absolute;left:316px;right:60px;top:78px;height:40px;font-family:M;font-size:20px;color:#7a7a72;z-index:30;display:flex;justify-content:space-between}
+#hdr b{color:var(--acc);font-weight:400}
+#cap{position:absolute;left:64px;top:170px;width:950px;font-size:72px;line-height:1.13;letter-spacing:-1.5px;z-index:30;font-weight:400}
+#cap .w{display:inline-block;margin-right:.24em;white-space:nowrap}
+#cap .x{font-family:L;font-style:italic;color:var(--acc);letter-spacing:0}
+.win{position:absolute;background:var(--paper);border:4px solid var(--ink);border-radius:20px;box-shadow:14px 14px 0 var(--ink)}
+.win::before,.win::after{content:"";position:absolute;background-image:radial-gradient(var(--ink) 2.6px,transparent 3px);background-size:11px 11px}
+.win::before{left:calc(100% + 18px);top:46px;width:36px;bottom:-54px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%)}
+.win::after{top:calc(100% + 18px);left:46px;height:36px;right:-18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.tb{height:62px;border-bottom:3px solid var(--ink);display:flex;align-items:center;padding:0 22px;font-family:M;font-size:22px;color:#55554f;gap:12px}
+.tb .d{width:16px;height:16px;border-radius:50%;background:var(--acc)}
+.tb .r{margin-left:auto;background:var(--ink);color:#fff;border-radius:14px;padding:3px 14px;font-size:20px}
+.chip{display:inline-block;border:3px solid var(--ink);border-radius:12px;padding:6px 16px;font-family:M;font-weight:700;font-size:24px;background:#fff;margin-right:12px}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--ink)}
+.chip.g{background:var(--grn);color:#fff}
+.stk{position:absolute;font-family:I;font-weight:900;color:#fff;background:var(--acc);border:4px solid var(--ink);border-radius:14px;padding:10px 30px;box-shadow:8px 8px 0 var(--ink);white-space:nowrap}
+.skel{height:20px;border-radius:10px;background:#d9d7cf;margin:16px 0}
+.dark .win{background:#f3f1ea}
+.tile{position:absolute;width:250px;height:250px;border-radius:18px;background:#232323;border:3px solid #2e2e2e;font-family:M;font-size:24px;color:#8a8a8a;padding:16px}
+.flag{position:absolute;overflow:hidden;border:4px solid var(--ink);border-radius:12px}
+.flag i{position:absolute;display:block}
+#av{position:absolute;right:-10px;bottom:-150px;width:610px;height:900px;z-index:25;transform-origin:60% 100%}
+#av img{position:absolute;bottom:0;right:0;width:610px;display:none}
+#badge{position:absolute;left:56px;top:1530px;z-index:24}
+#logoTL{position:absolute;left:56px;top:46px;width:236px;height:86px;background:#fff;border:4px solid #121212;border-radius:43px;box-shadow:6px 6px 0 #121212;z-index:55;display:flex;align-items:center;justify-content:center}
+#logoTL img{width:190px}
+#intro{position:absolute;inset:0;background:#151515;display:none;overflow:hidden}
+#wipe{position:absolute;inset:0;z-index:60;pointer-events:none}
+.row{position:absolute;left:30px;right:30px;height:96px;border:3px solid var(--ink);border-radius:16px;background:#fff;display:flex;align-items:center;padding:0 22px;font-size:34px;font-weight:700;gap:18px}
+.ck{width:52px;height:52px;border-radius:50%;border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;flex:none}
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="hdr"><span id="hl"></span><span id="hr"></span></div>
+<div id="cap"></div>
+
+<!-- ============ S1 the dream ============ -->
+<div class="sc" id="s1">
+  <div class="a" id="big1" style="left:0;width:1080px;top:450px;text-align:center;font-weight:900;font-size:122px;letter-spacing:-4px;line-height:1"></div>
+  <div class="a" id="ul1" style="left:300px;top:610px;height:12px;width:0;background:var(--ink);border-radius:6px"></div>
+  <div class="win" id="ticket" style="left:90px;top:700px;width:640px;height:330px">
+    <div class="tb"><span class="d"></span>boarding-pass.pdf<span class="r">GATE ?</span></div>
+    <div class="a mono" style="left:36px;top:96px;font-size:22px;color:#8a8a80">FROM</div>
+    <div class="a" style="left:36px;top:126px;font-size:76px;font-weight:900">BLR</div>
+    <svg class="a" style="left:210px;top:150px" width="90" height="40" viewBox="0 0 90 40"><path d="M5 20 H75 M60 8 L80 20 L60 32" stroke="#121212" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="a mono" style="left:330px;top:96px;font-size:22px;color:#8a8a80">TO</div>
+    <div class="a" id="dest" style="left:326px;top:132px;font-size:60px;font-weight:900;color:var(--acc);white-space:nowrap"></div>
+    <div class="a" style="left:36px;top:250px;width:560px;height:46px;background:repeating-linear-gradient(90deg,#121212 0 4px,transparent 4px 9px,#121212 9px 15px,transparent 15px 19px)"></div>
+  </div>
+  <div class="win" id="campus" style="left:470px;top:860px;width:520px;height:380px">
+    <div class="tb"><span class="d"></span>dream-campus.jpg</div>
+    <svg class="a" style="left:60px;top:84px" width="400" height="270" viewBox="0 0 400 270">
+      <rect x="40" y="120" width="320" height="140" fill="#fff" stroke="#121212" stroke-width="6"/>
+      <polygon points="20,122 200,40 380,122" fill="#ff4a1c" stroke="#121212" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="80" y="150" width="28" height="110" fill="#121212"/><rect x="150" y="150" width="28" height="110" fill="#121212"/><rect x="222" y="150" width="28" height="110" fill="#121212"/><rect x="292" y="150" width="28" height="110" fill="#121212"/>
+      <line x1="200" y1="40" x2="200" y2="2" stroke="#121212" stroke-width="5"/><path d="M200 4 h34 l-8 9 l8 9 h-34z" fill="#121212"/>
+    </svg>
+  </div>
+  <svg class="a" id="gate" style="left:300px;top:760px;overflow:visible" width="500" height="400" viewBox="0 0 500 400">
+    <rect x="20" y="200" width="44" height="190" rx="8" fill="#121212"/>
+    <g id="arm"><rect x="40" y="196" width="450" height="40" rx="20" fill="#fff" stroke="#121212" stroke-width="6"/>
+    <g fill="#ff4a1c"><rect x="110" y="199" width="50" height="34"/><rect x="220" y="199" width="50" height="34"/><rect x="330" y="199" width="50" height="34"/></g></g>
+    <circle cx="42" cy="216" r="26" fill="#ff4a1c" stroke="#121212" stroke-width="6"/>
+  </svg>
+  <div class="stk" id="stamp1" style="left:150px;top:1060px;font-size:110px;transform-origin:50% 50%">STUDY VISA</div>
+</div>
+
+<!-- ============ S2 basics ============ -->
+<div class="sc" id="s2">
+  <div class="win" id="search" style="left:64px;top:420px;width:952px;height:300px">
+    <div class="tb"><span class="d"></span>search<span class="r">⌘K</span></div>
+    <div class="a" style="left:30px;top:90px;width:888px;height:88px;border:3px solid #121212;border-radius:44px;display:flex;align-items:center;padding:0 30px;font-size:40px;font-weight:500"><span id="q"></span></div>
+    <div class="a" style="left:30px;top:200px;width:888px"><div class="skel" id="sk1" style="width:70%"></div><div class="skel" id="sk2" style="width:52%"></div></div>
+  </div>
+  <div class="win" id="def" style="left:64px;top:560px;width:700px;height:460px">
+    <div class="tb"><span class="d"></span>study-visa.txt<span class="r">1 page</span></div>
+    <div id="defrows" class="a mono" style="left:36px;top:96px;font-size:31px;line-height:1.9"></div>
+  </div>
+  <div class="a" id="pp" style="left:740px;top:600px;width:260px;height:350px;background:#1d2a5c;border:4px solid #121212;border-radius:22px;box-shadow:12px 12px 0 #121212">
+    <svg class="a" style="left:70px;top:80px" width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="#f1c64a" stroke-width="7"/><ellipse cx="60" cy="60" rx="20" ry="46" fill="none" stroke="#f1c64a" stroke-width="5"/><line x1="14" y1="60" x2="106" y2="60" stroke="#f1c64a" stroke-width="5"/></svg>
+    <div class="a mono" style="left:0;width:252px;top:240px;text-align:center;color:#f1c64a;font-size:28px;font-weight:700;letter-spacing:3px">PASSPORT</div>
+  </div>
+  <div class="a" id="ppst" style="left:700px;top:880px;border:6px solid var(--grn);color:var(--grn);background:#fff;border-radius:12px;font-family:M;font-weight:700;font-size:36px;padding:6px 18px">STUDENT ✓</div>
+  <div class="win" id="class" style="left:200px;top:700px;width:680px;height:420px">
+    <div class="tb"><span class="d"></span>lecture-hall · seat 42<span class="r">LIVE</span></div>
+    <svg class="a" style="left:60px;top:90px" width="560" height="300" viewBox="0 0 560 300">
+      <rect x="40" y="20" width="480" height="150" rx="10" fill="#2b3a2e" stroke="#121212" stroke-width="6"/>
+      <path d="M90 70 h120 M90 105 h200 M330 60 l60 60 M390 60 l-60 60" stroke="#e8e6dc" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#121212" stroke-width="5"><rect x="50" y="210" width="100" height="60" rx="8"/><rect x="180" y="210" width="100" height="60" rx="8"/><rect x="310" y="210" width="100" height="60" rx="8"/><rect x="440" y="210" width="80" height="60" rx="8"/></g>
+    </svg>
+    <div class="a" id="strike" style="left:20px;top:220px;height:14px;width:0;background:var(--acc);border-radius:7px;transform:rotate(-8deg);transform-origin:0 50%"></div>
+  </div>
+  <div class="stk" id="noentry" style="left:380px;top:1050px;font-size:76px">NO ENTRY</div>
+</div>
+
+<!-- ============ S3 cost (dark) ============ -->
+<div class="sc dark" id="s3" style="background:var(--dark)">
+  <div id="tiles"></div>
+  <div class="win" id="bub3" style="left:110px;top:640px;width:860px;height:250px">
+    <div class="a" style="left:30px;top:34px"><span class="chip" style="background:#121212;color:#fff">COST 01</span><span class="mono" style="font-size:26px;color:#6c6c64">you might think</span></div>
+    <div class="a" style="left:30px;top:110px;font-size:58px;font-weight:700;color:#b9b7ad">it's too expensive<span style="color:var(--ink)"> ?</span></div>
+  </div>
+</div>
+
+<!-- ============ S4 countries ============ -->
+<div class="sc" id="s4">
+  <div class="win" id="cty" style="left:64px;top:420px;width:952px;height:640px">
+    <div class="tb"><span class="d"></span><span id="ctyfile">germany.file</span><span class="r" id="ctyn">01</span></div>
+    <div class="flag" id="cflag" style="left:40px;top:100px;width:270px;height:180px"></div>
+    <div class="flag" id="cflag2" style="left:190px;top:150px;width:200px;height:134px;display:none"></div>
+    <div class="a" id="cname" style="left:40px;top:320px;font-size:104px;font-weight:900;letter-spacing:-4px;white-space:nowrap"></div>
+    <div class="a" id="ctags" style="left:40px;top:460px"></div>
+    <div class="a mono" style="left:600px;top:110px;font-size:22px;color:#8a8a80">COST</div>
+    <div class="a" style="left:600px;top:150px;width:300px;height:34px;border:3px solid #121212;border-radius:17px;overflow:hidden;background:#fff"><div id="cbar" style="height:100%;width:0;background:var(--grn)"></div></div>
+    <div class="a mono" id="clow" style="left:600px;top:200px;font-size:26px;font-weight:700;color:var(--grn)">▼ LOW</div>
+  </div>
+  <div id="minis" class="a" style="left:64px;top:1110px;height:90px"></div>
+  <div class="a mono" id="foot4" style="left:64px;top:1220px;font-size:22px;color:#8a8a80">* fees &amp; rules change — always check official sites</div>
+</div>
+
+<!-- ============ S5 process (dark) ============ -->
+<div class="sc dark" id="s5" style="background:var(--dark)">
+  <div id="slots"></div>
+</div>
+
+<!-- ============ S6 steps ============ -->
+<div class="sc" id="s6">
+  <div class="win" id="stp" style="left:64px;top:420px;width:952px;height:780px">
+    <div class="tb"><span class="d"></span><span id="stpfile">step-01.app</span><span class="r" id="stpn">1/5</span></div>
+    <div id="stpbody" class="a" style="left:0;top:62px;right:0;bottom:0;overflow:hidden"></div>
+  </div>
+</div>
+
+<!-- ============ S7 pro tip (dark) ============ -->
+<div class="sc dark" id="s7" style="background:var(--dark)">
+  <div class="stk" id="tipstk" style="left:640px;top:420px;font-size:56px">PRO TIP</div>
+  <div class="win" id="cal" style="left:64px;top:520px;width:952px;height:400px">
+    <div class="tb"><span class="d"></span>intake-plan.cal<span class="r">12 mo</span></div>
+    <div id="months" class="a" style="left:28px;top:90px;right:28px"></div>
+    <div class="a mono" id="callab" style="left:30px;top:330px;font-size:26px;font-weight:700;color:var(--acc)">← start here: 3–6 months before intake</div>
+  </div>
+  <div class="win" id="brow" style="left:64px;top:780px;width:952px;height:400px">
+    <div class="tb"><span class="d"></span>browser<span class="r">https</span></div>
+    <div class="a" style="left:28px;top:84px;width:890px;height:76px;border:3px solid #121212;border-radius:38px;display:flex;align-items:center;padding:0 28px;font-family:M;font-size:28px"><span style="color:var(--grn);margin-right:14px">🔒</span><span id="url"></span></div>
+    <div class="a" style="left:30px;top:190px;font-size:36px;font-weight:700" id="ok7"><span class="chip g">✓ OFFICIAL</span> embassy website</div>
+    <div class="a mono" style="left:30px;top:270px;font-size:28px;color:#8a8a80" id="old7">fee: last year's amount</div>
+    <div class="a" id="st7" style="left:26px;top:286px;height:8px;width:0;background:var(--acc)"></div>
+    <div class="a mono" style="left:30px;top:320px;font-size:28px;font-weight:700" id="new7">fee: updated — check before you apply</div>
+  </div>
+  <div class="stk" id="rules" style="left:520px;top:1150px;font-size:56px">RULES CHANGE</div>
+</div>
+
+<!-- ============ S8 approved ============ -->
+<div class="sc" id="s8">
+  <div class="win" id="vcard" style="left:64px;top:430px;width:952px;height:520px">
+    <div class="tb"><span class="d"></span>visa-decision.pdf<span class="r">2026</span></div>
+    <div class="a" style="left:40px;top:100px;width:230px;height:290px;border-radius:16px;background:#dcd9cf;overflow:hidden"><svg width="230" height="290"><circle cx="115" cy="110" r="54" fill="#a9a597"/><ellipse cx="115" cy="285" rx="100" ry="95" fill="#a9a597"/></svg></div>
+    <div class="a" style="left:310px;top:110px;width:600px"><div class="mono" style="font-size:24px;color:#8a8a80">TYPE</div><div style="font-size:46px;font-weight:900">STUDENT VISA</div><div class="skel" style="width:80%;margin-top:30px"></div><div class="skel" style="width:60%"></div><div class="skel" style="width:70%"></div></div>
+    <div class="stk" id="appr" style="left:230px;top:300px;font-size:104px;background:var(--grn)">APPROVED</div>
+  </div>
+  <svg class="a" id="bag" style="left:90px;top:1000px;overflow:visible" width="220" height="220" viewBox="0 0 220 220"><rect x="70" y="20" width="80" height="50" rx="16" fill="none" stroke="#121212" stroke-width="10"/><rect x="20" y="60" width="180" height="140" rx="22" fill="#ff4a1c" stroke="#121212" stroke-width="8"/><line x1="70" y1="60" x2="70" y2="200" stroke="#121212" stroke-width="7"/><line x1="150" y1="60" x2="150" y2="200" stroke="#121212" stroke-width="7"/></svg>
+  <svg class="a" id="fly" style="left:0;top:960px;overflow:visible" width="1080" height="300" viewBox="0 0 1080 300">
+    <path id="trail" fill="none" stroke="#121212" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/>
+    <g id="pl"><path d="M-50 0 L50 0 M8 0 L-18 -42 M8 0 L-18 42 M-42 0 L-56 -20 M-42 0 L-56 20" stroke="#121212" stroke-width="16" stroke-linecap="round"/></g>
+  </svg>
+</div>
+
+<!-- ============ S9 CTA (red) ============ -->
+<div class="sc" id="s9" style="background:var(--acc)">
+  <div class="win" id="dmw" style="left:64px;top:430px;width:952px;height:560px">
+    <div class="tb"><span class="d" style="background:#121212"></span>messages · v-visa<span class="r">online</span></div>
+    <div class="a" style="left:30px;top:96px;width:560px;padding:20px 26px;border-radius:24px;background:#e4e2da;font-size:36px;font-weight:500" id="b1">Confused where to start? 🤔</div>
+    <div class="a" style="right:30px;top:250px;padding:20px 34px;border-radius:24px;background:var(--acc);color:#fff;font-size:48px;font-weight:900" id="b2">START</div>
+    <div class="a" style="left:30px;top:380px;width:640px;padding:20px 26px;border-radius:24px;background:#e4e2da;font-size:34px;font-weight:500" id="b3">Let's plan your study-abroad journey ✈</div>
+    <div class="a" style="left:30px;right:30px;bottom:24px;height:0"></div>
+  </div>
+  <div class="a" id="logo9" style="left:64px;top:1060px;width:520px;height:180px;background:#fff;border:4px solid #121212;border-radius:22px;box-shadow:12px 12px 0 #121212;display:flex;align-items:center;justify-content:center"><img src="assets/logo.png" style="width:440px"></div>
+  <div class="a mono" id="url9" style="left:64px;top:1290px;font-size:36px;font-weight:700;color:#fff">vvisa.in · DM "START"</div>
+</div>
+
+<div id="intro">
+  <div class="a mono" id="iday" style="left:0;width:1080px;top:470px;text-align:center;font-size:44px;letter-spacing:18px;color:#8a8a82">DAY</div>
+  <div class="a" id="inum" style="left:0;width:1080px;top:520px;text-align:center;font-weight:900;font-size:440px;letter-spacing:-20px;line-height:1;color:#f2f0e8"><span style="display:inline-block">0</span><span style="display:inline-block;color:#ff4a1c">1</span></div>
+  <div class="a" id="isub" style="left:0;width:1080px;top:1010px;text-align:center;font-size:66px;color:#f2f0e8;letter-spacing:-1px"><span class="iw">of</span> <span class="iw">knowing</span> <span class="iw" style="font-family:L;font-style:italic;color:#ff4a1c">study visa</span></div>
+  <div class="stk" id="itag" style="left:300px;top:1130px;font-size:40px;font-family:M;font-weight:700">STUDY VISA 101 · SERIES</div>
+  <div class="a" id="iline" style="left:140px;top:990px;height:6px;width:0;background:#3a3a3a;border-radius:3px"></div>
+</div>
+<!-- persistent -->
+<div id="badge">
+  <div style="position:relative;width:240px;height:140px">
+    <div style="position:absolute;left:0;top:0;width:120px;height:140px;background:#1d2a5c;border:4px solid #121212;border-radius:14px;box-shadow:6px 6px 0 #121212"><svg style="position:absolute;left:30px;top:34px" width="56" height="56" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="#f1c64a" stroke-width="9"/><ellipse cx="60" cy="60" rx="20" ry="46" fill="none" stroke="#f1c64a" stroke-width="7"/></svg><div style="position:absolute;left:0;width:112px;top:100px;text-align:center;font-family:M;font-size:13px;color:#f1c64a;font-weight:700">STUDY KIT</div></div>
+    <div id="bchip" style="position:absolute;left:96px;top:70px;background:#fff;border:3px solid #121212;border-radius:12px;padding:6px 14px;font-family:M;font-size:20px;white-space:nowrap;box-shadow:5px 5px 0 #121212;transform:rotate(-4deg)"></div>
+  </div>
+</div>
+<div id="av">
+  <img id="av_think" src="assets/av_think.png" style="width:560px"><img id="av_thumbs" src="assets/av_thumbs.png">
+  <img id="av_angry" src="assets/av_angry.png"><img id="av_sad" src="assets/av_sad.png"><img id="av_headache" src="assets/av_headache.png">
+</div>
+<div id="logoTL"><img src="assets/logo.png"></div>
+<canvas id="wipe" width="1080" height="1920"></canvas>
+
+<script src="words.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const k=(t,a,b)=>cl((t-a)/(b-a));
+const oc=x=>1-Math.pow(1-x,3);
+const ob=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ioc=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,p)=>a+(b-a)*p;
+function T(el,o){const x=o.x||0,y=o.y||0,s=o.s==null?1:o.s,r=o.r||0,rx=o.rx||0,ry=o.ry||0;el.style.transform=`perspective(1600px) translate(${x}px,${y}px) rotateX(${rx}deg) rotateY(${ry}deg) rotate(${r}deg) scale(${s})`;if(o.o!=null)el.style.opacity=o.o}
+// fly-in card: from below with 3D tilt
+function flyIn(el,t,t0,dur=.55,from='b'){const p=k(t,t0,t0+dur),e=ob(p);const o=p<=0?0:1;
+  if(from=='b')T(el,{y:(1-e)*500,rx:(1-oc(p))*-40,r:(1-e)*6,s:lerp(.8,1,e),o});
+  else if(from=='r')T(el,{x:(1-e)*900,ry:(1-oc(p))*-35,r:(1-e)*8,o});
+  else if(from=='l')T(el,{x:-(1-e)*900,ry:(1-oc(p))*35,r:-(1-e)*8,o});
+  else if(from=='s')T(el,{s:e,r:(1-e)*-12,o});
+  return p}
+function flyOut(el,t,t0,dur=.4,to='l'){const p=ioc(k(t,t0,t0+dur));if(p<=0)return false;T(el,{x:to=='l'?-1100*p:to=='r'?1100*p:0,y:to=='u'?-900*p:0,ry:to=='l'?30*p:-30*p,s:1-.15*p,o:1-p*.3});return p>=1}
+function slam(el,t,t0,base=-6){const p=k(t,t0,t0+.22);el.style.opacity=p>0?1:0;T(el,{s:lerp(2.6,1,oc(p)),r:base+(1-p)*-10})}
+function show(el,v){el.style.display=v?'':'none'}
+
+const SC=[['s1',0,'cream','// 01 — the dream · study abroad'],['s2',6.30,'cream','// 02 — the basics · what is it'],['s3',15.45,'dark','// 03 — the money · is it costly'],['s4',19.75,'cream','// 04 — budget picks · 4 options'],['s5',36.75,'dark','// 05 — the process · how to'],['s6',40.55,'cream','// 06 — step by step'],['s7',69.55,'dark','// 07 — pro tip · timing'],['s8',76.75,'cream','// 08 — the result · approved'],['s9',82.45,'red','// v-visa · vvisa.in']];
+const BG={cream:'#ecebe5',dark:'#151515',red:'#ff4a1c'};
+
+// ---------- captions as headline ----------
+const ACC=[['study','visa!'],['study','visa?'],['official','permission'],['No','visa,'],['no','classroom!'],['budget-friendly'],['Germany:'],['France:'],['Italy:'],['Poland'],['Hungary:'],['Five','simple','steps.'],['offer','letter.'],['key','document.'],['education','loan.'],['IELTS,'],['biometrics'],['three','to','six','months'],['rules','change.'],['approved?'],['adventure','begins!'],['DM','START'],['V-Visa,'],['abroad?'],['cost?']];
+const accSet=new Set();
+for(let i=0;i<WORDS.length;i++)for(const ph of ACC){if(ph.every((w,j)=>WORDS[i+j]&&WORDS[i+j][0]===w))ph.forEach((_,j)=>accSet.add(i+j))}
+const G=[];{let g=[],ch=0;WORDS.forEach((w,i)=>{g.push(i);ch+=w[0].length+1;const nx=WORDS[i+1];
+  const end=/[.?!]$/.test(w[0]);const soft=/[,:]$/.test(w[0])&&ch>30;const len=nx&&ch+nx[0].length>44;
+  if(end||soft||len||!nx){G.push(g);g=[];ch=0}})}
+const GT=G.map((g,i)=>({g,t0:WORDS[g[0]][1]-0.12,t1:G[i+1]?WORDS[G[i+1][0]][1]-0.14:99}));
+let curG=-2;
+function caps(t,dark){
+  const cap=$('cap');const gi=GT.findIndex(x=>t>=x.t0&&t<x.t1);
+  if(gi!==curG){curG=gi;cap.innerHTML='';if(gi>=0)GT[gi].g.forEach(i=>{const s=document.createElement('span');s.className='w'+(accSet.has(i)?' x':'');s.textContent=WORDS[i][0];s.dataset.i=i;cap.appendChild(s)})}
+  cap.style.color=dark?'#f2f0e8':'#121212';
+  cap.querySelectorAll('.w').forEach(s=>{const w=WORDS[+s.dataset.i];const p=k(t,w[1]-0.08,w[1]+0.16);s.style.opacity=p<=0?0:1;
+    if(!s.classList.contains('x'))s.style.color=p<1?(dark?`rgba(242,240,232,${lerp(.3,1,p)})`:`rgba(18,18,18,${lerp(.25,1,p)})`):'';
+    s.style.transform=`translateY(${(1-oc(p))*18}px)`});
+}
+
+// ---------- avatar ----------
+const AV=[[0,'think'],[1.87,'thumbs'],[3.0,'think'],[4.95,'angry'],[6.3,'think'],[8.65,'thumbs'],[13.6,'angry'],[15.45,'sad'],[17.7,'thumbs'],[36.75,'think'],[38.9,'thumbs'],[54.1,'headache'],[60.0,'think'],[63.5,'thumbs'],[69.5,'think'],[75.4,'angry'],[76.9,'thumbs'],[82.5,'think'],[84.9,'thumbs']];
+function avatar(t){let cur=AV[0];for(const a of AV)if(t>=a[0])cur=a;
+  ['think','thumbs','angry','sad','headache'].forEach(n=>$('av_'+n).style.display=n==cur[1]?'block':'none');
+  const pin=window.SKIPPIN?1:ob(k(t,0.15,0.7));const p=k(t,cur[0],cur[0]+.28);const sq=cur[0]>0&&p<1?Math.sin(p*Math.PI)*.07:0;
+  $('av').style.transform=`translateY(${(1-pin)*800+Math.sin(t*2.1)*5}px) scale(${1+sq},${1-sq}) rotate(${Math.sin(t*1.2)*1}deg)`}
+
+// ---------- halftone wipe ----------
+const wc=$('wipe').getContext('2d');
+function dots(p,col){wc.fillStyle=col;const cell=46,D=1080+1920;const ph=p<.5?p*2:(p-.5)*2;for(let y=0;y<1920+cell;y+=cell)for(let x=0;x<1080+cell;x+=cell){const d=(x+y)/D;let r;if(p<.5)r=cl((ph*1.6-d)*3.2)*cell*.75;else r=(1-cl((ph*1.6-d)*3.2))*cell*.75;if(r>.5){wc.beginPath();wc.arc(x,y,r,0,7);wc.fill()}}}
+function wipe(t){wc.clearRect(0,0,1080,1920);
+  for(let i=1;i<SC.length;i++){const ts=SC[i][1];const p=(t-(ts-.38))/.76;if(p<=0||p>=1)continue;
+    const col=BG[SC[i][2]];wc.fillStyle=col;const cell=46,D=1080+1920;
+    const ph=p<.5?p*2:(p-.5)*2;// grow then shrink
+    for(let y=0;y<1920+cell;y+=cell)for(let x=0;x<1080+cell;x+=cell){const d=(x+y)/D;let r;
+      if(p<.5)r=cl((ph*1.6-d)*3.2)*cell*.75;else r=(1-cl((ph*1.6-d)*3.2))*cell*.75;
+      if(r>.5){wc.beginPath();wc.arc(x,y,r,0,7);wc.fill()}}}}
+function sceneAt(t){let s=0;for(let i=0;i<SC.length;i++)if(t>=SC[i][1])s=i;return s}
+
+// ---------- S1 ----------
+const big1=$('big1');('STUDY ABROAD').split('').forEach((c,i)=>{const s=document.createElement('span');s.textContent=c==' '?' ':c;s.style.display='inline-block';if(i>5)s.style.color='var(--acc)';big1.appendChild(s)});
+const CITIES=['TORONTO','BERLIN','PARIS','MILAN','DUBLIN','SYDNEY','WARSAW','LYON'];
+function s1(t){
+  [...big1.children].forEach((s,i)=>{const p=k(t,.15+i*.04,.15+i*.04+.35);s.style.transform=`translateY(${(1-ob(p))*-160}px) rotate(${(1-p)*(i%2?14:-14)}deg)`;s.style.opacity=p>0?1:0});
+  $('ul1').style.width=(480*oc(k(t,.9,1.3)))+'px';
+  const up=ioc(k(t,1.8,2.2));big1.style.transform=`translateY(${-up*40}px) scale(${1-up*.35})`;big1.style.opacity=1-up;$('ul1').style.opacity=1-up;
+  const tk=$('ticket');const p=flyIn(tk,t,.5,.6,'b');if(t>1.8){const q=ioc(k(t,1.8,2.3));T(tk,{x:-30*q,y:-250*q,r:-3*q,s:1-.1*q})}
+  $('dest').textContent=t<4.9?CITIES[Math.floor(t*5)%CITIES.length]:'DREAM CAMPUS';
+  flyIn($('campus'),t,1.9,.6,'r');
+  const ga=$('gate');ga.style.opacity=t>2.9?1:0;const gp=ob(k(t,2.95,3.5));$('arm').setAttribute('transform',`rotate(${lerp(-80,0,gp)} 42 216)`);
+  slam($('stamp1'),t,4.92,-7);
+  const sh=t>5.14&&t<5.5?Math.sin(t*90)*10*(1-k(t,5.14,5.5)):0;$('s1').style.transform=`translate(${sh}px,${sh*.6}px)`;
+}
+// ---------- S2 ----------
+const DEF=[['type','STUDENT VISA',8.87],['issued by','the country',9.93],['lets you','live + study',10.39],['valid for','your course',11.88]];
+$('defrows').innerHTML=DEF.map((d,i)=>`<div id="dr${i}"><span style="color:#8a8a80;display:inline-block;width:220px">${d[0]}</span><b id="dv${i}"></b></div>`).join('');
+function s2(t){
+  const sr=$('search');flyIn(sr,t,6.45,.5,'b');
+  const qs='what is a study visa?';const n=Math.floor(qs.length*k(t,6.8,8.0));$('q').innerHTML=qs.slice(0,n)+(t<8.6&&Math.floor(t*3)%2?'<span style="color:#ff4a1c">|</span>':'');
+  $('sk1').style.width=(70*oc(k(t,8.0,8.4)))+'%';$('sk2').style.width=(52*oc(k(t,8.1,8.5)))+'%';
+  if(t>8.5){const q=ioc(k(t,8.5,8.95));T(sr,{y:-60*q,s:1-.12*q,o:1-.65*q})}
+  const df=$('def');flyIn(df,t,8.6,.55,'b');
+  DEF.forEach((d,i)=>{const r=$('dr'+i);r.style.opacity=t>d[2]-.1?1:0;const m=Math.floor(d[1].length*k(t,d[2]-.05,d[2]+.4));$('dv'+i).textContent=d[1].slice(0,m)});
+  flyIn($('pp'),t,9.1,.5,'r');slam($('ppst'),t,10.9,-10);
+  // no visa
+  const outp=ioc(k(t,13.4,13.75));if(outp>0){T(df,{x:-40*outp,y:-80*outp,s:1-.25*outp,o:1-.7*outp});T($('pp'),{x:200*outp,y:-60*outp,s:1-.3*outp,o:1-.8*outp});$('ppst').style.opacity=1-outp}
+  flyIn($('class'),t,13.55,.45,'b');
+  $('strike').style.width=(640*oc(k(t,14.47,14.75)))+'px';
+  slam($('noentry'),t,14.65,-8);
+}
+// ---------- S3 ----------
+const TL=[['€ ??','DE'],['₹ ??','FR'],['$ ??',''],['£ ??','IT'],['₹ ??',''],['€ ??','PL'],['$ ??',''],['€ ??','HU'],['₹ ??','']];
+const FLAGS={DE:['h','#111','#dd0000','#ffce00'],FR:['v','#0055a4','#fff','#ef4135'],IT:['v','#009246','#fff','#ce2b37'],PL:['h','#fff','#dc143c'],HU:['h','#ce2939','#fff','#477050']};
+function flagHTML(code){const f=FLAGS[code];const n=f.length-1;return f.slice(1).map((c,i)=>f[0]=='h'?`<i style="left:0;right:0;top:${i*100/n}%;height:${100/n+.5}%;background:${c}"></i>`:`<i style="top:0;bottom:0;left:${i*100/n}%;width:${100/n+.5}%;background:${c}"></i>`).join('')}
+TL.forEach((d,i)=>{const e=document.createElement('div');e.className='tile';e.id='tl'+i;e.style.left=(80+(i%3)*320)+'px';e.style.top=(430+Math.floor(i/3)*290)+'px';e.innerHTML=`<div class="mono">▶ ${d[0]}</div>${d[1]?`<div class="flag" style="left:40px;top:70px;width:166px;height:110px;display:none">${flagHTML(d[1])}</div><div class="a mono" style="left:16px;bottom:14px;font-size:22px;color:#4fd08a;display:none">${d[1]} · cost ▼</div>`:''}`;$('tiles').appendChild(e)});
+function s3(t){
+  TL.forEach((d,i)=>{const e=$('tl'+i);const p=k(t,15.5+i*.06,15.5+i*.06+.3);const flick=t<16.4&&Math.floor(t*14+i)%3==0;e.style.opacity=p*(flick?.5:1);
+    const fp=k(t,17.75+i*.07,17.75+i*.07+.3);const fl=d[1]!='';
+    e.style.transform=`scaleX(${fl&&fp>0&&fp<1?Math.abs(Math.cos(fp*Math.PI)):1})`;
+    if(fl){const on=fp>.5;e.children[1].style.display=on?'':'none';e.children[2].style.display=on?'':'none';e.style.background=on?'#2a2a2a':'#232323';e.style.borderColor=on?'#ff4a1c':'#2e2e2e';e.children[0].style.display=on?'none':''}
+    else e.style.opacity=p*(t>17.75?lerp(1,.35,k(t,17.75,18.1)):1)*(flick?.5:1)});
+  const b=$('bub3');flyIn(b,t,15.9,.45,'s');if(t>17.6){const q=ioc(k(t,17.6,17.9));T(b,{y:-200*q,s:1-.3*q,o:1-q})}
+}
+// ---------- S4 ----------
+const CT=[{t:20.02,f:['DE'],nm:'GERMANY',file:'germany.file',tags:['public unis','little / no tuition'],tagT:[21.51,22.78],bar:.2},
+ {t:24.64,f:['FR'],nm:'FRANCE',file:'france.file',tags:['public unis','low, govt-set fees'],tagT:[25.52,27.04],bar:.32},
+ {t:28.92,f:['IT'],nm:'ITALY',file:'italy.file',tags:['affordable fees','regional scholarships'],tagT:[29.82,31.17],bar:.3},
+ {t:32.55,f:['PL','HU'],nm:'POLAND + HUNGARY',file:'poland-hungary.file',tags:['low fees','low living costs'],tagT:[34.33,35.25],bar:.22}];
+let curC=-1;
+CT.forEach((c,i)=>{c.f.forEach((code,j)=>{const m=document.createElement('div');m.className='flag';m.id='mf'+i+'_'+j;m.style.cssText=`left:${i*150+j*58}px;top:0;width:${c.f.length>1?100:130}px;height:${c.f.length>1?66:86}px;`;m.innerHTML=flagHTML(code);$('minis').appendChild(m)})});
+function s4(t){
+  let ci=0;CT.forEach((c,i)=>{if(t>=c.t-.3)ci=i});const c=CT[ci];
+  if(ci!==curC){curC=ci;$('ctyfile').textContent=c.file;$('ctyn').textContent='0'+(ci+1)+' / 04';$('cflag').innerHTML=flagHTML(c.f[0]);show($('cflag2'),c.f.length>1);if(c.f[1])$('cflag2').innerHTML=flagHTML(c.f[1]);
+    $('cname').innerHTML=c.nm.split('').map(ch=>`<span style="display:inline-block">${ch==' '?'&nbsp;':ch}</span>`).join('');$('cname').style.fontSize=c.nm.length>10?'86px':'104px';
+    $('ctags').innerHTML=c.tags.map((x,i)=>`<div class="chip" id="tg${i}" style="font-size:32px;margin-bottom:16px;display:block;width:max-content">${x}</div>`).join('')}
+  const cty=$('cty');
+  if(ci==0)flyIn(cty,t,19.85,.55,'b');else{const p=k(t,c.t-.3,c.t+.2);T(cty,{ry:p<.5?-90*ioc(p*2):90*(1-ioc((p-.5)*2)),s:1-Math.sin(p*Math.PI)*.08})}
+  [...$('cname').children].forEach((s,i)=>{const p=k(t,c.t+.05+i*.035,c.t+.05+i*.035+.3);s.style.transform=`translateY(${(1-ob(p))*-90}px)`;s.style.opacity=p>0?1:0});
+  $('cflag').style.transform=`rotate(${(1-ob(k(t,c.t,c.t+.4)))*-25}deg) scale(${ob(k(t,c.t,c.t+.4))})`;
+  if(c.f[1])$('cflag2').style.transform=`rotate(${8+(1-ob(k(t,33.4,33.8)))*25}deg) scale(${ob(k(t,33.4,33.8))})`;
+  c.tags.forEach((x,i)=>{const e=$('tg'+i);if(!e)return;const p=k(t,c.tagT[i]-.1,c.tagT[i]+.2);e.style.opacity=p>0?1:0;e.style.transform=`translateX(${(1-ob(p))*-60}px)`;e.className='chip'+(i==1&&t>c.tagT[1]?' on':'')});
+  $('cbar').style.width=(100*c.bar*oc(k(t,c.tagT[1],c.tagT[1]+.6)))+'%';$('clow').style.opacity=k(t,c.tagT[1]+.4,c.tagT[1]+.6);
+  CT.forEach((cc,i)=>cc.f.forEach((_,j)=>{const m=$('mf'+i+'_'+j);const p=k(t,cc.t+.6,cc.t+1.0);m.style.opacity=p>0?1:0;m.style.transform=`translateY(${(1-ob(p))*120}px) rotate(${(j?6:-4)}deg)`}));
+  $('foot4').style.opacity=k(t,21,21.5);
+}
+// ---------- S5 ----------
+const SL=['course','offer','funds','docs','apply'];
+SL.forEach((l,i)=>{const e=document.createElement('div');e.id='sl'+i;e.className='a';const x=i<3?80+i*320:240+(i-3)*320,y=i<3?440:780;e.style.cssText=`left:${x}px;top:${y}px;width:280px;height:300px;border:3px dashed #3a3a3a;border-radius:22px;`;
+  e.innerHTML=`<div class="a mono" style="left:0;right:0;top:120px;text-align:center;font-size:50px;color:#444">+</div><div class="a" id="slc${i}" style="inset:-3px;background:#f3f1ea;border:4px solid #121212;border-radius:22px;box-shadow:10px 10px 0 #ff4a1c"><div class="a" style="left:24px;top:14px;font-size:150px;font-weight:900;color:#ff4a1c;line-height:1">${i+1}</div><div class="a mono" style="left:24px;bottom:22px;font-size:30px;font-weight:700">${l}</div></div>`;$('slots').appendChild(e)});
+function s5(t){SL.forEach((l,i)=>{const e=$('sl'+i);e.style.opacity=k(t,36.9+i*.06,37.2+i*.06);const c=$('slc'+i);const p=k(t,38.96+i*.13,38.96+i*.13+.35);c.style.opacity=p>0?1:0;c.style.transform=`perspective(1200px) rotateY(${(1-oc(p))*-90}deg) scale(${lerp(.8,1,ob(p))})`})}
+// ---------- S6 ----------
+const ST=[{t:40.55,n:1,file:'universities.app',lab:'choose'},{t:44.35,n:2,file:'inbox · admissions',lab:'offer letter'},{t:48.9,n:3,file:'funds-check.pdf',lab:'afford it'},{t:54.1,n:4,file:'documents.check',lab:'documents'},{t:63.45,n:5,file:'visa-portal.gov',lab:'apply'}];
+const DOCS=[['Passport',56.65],['Offer letter',57.89],['Financial proof',59.15],['IELTS / English test',60.7],['Photos',62.39]];
+let curS=0;
+function stepBuild(n){const B=$('stpbody');
+  if(n==1)B.innerHTML=['MSc Data Science','MBA · Business','BEng Mechanical','MA Design'].map((x,i)=>`<div class="row" id="u${i}" style="top:${40+i*120}px"><div class="ck" id="uc${i}" style="background:#fff"></div>${x}<span class="mono" style="margin-left:auto;font-size:22px;font-weight:400;color:#8a8a80">entry req ✓ · deadline</span></div>`).join('')+`<div class="a" id="apply" style="left:30px;top:540px;width:888px;height:110px;border:4px solid #121212;border-radius:20px;background:#ff4a1c;color:#fff;font-size:48px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:8px 8px 0 #121212">APPLY</div><svg class="a" id="cur" style="left:0;top:0" width="60" height="70" viewBox="0 0 60 70"><path d="M5 5 L5 55 L18 43 L28 65 L38 60 L28 39 L46 39Z" fill="#fff" stroke="#121212" stroke-width="5" stroke-linejoin="round"/></svg>`;
+  if(n==2)B.innerHTML=`<div class="row" id="mail" style="top:40px;height:120px"><div class="ck" style="background:#ff4a1c;width:28px;height:28px;border-width:3px"></div><div><div style="font-size:34px">Admissions Office</div><div class="mono" style="font-size:24px;font-weight:400;color:#6c6c64">Re: Your application — Offer Letter</div></div><span class="mono" style="margin-left:auto;font-size:22px;color:#8a8a80">now</span></div>
+  <div class="a" id="letter" style="left:150px;top:210px;width:650px;height:440px;background:#fff;border:4px solid #121212;border-radius:16px;box-shadow:10px 10px 0 #121212;padding:40px"><div class="mono" style="font-size:24px;color:#ff4a1c;font-weight:700">OFFER LETTER</div><div style="font-size:52px;font-weight:900;margin-top:10px">Congratulations!</div><div class="skel" style="width:90%;margin-top:30px"></div><div class="skel" style="width:75%"></div><div class="skel" style="width:82%"></div></div>
+  <div class="stk" id="keydoc" style="left:300px;top:560px;font-size:52px">🔑 KEY DOCUMENT</div>`;
+  if(n==3)B.innerHTML=`<div class="a mono" style="left:40px;top:40px;font-size:26px;color:#8a8a80">REQUIRED: tuition + living costs</div>
+  <div class="a" style="left:40px;top:90px;width:870px;height:90px;border:4px solid #121212;border-radius:45px;overflow:hidden;background:#fff"><div id="fund" style="height:100%;width:0;background:#1f9d55"></div></div>
+  <div class="a" style="left:690px;top:76px;width:6px;height:118px;background:#ff4a1c"></div><div class="a mono" style="left:600px;top:200px;font-size:22px;color:#ff4a1c;font-weight:700">required ▲</div>
+  <div class="a" style="left:40px;top:280px"><div class="chip" id="f1" style="font-size:36px;padding:14px 26px">🏦 bank statements</div><span class="mono" style="font-size:34px;margin:0 20px" id="f0">or</span><div class="chip" id="f2" style="font-size:36px;padding:14px 26px">🎓 education loan</div></div>
+  <div class="stk" id="fok" style="left:220px;top:440px;font-size:76px;background:#1f9d55">FUNDS OK ✓</div>`;
+  if(n==4)B.innerHTML=`<div class="a mono" style="left:40px;top:34px;font-size:26px;color:#8a8a80">collecting documents <b id="dcount" style="color:#ff4a1c">0/5</b></div>`+DOCS.map((d,i)=>`<div class="row" id="d${i}" style="top:${90+i*118}px"><div class="ck" id="dc${i}"></div>${d[0]}<span class="mono" id="ds${i}" style="margin-left:auto;font-size:22px;font-weight:400;color:#8a8a80">waiting</span></div>`).join('');
+  if(n==5)B.innerHTML=`<div class="a" style="left:110px;top:150px;width:700px;height:12px;background:#d9d7cf;border-radius:6px"><div id="pline" style="height:100%;width:0;background:#ff4a1c;border-radius:6px"></div></div>`+['apply online','pay visa fee','biometrics / interview'].map((x,i)=>`<div class="a" style="left:${70+i*350}px;top:96px;width:120px;text-align:center"><div class="ck" id="pn${i}" style="width:120px;height:120px;font-size:56px;background:#fff;border-width:5px">${i+1}</div></div><div class="a mono" style="left:${30+i*330}px;top:240px;width:260px;text-align:center;font-size:26px;font-weight:700">${x}</div>`).join('')+`
+  <svg class="a" id="fp" style="left:360px;top:330px" width="200" height="200" viewBox="0 0 200 200"><g fill="none" stroke="#121212" stroke-width="9" stroke-linecap="round"><path d="M100 30 a70 70 0 0 1 70 70"/><path d="M100 60 a40 40 0 0 1 40 40 v30"/><path d="M60 80 a50 50 0 0 0 -10 40 v30"/><path d="M100 95 v60"/><path d="M40 60 a85 85 0 0 1 30 -25"/></g></svg>
+  <div class="stk" id="subm" style="left:560px;top:520px;font-size:48px;background:#1f9d55">SUBMITTED ✓</div>`;
+}
+function s6(t){
+  let si=0;ST.forEach((s,i)=>{if(t>=s.t-.25)si=i});const s=ST[si];
+  if(curS!==s.n){curS=s.n;stepBuild(s.n);$('stpfile').textContent=s.file;$('stpn').textContent=s.n+'/5'}
+  const w=$('stp');if(si==0)flyIn(w,t,40.6,.55,'b');else{const p=k(t,s.t-.25,s.t+.25);T(w,{ry:p<.5?-90*ioc(p*2):90*(1-ioc((p-.5)*2)),s:1-Math.sin(p*Math.PI)*.06})}
+  const B=$('stpbody');
+  if(s.n==1){[0,1,2,3].forEach(i=>{const p=k(t,40.8+i*.1,41.1+i*.1);$('u'+i).style.opacity=p;$('u'+i).style.transform=`translateX(${(1-ob(p))*-60}px)`});
+    const cx=lerp(700,300,ioc(k(t,41.5,42.3))),cy=lerp(560,180,ioc(k(t,41.5,42.3)));const cx2=lerp(cx,460,ioc(k(t,42.6,43.1))),cy2=lerp(cy,590,ioc(k(t,42.6,43.1)));
+    $('cur').style.left=cx2+'px';$('cur').style.top=cy2+'px';
+    const sel=t>42.35;$('u1').style.background=sel?'#ffe3da':'#fff';$('uc1').style.background=sel?'#ff4a1c':'#fff';$('uc1').textContent=sel?'✓':'';
+    const ap=$('apply');const ok=t>43.2;ap.style.background=ok?'#1f9d55':'#ff4a1c';ap.textContent=ok?'APPLIED ✓':'APPLY';ap.style.transform=`scale(${t>43.15&&t<43.35?.94:1})`}
+  if(s.n==2){const m=$('mail');const p=k(t,44.5,44.9);m.style.transform=`translateY(${(1-ob(p))*-120}px)`;m.style.opacity=p;
+    const l=$('letter');const lp=k(t,45.7,46.2);l.style.opacity=lp>0?1:0;l.style.transform=`translateY(${(1-ob(lp))*400}px) rotate(${(1-lp)*-6}deg)`;
+    slam($('keydoc'),t,47.5,-5)}
+  if(s.n==3){$('fund').style.width=(78*oc(k(t,50.0,51.3)))+'%';$('f1').className='chip'+(t>51.39?' on':'');$('f2').className='chip'+(t>52.35?' on':'');
+    [$('f1'),$('f0'),$('f2')].forEach((e,i)=>{const p=k(t,[51.3,52.0,52.3][i],[51.6,52.2,52.6][i]);e.style.opacity=p>0?1:0;e.style.display='inline-block';e.style.transform=`scale(${ob(p)})`});slam($('fok'),t,52.95,-4)}
+  if(s.n==4){let c=0;DOCS.forEach((d,i)=>{const p=k(t,55.0+i*.12,55.3+i*.12);const r=$('d'+i);r.style.opacity=p;r.style.transform=`translateX(${(1-ob(p))*80}px)`;
+      const done=t>d[1]+.1,act=!done&&t>d[1]-.6;if(done)c++;const ck=$('dc'+i);ck.style.background=done?'#1f9d55':act?'#ff4a1c':'#fff';ck.textContent=done?'✓':act?'…':'';$('ds'+i).textContent=done?'done':act?'checking':'waiting';$('ds'+i).style.color=done?'#1f9d55':act?'#ff4a1c':'#8a8a80';r.style.borderColor=act?'#ff4a1c':'#121212'});
+    $('dcount').textContent=c+'/5'}
+  if(s.n==5){const tt=[64.61,65.75,67.14];tt.forEach((x,i)=>{const done=t>x+.2,act=t>x-.15;const e=$('pn'+i);e.style.background=done?'#1f9d55':act?'#ff4a1c':'#fff';e.style.color=done||act?'#fff':'#121212';e.textContent=done?'✓':(i+1);e.style.transform=`scale(${act&&!done?1.1:1})`});
+    $('pline').style.width=(100*cl((t-64.61)/(67.4-64.61)))+'%';
+    const fp=$('fp');fp.style.opacity=k(t,67.2,67.5);fp.querySelectorAll('path').forEach((p,i)=>{p.style.strokeDasharray=300;p.style.strokeDashoffset=300*(1-oc(k(t,67.3+i*.1,67.9+i*.1)))});
+    slam($('subm'),t,68.55,-4)}
+  $('hl').textContent=`// 06 — step ${s.n} · ${s.lab}`;
+}
+// ---------- S7 ----------
+const MO=['J','F','M','A','M','J','J','A','S','O','N','D'];
+$('months').innerHTML=MO.map((m,i)=>`<div class="a" id="mo${i}" style="left:${i*74}px;top:0;width:62px;height:200px;border:3px solid #121212;border-radius:12px;background:#fff;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;font-family:M;font-weight:700;font-size:26px">${m}</div>`).join('')+`<div class="a mono" style="left:${9*74-10}px;top:-4px;width:84px;font-size:18px;text-align:center;color:#fff;background:#121212;border-radius:8px">INTAKE</div>`;
+function s7(t){
+  slam($('tipstk'),t,69.9,5);
+  const c=$('cal');flyIn(c,t,70.7,.5,'b');
+  MO.forEach((m,i)=>{const e=$('mo'+i);const hi=i>=3&&i<=6;const p=k(t,71.15+(6-i)*.1,71.35+(6-i)*.1);e.style.background=hi&&p>0?'#ff4a1c':i==9?'#121212':'#fff';e.style.color=hi&&p>0||i==9?'#fff':'#121212';e.style.height=(hi?lerp(200,230,ob(p)):200)+'px';e.style.marginTop=(hi?-lerp(0,30,ob(p)):0)+'px'});
+  $('callab').style.opacity=k(t,71.9,72.2);
+  if(t>72.8){const q=ioc(k(t,72.8,73.2));T(c,{y:-110*q,s:1-.12*q})}
+  const b=$('brow');flyIn(b,t,73.0,.5,'b');
+  const u='official embassy website';$('url').textContent=u.slice(0,Math.floor(u.length*k(t,73.3,74.4)));
+  const ok=$('ok7');const op=k(t,74.4,74.7);ok.style.opacity=op;ok.style.transform=`scale(${ob(op)})`;
+  $('old7').style.opacity=k(t,74.9,75.1);$('st7').style.width=(470*oc(k(t,75.45,75.75)))+'px';$('new7').style.opacity=k(t,75.85,76.1);
+  slam($('rules'),t,75.6,-5);
+}
+// ---------- S8 ----------
+function s8(t){
+  flyIn($('vcard'),t,76.9,.55,'b');slam($('appr'),t,77.5,-9);
+  const bg=$('bag');const bp=k(t,78.96,79.3);bg.style.opacity=bp>0?1:0;bg.style.transform=`scale(${ob(bp)}) rotate(${Math.sin(t*6)*3}deg)`;
+  const fp=ioc(k(t,80.6,82.4));const X=x=>lerp(250,1250,x),Y=x=>150-Math.sin(x*Math.PI*.8)*120-x*60;
+  $('pl').setAttribute('transform',`translate(${X(fp)},${Y(fp)}) rotate(${-25})`);$('pl').style.opacity=t>80.6?1:0;
+  let d='';for(let i=0;i<=40;i++){const x=fp*i/40;d+=(i?'L':'M')+X(x)+' '+Y(x)}$('trail').setAttribute('d',fp>0?d:'');
+  if(t>80.5){const q=ioc(k(t,80.5,80.9));T(bg,{x:120*q,y:-30*q,s:lerp(1,.0,k(t,80.9,81.1)),o:1-k(t,80.9,81.1)})}
+}
+// ---------- S9 ----------
+function s9(t){
+  flyIn($('dmw'),t,82.6,.55,'b');
+  [['b1',82.9],['b2',85.05],['b3',87.3]].forEach(([id,x])=>{const p=k(t,x,x+.3);const e=$(id);e.style.opacity=p>0?1:0;e.style.transform=`translateY(${(1-ob(p))*40}px) scale(${lerp(.7,1,ob(p))})`});
+  flyIn($('logo9'),t,86.15,.5,'s');$('url9').style.opacity=k(t,86.6,87.0);
+}
+
+const BCH=[[0,''],[6.6,'01 · the basics'],[15.45,'02 · the money'],[19.75,'03 · budget picks'],[36.75,'04 · the process'],[40.55,'step 1/5'],[44.35,'step 2/5'],[48.9,'step 3/5'],[54.1,'step 4/5'],[63.45,'step 5/5 ✓'],[69.55,'pro tip'],[76.75,'approved ✓'],[82.45,'DM "START"']];
+const FN=[s1,s2,s3,s4,s5,s6,s7,s8,s9];
+function render(t){
+  const si=sceneAt(t);const mode=SC[si][2];
+  $('bg').style.background=BG[mode];
+  SC.forEach((s,i)=>{$(s[0]).style.display=i==si?'block':'none'});
+  FN[si](t);
+  const dark=mode!='cream';
+  if(si!=5)$('hl').textContent=SC[si][3];
+  const steps=t<40.55?0:t<44.35?1:t<48.9?2:t<54.1?3:t<63.45?4:5;
+  $('hr').innerHTML=`DAY 01 · <b>${steps}</b>/5`;
+  $('hdr').style.color=mode=='red'?'#fff':dark?'#8a8a82':'#7a7a72';$('hr').querySelector('b').style.color=mode=='red'?'#121212':'';
+  caps(t,dark);
+  let bc='';for(const b of BCH)if(t>=b[0])bc=b[1];$('bchip').textContent=bc;
+  const bp=ob(k(t,6.6,7.0));$('badge').style.transform=`translateY(${(1-bp)*300}px)`;$('badge').style.opacity=t>6.55?1:0;
+  const pulse=BCH.find(b=>b[0]>0&&t>=b[0]&&t<b[0]+.3);$('bchip').style.transform=`rotate(-4deg) scale(${pulse?1+Math.sin(k(t,pulse[0],pulse[0]+.3)*Math.PI)*.15:1})`;
+  avatar(t);wipe(t);
+}
+window.render=render;
+const INTRO=3.0;
+function intro(T){
+  ['s1','s2','s3','s4','s5','s6','s7','s8','s9'].forEach(id=>$(id).style.display='none');
+  $('intro').style.display='block';$('bg').style.background='#151515';$('cap').innerHTML='';curG=-2;
+  $('hl').textContent='// series · study visa 101';$('hr').innerHTML='DAY <b>01</b>';$('hdr').style.color='#8a8a82';
+  $('badge').style.opacity=0;
+  $('iday').style.opacity=k(T,.15,.4);$('iday').style.letterSpacing=lerp(40,18,oc(k(T,.15,.6)))+'px';
+  [...$('inum').children].forEach((c,i)=>{const p=k(T,.3+i*.16,.3+i*.16+.35);c.style.opacity=p>0?1:0;c.style.transform=`translateY(${(1-ob(p))*-420}px) rotate(${(1-p)*(i?16:-16)}deg)`});
+  const sh=T>.82&&T<1.1?Math.sin(T*90)*12*(1-k(T,.82,1.1)):0;$('inum').style.marginLeft=sh+'px';
+  $('iline').style.width=(800*oc(k(T,.9,1.3)))+'px';
+  [...document.querySelectorAll('.iw')].forEach((w,i)=>{const p=k(T,1.05+i*.18,1.05+i*.18+.3);w.style.display='inline-block';w.style.opacity=p;w.style.transform=`translateY(${(1-oc(p))*30}px)`});
+  slam($('itag'),T,1.75,-4);
+  // avatar
+  ['think','thumbs','angry','sad','headache'].forEach(n=>$('av_'+n).style.display=n=='thumbs'?'block':'none');
+  const pin=ob(k(T,.4,.95));$('av').style.transform=`translateY(${(1-pin)*800+Math.sin(T*2.1)*5}px)`;
+  const lp=ob(k(T,.05,.45));$('logoTL').style.transform=`scale(${lp}) rotate(${(1-lp)*-10}deg)`;
+}
+window.renderFull=function(T){
+  wc.clearRect(0,0,1080,1920);
+  if(T<INTRO){intro(T)}else{$('intro').style.display='none';window.SKIPPIN=true;render(T-INTRO);$('logoTL').style.transform='none'}
+  const p=(T-(INTRO-.38))/.76;if(p>0&&p<1)dots(p,'#ecebe5');
+};
+
+</script></body></html>

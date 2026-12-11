@@ -1,0 +1,462 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'BC';font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2)}
+@font-face{font-family:'BC';font-weight:800;src:url(fonts/barlow-condensed-latin-800-normal.woff2)}
+@font-face{font-family:'LX';font-weight:600;src:url(fonts/lexend-latin-600-normal.woff2)}
+@font-face{font-family:'LX';font-weight:800;src:url(fonts/lexend-latin-800-normal.woff2)}
+@font-face{font-family:'LX';font-weight:900;src:url(fonts/lexend-latin-900-normal.woff2)}
+@font-face{font-family:'PM';font-weight:700;src:url(fonts/ibm-plex-mono-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#14122B}
+body{font-family:'LX','DejaVu Sans',sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+.world{position:absolute;inset:0;overflow:hidden}
+.w-map{background:linear-gradient(170deg,#FCFAF4 0%,#F3EFE4 55%,#E7E1D2 100%)}
+.w-tunnel{background:radial-gradient(ellipse at 50% 58%,#2E1F55 0%,#1A1233 45%,#0A0716 100%)}
+.w-lime{background:linear-gradient(160deg,#DDFB6A 0%,#B8EC2C 50%,#86CB0A 100%)}
+.deco{position:absolute;inset:0}
+#nw{position:absolute;inset:0;display:none;z-index:40}
+#edge{position:absolute;inset:0;display:none;z-index:41}
+#logo{position:absolute;left:36px;top:46px;z-index:90;background:#fff;border-radius:26px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#logo img{height:64px;display:block}
+#head{position:absolute;left:0;right:0;top:190px;z-index:30;text-align:center;font-family:'BC';font-weight:800;font-size:110px;line-height:1.05;letter-spacing:1px}
+#scenes{position:absolute;inset:0;z-index:20}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.card{position:absolute;background:#FFFFFF;border-radius:26px;box-shadow:0 16px 36px rgba(20,18,43,.25)}
+.bc{font-family:'BC';font-weight:800}
+.lx{font-family:'LX';font-weight:900}
+.lbl{font-family:'PM';font-weight:700;letter-spacing:3px;font-size:26px}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;font-family:'LX';font-weight:900;border-radius:999px;padding:10px 32px;box-shadow:0 10px 22px rgba(0,0,0,.22);white-space:nowrap}
+.stamp{position:absolute;font-family:'BC';font-weight:800;border:8px solid;border-radius:16px;padding:0 24px;letter-spacing:3px;white-space:nowrap;background:rgba(255,255,255,.94)}
+#cap{position:absolute;left:40px;right:40px;top:1290px;height:250px;z-index:50;display:flex;align-items:center;justify-content:center}
+#capbox{background:rgba(255,255,255,.96);border-radius:24px;padding:44px 44px 30px;box-shadow:0 14px 34px rgba(10,8,25,.38);text-align:center;font-weight:800;font-size:52px;line-height:1.32;color:#14122B;max-width:1000px;position:relative}
+#capbox .ln{display:block;white-space:nowrap}
+.w{position:relative;display:inline-block;white-space:pre}
+.wi{display:inline-block;position:relative;z-index:1}
+#capbox .rail{position:absolute;left:0;right:0;top:0;height:16px;border-radius:24px 24px 0 0}
+#capbox .dtag{position:absolute;left:34px;top:-34px;background:#14122B;color:#fff;font-family:'PM';font-weight:700;font-size:28px;padding:6px 18px 6px 12px;border-radius:999px;letter-spacing:2px;display:flex;align-items:center;gap:10px}
+#av{position:absolute;right:16px;bottom:34px;width:380px;height:400px;z-index:55;overflow:hidden}
+#av img{position:absolute;bottom:14px;left:50%;max-width:350px;max-height:350px;transform-origin:50% 100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.30))}
+#avfx{position:absolute;left:0;bottom:0;width:380px;height:400px;overflow:visible}
+#prog{position:absolute;left:24px;top:1600px;width:680px;height:250px;z-index:45}
+#op{position:absolute;inset:0;z-index:70}
+</style></head><body><div id="stage">
+<div class="world w-tunnel" id="wA"><div class="deco" id="decoA"></div></div>
+<div id="nw"><div class="world" id="nww"><div class="deco" id="nwd"></div></div></div>
+<svg id="edge" width="1080" height="1920"></svg>
+<div id="scenes"></div>
+<div id="head"></div>
+<svg id="prog" viewBox="0 0 680 250"></svg>
+<div id="cap"><div id="capbox"></div></div>
+<div id="av"><svg id="avfx" viewBox="0 0 380 400"></svg></div>
+<div id="logo"><img src="logo.png"></div>
+<div id="op"></div>
+</div>
+<script src="words.js"></script>
+<script>
+const OP=3.0;
+const $=id=>document.getElementById(id);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry32(2525);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const pr=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const spring=(p,z=6,f=3.2)=>p<=0?0:p>=1?1:1-Math.exp(-z*p)*Math.cos(f*Math.PI*p);
+const CHs=window.CH; const C=i=>CHs[i].ks+OP; const W=(i,k)=>CHs[i].wt[Math.min(k,CHs[i].wt.length-1)]+OP; const KE=i=>CHs[i].ke+OP;
+const VEND=KE(CHs.length-1); const DUR=Math.ceil((VEND+1.8)*30)/30; window.DUR=DUR;
+const EVT=[];const EV=(t,k)=>EVT.push([+t.toFixed(3),k]);window.EVT=EVT;
+const INK='#14122B',MAG='#E5007E',TEAL='#00A19A',ORG='#F28C00',BLU='#2B59C3',YEL='#FFC20E',LIME='#9BDB12',GRY='#7B7890',PAP='#F3EFE4';
+const LINEC=[MAG,TEAL,ORG,BLU,YEL];
+// ---------- worlds + deco ----------
+const WC={map:'w-map',tunnel:'w-tunnel',lime:'w-lime'};
+// metro lines: orthogonal + 45deg polylines
+function mkLine(){const pts=[];let x=-80,y=200+R()*1500;const horiz=R()<.6;if(!horiz){x=100+R()*880;y=-80}pts.push([x,y]);
+ for(let k=0;k<6;k++){const L=180+R()*320;const dirs=horiz?[[1,0],[1,1],[1,-1]]:[[0,1],[1,1],[-1,1]];const d=dirs[(R()*3)|0];x+=d[0]*L*(d[1]?.7:1);y+=d[1]*L*(d[0]?.7:1);pts.push([x,y])}
+ return pts}
+const MLINES=LINEC.map(c=>({c,pts:mkLine(),v:.04+R()*.05,ph:R()}));
+function polyLen(p){let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L}
+function polyAt(p,f){const L=polyLen(p)*f;let a=0;for(let i=1;i<p.length;i++){const s=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(a+s>=L){const q=(L-a)/s;return[p[i-1][0]+(p[i][0]-p[i-1][0])*q,p[i-1][1]+(p[i][1]-p[i-1][1])*q]}a+=s}return p[p.length-1]}
+const STREAK=[...Array(46)].map(()=>({y:R()*1920,l:120+R()*380,v:1400+R()*1800,x:R()*1400,o:.08+R()*.25,c:R()<.25?ORG:R()<.4?'#8C7CFF':'#FFFFFF'}));
+const ROUND=[...Array(9)].map(()=>({x:R()*1080,y:R()*1920,s:.5+R()*.7,v:40+R()*40,r:R()*360}));
+function deco(w,t){let s='<svg width="1080" height="1920" style="position:absolute;inset:0">';
+ if(w==='map'){
+  s+='<g stroke="rgba(20,18,43,.05)" stroke-width="2">';for(let x=0;x<=1080;x+=90)s+=`<line x1="${x}" y1="0" x2="${x}" y2="1920"/>`;for(let y=0;y<=1920;y+=90)s+=`<line x1="0" y1="${y}" x2="1080" y2="${y}"/>`;s+='</g>';
+  for(const m of MLINES){const d=m.pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(0)+' '+p[1].toFixed(0)).join(' ');
+   s+=`<path d="${d}" fill="none" stroke="${m.c}" stroke-opacity=".20" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>`;
+   m.pts.slice(1,-1).forEach((p,i)=>{const pul=1+.25*Math.max(0,Math.sin(t*2.2+i*1.7+m.ph*6));s+=`<circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="${(15*pul).toFixed(1)}" fill="#fff" stroke="${INK}" stroke-opacity=".22" stroke-width="6"/>`});
+   const f=((t*m.v+m.ph)%1);const q=polyAt(m.pts,f);s+=`<rect x="${(q[0]-22).toFixed(1)}" y="${(q[1]-11).toFixed(1)}" width="44" height="22" rx="11" fill="${m.c}" opacity=".55"/>`}
+ }else if(w==='tunnel'){
+  const VX=540,VY=1120;
+  // rails converging
+  s+=`<g stroke="rgba(160,140,255,.16)" stroke-width="6">`;[-1,1].forEach(sd=>{s+=`<line x1="${VX+sd*30}" y1="${VY}" x2="${VX+sd*900}" y2="2000"/>`;s+=`<line x1="${VX+sd*30}" y1="${VY}" x2="${VX+sd*900}" y2="-200" stroke-opacity=".5"/>`});s+='</g>';
+  // tunnel rings flying toward the viewer
+  for(let k=0;k<7;k++){const z=((t*.42+k/7)%1);const sc=.05+Math.pow(z,2.4)*3.2;const w2=560*sc,h2=700*sc;s+=`<rect x="${(VX-w2).toFixed(1)}" y="${(VY-h2).toFixed(1)}" width="${(2*w2).toFixed(1)}" height="${(2*h2).toFixed(1)}" rx="${(140*sc).toFixed(1)}" fill="none" stroke="#9C8CFF" stroke-opacity="${(.22*Math.sin(Math.PI*z)).toFixed(3)}" stroke-width="${(6+18*z).toFixed(1)}"/>`;
+   if(k%2===0)s+=`<circle cx="${(VX-w2*.92).toFixed(1)}" cy="${(VY-h2*.2).toFixed(1)}" r="${(3+10*z).toFixed(1)}" fill="${ORG}" opacity="${(.7*Math.sin(Math.PI*z)).toFixed(2)}"/><circle cx="${(VX+w2*.92).toFixed(1)}" cy="${(VY-h2*.2).toFixed(1)}" r="${(3+10*z).toFixed(1)}" fill="${ORG}" opacity="${(.7*Math.sin(Math.PI*z)).toFixed(2)}"/>`}
+  // speed streaks
+  for(const st of STREAK){const x=((st.x-t*st.v)%1600+1600)%1600-260;s+=`<line x1="${x.toFixed(1)}" y1="${st.y.toFixed(0)}" x2="${(x+st.l).toFixed(1)}" y2="${st.y.toFixed(0)}" stroke="${st.c}" stroke-opacity="${st.o.toFixed(2)}" stroke-width="4" stroke-linecap="round"/>`}
+ }else{
+  // CTA lime: rotating station signs + a looping dashed metro line
+  for(let k=0;k<3;k++){const y=380+k*560;s+=`<path d="M-50 ${y} H300 L520 ${y+220} H1130" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="26" stroke-dasharray="60 30" stroke-dashoffset="${(-t*160-k*40).toFixed(1)}" stroke-linejoin="round"/>`}
+  for(const r of ROUND){const y=((r.y-t*r.v)%2050+2050)%2050-60;s+=`<g transform="translate(${r.x.toFixed(1)} ${y.toFixed(1)}) rotate(${(r.r+t*25).toFixed(1)}) scale(${r.s.toFixed(2)})" opacity=".35"><path d="M-40 -40 H40 L56 0 L40 40 H-40 L-56 0Z" fill="none" stroke="${INK}" stroke-width="7"/><circle r="14" fill="${INK}"/></g>`}
+ }
+ return s+'</svg>'}
+function setWorld(el,w){el.className='world '+WC[w]}
+// ---------- motion helpers (day 25 set) ----------
+// STATION-STOP: rides in fast from the side with speed lines, brakes, leans forward and rocks back
+function dock(el,t,a,d=.8,dir=1){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=1;const q=cl(p/.6);const x=dir*1200*(1-eo(q));
+ const lean=p<.6?dir*-10*(1-q):dir*9*Math.exp(-6*(p-.6))*Math.sin((p-.6)*22);el.style.transformOrigin='50% 100%';el.style.transform=`translateX(${x.toFixed(1)}px) skewX(${lean.toFixed(2)}deg)`;
+ el.style.filter=p<.5?`blur(${(8*(1-p/.5)).toFixed(1)}px)`:'none'}
+// DOOR-SLIDE: two doors slide apart from the centre to reveal the element
+function doors(el,t,a,d=.55){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=1;const k=50*(1-eo(p));el.style.clipPath=p>=1?'none':`inset(0 ${k.toFixed(1)}% 0 ${k.toFixed(1)}%)`;el.style.transform=`scale(${(1+.04*Math.sin(Math.PI*p)).toFixed(3)})`}
+// HANG-SWING: drops on its hanger and swings around the top pivot until it settles
+function hang(el,t,a,d=1.1,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=1;el.style.transformOrigin='50% -60px';const y=-300*(1-eo(cl(p/.3)));const sw=-38*Math.exp(-4.5*p)*Math.cos(p*Math.PI*4.2);el.style.transform=`translateY(${y.toFixed(1)}px) rotate(${(rot+sw).toFixed(2)}deg)`}
+// ESCALATOR: rises up a diagonal from the lower left, step by step
+function escal(el,t,a,d=.8,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=cl(p*4);const q=eo(p);const steps=Math.floor(q*6)/6;const s=q*.6+steps*.4;el.style.transform=`translate(${(-260*(1-s)).toFixed(1)}px,${(340*(1-s)).toFixed(1)}px) rotate(${rot}deg)`}
+// VALIDATE punch stamp: slams down, punches, small recoil
+function punch(el,t,a,d=.45,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=cl(p*3);const s=p<.5?1.9-1.0*eo(p/.5):1-.08*Math.exp(-7*(p-.5))*Math.sin((p-.5)*30);el.style.transform=`rotate(${rot}deg) scale(${s.toFixed(3)})`}
+const TICK=(c=TEAL,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${c}"/><path d="M17 33 L28 44 L48 22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICON={
+ plane:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M8 60 L44 52 L70 14 L82 16 L68 52 L96 48 L104 56 L68 64 L82 100 L70 102 L44 66 L8 64Z" fill="${c}"/></svg>`,
+ passport:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><rect x="20" y="6" width="70" height="98" rx="10" fill="${c}"/><circle cx="55" cy="46" r="18" fill="none" stroke="${YEL}" stroke-width="5"/><ellipse cx="55" cy="46" rx="7" ry="18" fill="none" stroke="${YEL}" stroke-width="4"/><rect x="36" y="78" width="38" height="6" rx="3" fill="${YEL}"/></svg>`,
+ phone:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><rect x="28" y="4" width="54" height="102" rx="12" fill="${c}"/><rect x="34" y="16" width="42" height="74" rx="4" fill="#fff"/><circle cx="55" cy="97" r="4" fill="#fff"/></svg>`,
+ bank:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M8 40 L55 12 L102 40Z" fill="${c}"/><rect x="14" y="44" width="82" height="8" fill="${c}"/>${[22,42,62,80].map(x=>`<rect x="${x}" y="56" width="10" height="34" fill="${c}"/>`).join('')}<rect x="10" y="92" width="90" height="10" rx="2" fill="${c}"/></svg>`,
+ house:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M10 54 L55 14 L100 54" fill="none" stroke="${c}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 50 V98 H88 V50" fill="none" stroke="${c}" stroke-width="10" stroke-linejoin="round"/><rect x="46" y="66" width="18" height="32" fill="${c}"/></svg>`,
+ cap:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M4 44 L55 22 L106 44 L55 66Z" fill="${c}"/><path d="M26 54 V78 C40 92 70 92 84 78 V54 L55 66Z" fill="${c}"/><path d="M96 48 V82" stroke="${c}" stroke-width="5"/><circle cx="96" cy="86" r="6" fill="${YEL}"/></svg>`,
+ cross:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><rect x="8" y="8" width="94" height="94" rx="22" fill="${c}"/><path d="M45 24 H65 V45 H86 V65 H65 V86 H45 V65 H24 V45 H45Z" fill="#fff"/></svg>`,
+ clock:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><circle cx="55" cy="58" r="40" fill="none" stroke="${c}" stroke-width="9"/><path d="M55 34 V58 L72 68" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/></svg>`,
+ cal:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><rect x="10" y="18" width="90" height="84" rx="12" fill="none" stroke="${c}" stroke-width="9"/><rect x="10" y="18" width="90" height="24" rx="10" fill="${c}"/><path d="M32 62 L44 74 L66 52" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/></svg>`,
+ lens:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><circle cx="46" cy="46" r="30" fill="rgba(255,255,255,.35)" stroke="${c}" stroke-width="10"/><path d="M68 68 L98 98" stroke="${c}" stroke-width="14" stroke-linecap="round"/></svg>`,
+ sim:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M22 6 H72 L92 26 V104 H22Z" fill="${c}"/><rect x="36" y="44" width="42" height="44" rx="6" fill="${YEL}"/><path d="M36 58 H78 M36 74 H78 M57 44 V88" stroke="${c}" stroke-width="3"/></svg>`,
+ globe:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><circle cx="55" cy="55" r="42" fill="none" stroke="${c}" stroke-width="8"/><ellipse cx="55" cy="55" rx="18" ry="42" fill="none" stroke="${c}" stroke-width="6"/><path d="M15 42 H95 M15 68 H95" stroke="${c}" stroke-width="6"/></svg>`
+};
+// ---------- scenes ----------
+const SC=[];
+function scene(t0,world,head,html,upd){const d=document.createElement('div');d.className='scene';d.innerHTML=html;$('scenes').appendChild(d);const o={t0,world,head,el:d,upd,q:s=>d.querySelector(s),qa:s=>d.querySelectorAll(s)};SC.push(o);return o}
+const LINES=(n,ws,c='#E8E3D6',g=18)=>[...Array(n)].map((_,k)=>`<div style="height:12px;border-radius:6px;background:${c};margin-top:${g}px;width:${ws[k%ws.length]}px"></div>`).join('');
+
+// S1 hook (tunnel): ARRIVALS board LANDED -> week-1 strip of 7 days with must-do pins -> MANY STUDENTS MISS THESE
+const S1=C(0)-.05;
+const DAYS=['MON','TUE','WED','THU','FRI','SAT','SUN'];
+scene(S1,'tunnel',[['Just ','#fff'],['landed?',YEL]],`
+<div class="card" id="arr" style="left:90px;top:400px;width:900px;height:300px;padding:26px 36px;background:#0E0C1F;border:5px solid #3A3466">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="color:${YEL}">ARRIVALS</div>${ICON.plane(YEL,60)}</div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:30px"><div class="bc" style="font-size:96px;color:#fff;letter-spacing:2px">VV 025</div><div class="bc" style="font-size:54px;color:#C9C3F0">YOUR NEW CITY</div></div>
+ <div class="stamp" id="lnd" style="left:560px;top:196px;color:${TEAL};border-color:${TEAL};background:#0E0C1F;font-size:64px">LANDED ✓</div></div>
+<div class="card" id="wk" style="left:60px;top:760px;width:960px;height:330px;padding:24px 28px">
+ <div style="display:flex;justify-content:space-between"><div class="lbl" style="color:${GRY}">YOUR FIRST WEEK</div><div class="lbl" style="color:${MAG}">MUST-DOS</div></div>
+ <div style="display:flex;gap:14px;margin-top:24px">${DAYS.map((d,k)=>`<div class="dy" style="flex:1;height:200px;border-radius:18px;background:${PAP};border-top:14px solid ${LINEC[k%5]};display:flex;flex-direction:column;align-items:center;padding-top:16px;position:relative"><div class="bc" style="font-size:40px;color:${INK}">${d}</div><div class="pin" style="margin-top:22px;width:58px;height:58px;border-radius:29px;background:#fff;border:8px solid ${LINEC[k%5]}"></div></div>`).join('')}</div></div>
+<div class="chip" id="mm" style="left:230px;top:1140px;background:${MAG};color:#fff;font-size:44px">⚠ MANY STUDENTS MISS THESE</div>`,(t,s)=>{
+ dock(s.q('#arr'),t,S1+.1,.8,1);
+ punch(s.q('#lnd'),t,W(0,2)-.1,.45,-4);
+ dock(s.q('#wk'),t,W(0,6)-.35,.8,-1);
+ s.qa('.pin').forEach((e,k)=>{const q=pr(t,W(0,12)-.2+k*.08,.4);e.style.transform=`scale(${(q>0?spring(q,6,3):1).toFixed(3)})`;e.style.background=q>0?LINEC[k%5]:'#fff'});
+ doors(s.q('#mm'),t,W(0,14)-.2,.5);
+});
+EV(S1+.1,'whoosh');EV(W(0,2)-.1,'stamp');EV(W(0,4),'ding');EV(W(0,6)-.35,'whoosh');[0,2,4,6].forEach(k=>EV(W(0,12)-.2+k*.08,'pop'));EV(W(0,14)-.2,'card');
+
+// S2 checklist (map): ARRIVAL WEEK ticket with 4 line-coloured stops
+const S2=C(1)-.3;
+const PL=[['VISA STATUS','passport',MAG],['REGISTER','house',TEAL],['MONEY + PHONE','sim',ORG],['HEALTH + SAFETY','cross',BLU]];
+scene(S2,'map',[['Arrival-week ',INK],['checklist',MAG]],`
+<div class="card" id="tk" style="left:90px;top:390px;width:900px;height:820px;padding:30px 40px;border-radius:30px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div><div class="lbl" style="color:${GRY}">TICKET · WEEK 1</div><div class="bc" style="font-size:74px;color:${INK};line-height:1;margin-top:6px">ARRIVAL WEEK</div></div><div class="lbl" id="vld" style="color:#fff;background:${TEAL};padding:8px 16px;border-radius:12px">VALID</div></div>
+ <div style="position:relative;margin-top:30px"><svg class="abs" style="left:38px;top:40px" width="20" height="520"><rect x="4" y="0" width="12" height="520" rx="6" fill="#E3DDCE"/><rect id="tkl" x="4" y="0" width="12" height="0" rx="6" fill="${INK}"/></svg>
+ ${PL.map(([n,ic,c],k)=>`<div class="st" style="display:flex;align-items:center;gap:30px;height:148px;position:relative"><div style="width:96px;height:96px;border-radius:48px;background:#fff;border:12px solid ${c};display:flex;align-items:center;justify-content:center;flex:none;z-index:1" class="bc"><span style="font-size:48px;color:${INK}">${k+1}</span></div>${ICON[ic](c,90)}<div class="lx" style="font-size:50px;color:${INK}">${n}</div></div>`).join('')}</div>
+ <div class="abs" style="left:0;right:0;bottom:120px;border-top:6px dashed #E3DDCE"></div></div>`,(t,s)=>{
+ hang(s.q('#tk'),t,S2+.1,1.1);
+ s.qa('.st').forEach((e,k)=>dock(e,t,W(1,4)-.2+k*.22,.6,1));
+ s.q('#tkl').setAttribute('height',(520*eo(pr(t,W(1,4)-.2,1.2))).toFixed(1));
+ punch(s.q('#vld'),t,W(1,6),.45,6);
+});
+EV(S2+.1,'whoosh');EV(S2+.4,'card');PL.forEach((_,k)=>EV(W(1,4)-.2+k*.22+.3,'pop'));EV(W(1,6),'stamp');
+
+// S3 visa status (tunnel): passport entry stamp, e-visa status on phone, residence card IF REQUIRED, lens check
+const S3=C(2)-.3;
+scene(S3,'tunnel',[['1 · ',MAG],['Visa status','#fff']],`
+<div class="card" id="pp" style="left:60px;top:390px;width:470px;height:560px;padding:26px 30px;background:#5A1E7A">
+ <div class="lbl" style="color:${YEL}">PASSPORT · VISA PAGE</div>
+ <div style="margin-top:22px;height:420px;border-radius:18px;background:#FBF6EA;padding:22px;position:relative">${LINES(4,[330,280,300,240])}
+  <div class="stamp" id="ent" style="left:40px;top:200px;color:${BLU};border-color:${BLU};font-size:52px;transform:rotate(-8deg);background:transparent">ENTRY ✓<div class="lbl" style="font-size:20px;color:${BLU};text-align:center;margin-top:-6px">ARRIVED</div></div></div></div>
+<div class="card" id="ev" style="left:560px;top:390px;width:460px;height:560px;padding:26px 28px">
+ <div class="lbl" style="color:${GRY}">e-VISA · ONLINE STATUS</div>
+ <div style="margin-top:26px;border-radius:18px;background:${PAP};padding:20px 22px">
+  ${[['Name','✓'],['Dates','✓'],['Conditions','✓']].map(([a],k)=>`<div class="evr" style="display:flex;align-items:center;justify-content:space-between;height:96px;border-bottom:3px solid #E3DDCE"><div class="lx" style="font-size:40px;color:${INK}">${a}</div><div class="tkm">${TICK(TEAL,56)}</div></div>`).join('')}</div>
+ <div class="chip" id="cor" style="left:28px;top:440px;background:${TEAL};color:#fff;font-size:40px">CORRECT?</div></div>
+<div class="abs" id="lns" style="left:640px;top:520px">${ICON.lens('#fff',150)}</div>
+<div class="card" id="rc" style="left:150px;top:990px;width:780px;height:230px;padding:22px 30px;display:flex;align-items:center;gap:30px;background:linear-gradient(120deg,#E7F6F5,#D5EAF8);border:5px solid ${BLU}">
+ <div style="width:150px;height:180px;border-radius:16px;background:#C9D5E6;display:flex;align-items:flex-end;justify-content:center;overflow:hidden"><div style="width:90px;height:110px;border-radius:45px 45px 0 0;background:#8A9BB5"></div></div>
+ <div><div class="lbl" style="color:${BLU}">RESIDENCE CARD</div><div class="lx" style="font-size:46px;color:${INK};margin-top:10px;line-height:1.1">Collect it</div><div class="chip" style="position:relative;display:inline-flex;margin-top:14px;background:${YEL};color:${INK};font-size:30px;padding:6px 22px;box-shadow:none">IF REQUIRED</div></div></div>`,(t,s)=>{
+ dock(s.q('#pp'),t,S3+.1,.8,-1);
+ punch(s.q('#ent'),t,W(2,7)-.1,.45,-8);
+ dock(s.q('#ev'),t,W(2,9)-.4,.8,1);
+ s.qa('.tkm').forEach((e,k)=>{const q=pr(t,W(2,11)+k*.22,.45);e.style.opacity=q>0?1:0;e.style.transform=`scale(${spring(q,6,3).toFixed(3)})`});
+ doors(s.q('#cor'),t,W(2,12),.45);
+ const lp=pr(t,W(2,9),2.0);const ln=s.q('#lns');ln.style.opacity=lp>0&&lp<1?1:0;ln.style.transform=`translate(${(-60*Math.sin(lp*Math.PI*2)).toFixed(1)}px,${(lp*240).toFixed(1)}px)`;
+ escal(s.q('#rc'),t,W(2,14)-.3,.8);
+});
+EV(S3+.1,'whoosh');EV(W(2,7)-.1,'stamp');EV(W(2,9)-.4,'whoosh');[0,1,2].forEach(k=>EV(W(2,11)+k*.22,'tick'));EV(W(2,12),'pop');EV(W(2,14)-.3,'card');
+
+// S4 register (map): university ENROLLED ID, address form -> local office; Germany example: 14-day calendar, ~2 WEEKS
+const S4=C(3)-.3;
+scene(S4,'map',[['2 · ',TEAL],['Register',INK]],`
+<div class="card" id="id" style="left:60px;top:390px;width:460px;height:400px;padding:26px 28px;border-top:18px solid ${TEAL}">
+ <div style="display:flex;align-items:center;gap:16px">${ICON.cap(TEAL,80)}<div class="lbl" style="color:${GRY}">UNIVERSITY</div></div>
+ <div class="lx" style="font-size:44px;color:${INK};margin-top:18px">Enrolment</div>${LINES(2,[300,240])}
+ <div class="stamp" id="enr" style="left:40px;top:260px;color:${TEAL};border-color:${TEAL};font-size:58px;transform:rotate(-5deg)">ENROLLED ✓</div></div>
+<div class="card" id="ad" style="left:560px;top:390px;width:460px;height:400px;padding:26px 28px;border-top:18px solid ${MAG}">
+ <div style="display:flex;align-items:center;gap:16px">${ICON.house(MAG,80)}<div class="lbl" style="color:${GRY}">ADDRESS</div></div>
+ <div style="margin-top:18px;border:4px solid #E3DDCE;border-radius:14px;height:70px;padding:12px 16px" class="lx"><span id="adt" style="font-size:34px;color:${INK}"></span></div>
+ <div class="lx" style="font-size:32px;color:${GRY};margin-top:18px;font-weight:800">→ local office</div>
+ <div class="chip" style="left:28px;top:310px;background:${YEL};color:${INK};font-size:28px;padding:6px 22px;box-shadow:none">WHERE REQUIRED</div></div>
+<div class="card" id="de" style="left:90px;top:830px;width:900px;height:390px;padding:24px 34px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="color:${GRY}">EXAMPLE · GERMANY</div><div style="display:flex;width:120px;height:18px;border-radius:6px;overflow:hidden"><div style="flex:1;background:#111"></div><div style="flex:1;background:#DD0000"></div><div style="flex:1;background:#FFCE00"></div></div></div>
+ <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:22px;width:560px">${[...Array(14)].map((_,k)=>`<div class="cd bc" style="height:96px;border-radius:14px;background:${PAP};display:flex;align-items:center;justify-content:center;font-size:42px;color:${INK}">${k+1}</div>`).join('')}</div>
+ <div class="abs" id="tw" style="left:640px;top:96px;width:230px;height:230px;border-radius:115px;background:${TEAL};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="lbl" style="font-size:22px;color:#fff">USUALLY</div><div class="bc" style="font-size:70px;line-height:1">≈ 2</div><div class="bc" style="font-size:44px;line-height:1">WEEKS</div></div></div>`,(t,s)=>{
+ hang(s.q('#id'),t,W(3,2)-.3,1.0,-2);
+ punch(s.q('#enr'),t,W(3,5)-.1,.45,-5);
+ hang(s.q('#ad'),t,W(3,7)-.3,1.0,2);
+ const txt='Flat 4, Station Rd';const tp=pr(t,W(3,9)-.1,1.0);s.q('#adt').textContent=txt.slice(0,Math.round(txt.length*tp))+(tp>0&&tp<1&&Math.floor(t*4)%2?'|':'');
+ dock(s.q('#de'),t,C(4)-.35,.8,1);
+ s.qa('.cd').forEach((e,k)=>{const on=t>=W(4,6)+k*.07;e.style.background=on?TEAL:PAP;e.style.color=on?'#fff':INK});
+ const q=pr(t,W(4,7),.5);const tw=s.q('#tw');tw.style.opacity=q>0?1:0;tw.style.transform=`scale(${spring(q,6,3).toFixed(3)}) rotate(${(-8*(1-q)).toFixed(1)}deg)`;
+});
+EV(W(3,2)-.3,'whoosh');EV(W(3,5)-.1,'stamp');EV(W(3,7)-.3,'whoosh');EV(W(3,9)-.1,'type');EV(C(4)-.35,'whoosh');EV(W(4,6),'tick');EV(W(4,7),'ding');
+
+// S5 money + phone (tunnel): SIM card + signal, student bank card, spending tracker from DAY 1
+const S5=C(5)-.3;
+scene(S5,'tunnel',[['3 · ',ORG],['Money + phone','#fff']],`
+<div class="card" id="sm" style="left:60px;top:390px;width:440px;height:400px;padding:26px 28px;background:#211A40;border:5px solid ${ORG}">
+ <div class="lbl" style="color:${ORG}">LOCAL SIM</div>
+ <div style="display:flex;align-items:center;gap:24px;margin-top:24px">${ICON.sim(ORG,150)}<svg width="160" height="150" viewBox="0 0 160 150" id="sig"></svg></div>
+ <div class="lx" style="font-size:38px;color:#fff;margin-top:18px">Local number ✓</div></div>
+<div class="card" id="bk" style="left:540px;top:430px;width:480px;height:300px;padding:26px 30px;background:linear-gradient(130deg,${BLU},#5C3FD0);color:#fff">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="color:#fff">STUDENT ACCOUNT</div>${ICON.bank('#fff',60)}</div>
+ <div style="width:80px;height:58px;border-radius:10px;background:${YEL};margin-top:24px"></div>
+ <div class="bc" style="font-size:52px;letter-spacing:6px;margin-top:22px">•••• •••• 2025</div></div>
+<div class="card" id="sp" style="left:60px;top:830px;width:960px;height:390px;padding:24px 34px">
+ <div style="display:flex;justify-content:space-between"><div class="lbl" style="color:${GRY}">SPENDING TRACKER</div><div class="lbl" style="color:${ORG}">FROM DAY 1</div></div>
+ <div style="display:flex;align-items:flex-end;gap:26px;height:240px;margin-top:20px">${[['RENT',.9,MAG],['FOOD',.55,ORG],['TRAVEL',.35,TEAL],['PHONE',.2,BLU],['OTHER',.3,YEL]].map(([n,h,c])=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div class="bar" data-h="${h}" style="width:100%;border-radius:12px 12px 0 0;background:${c};height:0"></div><div class="lbl" style="font-size:22px;color:${INK};margin-top:10px">${n}</div></div>`).join('')}</div></div>`,(t,s)=>{
+ dock(s.q('#sm'),t,W(5,4)-.35,.8,-1);
+ const sq=pr(t,W(5,6),.9);s.q('#sig').innerHTML=[0,1,2,3].map(k=>`<rect x="${10+k*38}" y="${130-(k+1)*30}" width="26" height="${(k+1)*30}" rx="5" fill="${sq*4>k?ORG:'rgba(255,255,255,.18)'}"/>`).join('');
+ dock(s.q('#bk'),t,W(5,8)-.35,.8,1);
+ escal(s.q('#sp'),t,W(5,13)-.4,.8);
+ s.qa('.bar').forEach((e,k)=>{const q=eo(pr(t,W(5,14)+k*.15,.6));e.style.height=(100*q*e.dataset.h).toFixed(1)+'%'});
+});
+EV(W(5,4)-.35,'whoosh');[0,1,2,3].forEach(k=>EV(W(5,6)+k*.22,'tick'));EV(W(5,8)-.35,'whoosh');EV(W(5,10),'coin');EV(W(5,13)-.4,'card');[0,1,2,3,4].forEach(k=>EV(W(5,14)+k*.15,'pop'));
+
+// S6 health + safety (map): local doctor, emergency contacts, then originals vs copies kept separate
+const S6=C(6)-.3;
+scene(S6,'map',[['4 · ',BLU],['Health + safety',INK]],`
+<div class="card" id="dr" style="left:60px;top:390px;width:460px;height:420px;padding:26px 28px;border-top:18px solid ${BLU}">
+ <div style="display:flex;align-items:center;gap:20px">${ICON.cross(BLU,96)}<div class="lbl" style="color:${GRY}">LOCAL DOCTOR</div></div>
+ <div class="lx" style="font-size:44px;color:${INK};margin-top:24px;line-height:1.1">Register early</div>
+ <div class="lx" style="font-size:30px;color:${GRY};margin-top:14px;font-weight:800">Don't wait until you're ill</div>
+ <div class="chip" style="left:28px;top:330px;background:${YEL};color:${INK};font-size:28px;padding:6px 22px;box-shadow:none">WHERE YOU CAN</div></div>
+<div class="card" id="em" style="left:560px;top:390px;width:460px;height:420px;padding:26px 28px;border-top:18px solid ${MAG}">
+ <div class="lbl" style="color:${GRY}">SAVED CONTACTS</div>
+ ${[['Emergency','☎',MAG],['University security','🛡',TEAL],['Embassy / consulate','🏛',BLU]].map(([n,i,c])=>`<div class="ct" style="display:flex;align-items:center;gap:18px;height:96px;border-bottom:3px solid #EEE8DA"><div style="width:62px;height:62px;border-radius:31px;background:${c};color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none">${i}</div><div class="lx" style="font-size:${n.length>16?28:34}px;color:${INK};white-space:nowrap">${n}</div></div>`).join('')}</div>
+<div class="card" id="og" style="left:60px;top:850px;width:420px;height:370px;padding:24px 28px">
+ <div class="lbl" style="color:${GRY}">ORIGINALS</div>
+ <div style="display:flex;gap:16px;margin-top:20px">${ICON.passport(MAG,130)}${ICON.lens(GRY,0)}</div>
+ <div class="lx" style="font-size:36px;color:${INK};margin-top:14px">Safe place</div></div>
+<svg class="abs" id="sep" style="left:470px;top:930px" width="140" height="220"></svg>
+<div class="card" id="cp" style="left:600px;top:850px;width:420px;height:370px;padding:24px 28px">
+ <div class="lbl" style="color:${GRY}">COPIES</div>
+ <div style="position:relative;height:150px;margin-top:20px">${[0,1,2].map(k=>`<div class="abs" style="left:${k*30}px;top:${k*14}px;width:200px;height:120px;border-radius:12px;background:#fff;border:4px dashed ${GRY}"><div class="lbl" style="font-size:18px;color:${GRY};margin:10px 14px">COPY</div></div>`).join('')}</div>
+ <div class="lx" style="font-size:36px;color:${INK};margin-top:14px">Phone + cloud</div></div>
+<div class="chip" id="ks" style="left:310px;top:1150px;background:${INK};color:#fff;font-size:40px">KEEP SEPARATE</div>`,(t,s)=>{
+ hang(s.q('#dr'),t,S6+.15,1.0,-2);
+ hang(s.q('#em'),t,W(6,12)-.3,1.0,2);
+ s.qa('.ct').forEach((e,k)=>dock(e,t,W(6,13)+k*.18,.55,1));
+ escal(s.q('#og'),t,C(7)-.3,.8);
+ escal(s.q('#cp'),t,W(7,1)-.1,.8);
+ const ap=eo(pr(t,W(7,7)-.1,.5));s.q('#sep').innerHTML=`<path d="M20 110 H120 M40 80 L10 110 L40 140 M100 80 L130 110 L100 140" fill="none" stroke="${MAG}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="${ap}" transform="translate(${70*(1-ap)} 0) scale(${ap} 1)"/>`;
+ doors(s.q('#ks'),t,W(7,7),.5);
+});
+EV(S6+.15,'whoosh');EV(W(6,8),'ding');EV(W(6,12)-.3,'whoosh');[0,1,2].forEach(k=>EV(W(6,13)+k*.18+.2,'pop'));EV(C(7)-.3,'card');EV(W(7,1)-.1,'card');EV(W(7,7),'stamp');
+
+// S7 visa conditions (tunnel): conditions document, three rows, READ AGAIN punch
+const S7=C(8)-.3;
+const CO=[['WORK HOURS','clock','Stay within your limit',ORG],['ATTENDANCE','cal','Go to your classes',TEAL],['NEW ADDRESS','house','Report it if required',MAG]];
+scene(S7,'tunnel',[['Read your ','#fff'],['visa conditions',YEL]],`
+<div class="card" id="cd" style="left:70px;top:390px;width:940px;height:830px;padding:30px 38px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="color:${GRY}">YOUR VISA · CONDITIONS</div>${ICON.passport(MAG,64)}</div>
+ ${LINES(2,[760,600])}
+ ${CO.map(([n,ic,d,c],k)=>`<div class="co" style="display:flex;align-items:center;gap:28px;margin-top:${k?22:36}px;padding:22px 26px;border-radius:22px;background:${PAP};border-left:16px solid ${c}">${ICON[ic](c,100)}<div><div class="bc" style="font-size:58px;color:${INK};line-height:1">${n}</div><div class="lx" style="font-size:32px;color:${GRY};font-weight:800;margin-top:6px">${d}</div></div></div>`).join('')}
+ <div class="stamp" id="ra" style="left:500px;top:700px;color:${MAG};border-color:${MAG};font-size:64px">READ AGAIN</div></div>`,(t,s)=>{
+ dock(s.q('#cd'),t,S7+.1,.8,1);
+ const A=[W(8,6),W(8,8),W(8,10)];s.qa('.co').forEach((e,k)=>doors(e,t,A[k]-.2,.5));
+ punch(s.q('#ra'),t,W(8,4)-.1,.45,-6);
+});
+EV(S7+.1,'whoosh');EV(W(8,4)-.1,'stamp');[W(8,6),W(8,8),W(8,10)].forEach(a=>EV(a-.2,'pop'));
+
+// S8 official (map): country cards each with own steps, international office + official website
+const S8=C(9)-.3;
+const CT=['UK','CANADA','AUSTRALIA','USA','GERMANY','IRELAND'];
+const URL='official visa website';
+scene(S8,'map',[['Every country · ',INK],['own steps',TEAL]],`
+<div style="position:absolute;left:60px;top:400px;width:960px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px">${CT.map((c,k)=>`<div class="cc card" style="position:relative;height:170px;padding:20px 22px;border-top:14px solid ${LINEC[k%5]}"><div class="bc" style="font-size:52px;color:${INK}">${c}</div><div class="lbl" style="font-size:20px;color:${GRY};margin-top:8px">OWN STEPS</div></div>`).join('')}</div>
+<div class="card" id="io" style="left:60px;top:800px;width:430px;height:400px;padding:26px 28px;display:flex;flex-direction:column;align-items:center;text-align:center">
+ ${ICON.cap(BLU,130)}<div class="lbl" style="color:${GRY};margin-top:14px">YOUR UNIVERSITY'S</div><div class="lx" style="font-size:44px;color:${INK};line-height:1.1;margin-top:10px">International office</div></div>
+<div class="card" id="br" style="left:530px;top:800px;width:490px;height:400px;padding:22px 26px">
+ <div style="display:flex;gap:10px">${[MAG,YEL,TEAL].map(c=>`<div style="width:22px;height:22px;border-radius:11px;background:${c}"></div>`).join('')}</div>
+ <div style="margin-top:20px;border:4px solid #E3DDCE;border-radius:999px;height:72px;padding:0 22px;display:flex;align-items:center;gap:12px">${ICON.lens(GRY,40)}<span id="url" class="lx" style="font-size:30px;color:${INK};white-space:nowrap"></span></div>
+ ${LINES(3,[400,340,380])}
+ <div class="abs" id="ok" style="left:330px;top:250px">${TICK(TEAL,110)}</div></div>`,(t,s)=>{
+ s.qa('.cc').forEach((e,k)=>hang(e,t,W(9,1)-.2+k*.12,.9,k%2?2:-2));
+ dock(s.q('#io'),t,W(9,8)-.4,.8,-1);
+ dock(s.q('#br'),t,W(9,12)-.4,.8,1);
+ const tp=pr(t,W(9,13)-.1,1.0);s.q('#url').textContent=URL.slice(0,Math.round(URL.length*tp))+(tp<1&&tp>0&&Math.floor(t*4)%2?'|':'');
+ const q=pr(t,W(9,15),.5);const ok=s.q('#ok');ok.style.opacity=q>0?1:0;ok.style.transform=`scale(${spring(q,6,3).toFixed(3)})`;
+});
+EV(S8+.1,'whoosh');CT.forEach((_,k)=>EV(W(9,1)-.2+k*.12+.25,'pop'));EV(W(9,8)-.4,'whoosh');EV(W(9,12)-.4,'whoosh');EV(W(9,13)-.1,'type');EV(W(9,15),'ding');
+
+// S9 CTA (lime)
+const S9=C(10)-.3;
+scene(S9,'lime',[['Next stop: ',INK],['settled in',MAG]],`
+<div class="card" id="phn" style="left:290px;top:380px;width:500px;height:720px;border-radius:60px;background:${INK};padding:26px">
+ <div style="position:absolute;inset:0;margin:26px;border-radius:40px;background:#F7F5EE;overflow:hidden">
+  <div style="height:120px;background:#fff;display:flex;align-items:center;gap:16px;padding:0 26px;border-bottom:3px solid #E9E4D6"><div style="width:74px;height:74px;border-radius:37px;background:#fff;border:4px solid ${LIME};display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="logo.png" style="width:62px"></div><div class="lx" style="font-size:38px;color:${INK}">V-Visa</div></div>
+  <div id="b1" class="abs" style="left:26px;top:160px;background:#fff;border-radius:22px 22px 22px 6px;padding:18px 22px;font-weight:800;font-size:28px;color:${INK};width:370px">Just landed ✈️ What do I do first?</div>
+  <div id="b2" class="abs" style="right:26px;top:330px;background:${MAG};color:#fff;border-radius:22px 22px 6px 22px;padding:10px 32px;font-size:56px;font-family:'LX';font-weight:900">START</div>
+  <div id="b3" class="abs" style="left:26px;top:470px;background:#fff;border-radius:22px 22px 22px 6px;padding:18px 22px;font-weight:800;font-size:28px;color:${INK};width:370px">Here's your week-1 plan, step by step ✅</div>
+ </div></div>
+<div class="chip" id="dm" style="left:40px;top:1140px;background:${INK};color:#fff;font-size:52px">DM “START”</div>
+<div class="chip" id="web" style="left:650px;top:1140px;background:#fff;color:${INK};font-size:52px">vvisa.in</div>`,(t,s)=>{
+ hang(s.q('#phn'),t,S9+.1,1.1);
+ dock(s.q('#b1'),t,W(10,0)-.1,.6,-1);doors(s.q('#b2'),t,W(10,5)-.2,.45);dock(s.q('#b3'),t,W(10,8),.6,-1);
+ punch(s.q('#dm'),t,W(10,5)-.1,.45,-3);punch(s.q('#web'),t,W(10,11)-.1,.45,3);
+});
+EV(S9+.1,'whoosh');EV(S9+.6,'pop');EV(W(10,0)-.1,'pop');EV(W(10,5)-.2,'ding');EV(W(10,5)-.1,'stamp');EV(W(10,8),'pop');EV(W(10,11)-.1,'stamp');EV(VEND+.4,'ding2');
+
+// ---------- progress: METRO LINE with 4 stations, a train capsule travelling between them ----------
+const PSTEP=[['STATUS',S3,S4,MAG],['REGISTER',S4,S5,TEAL],['MONEY',S5,S6,ORG],['HEALTH',S6,S7,BLU]];
+function prog(t,w){const show=pr(t,S2+.6,.5)*(1-pr(t,S9-.4,.3));const el=$('prog');el.style.opacity=cl(show);if(show<=0)return;
+ const dark=w==='tunnel';const tx=dark?'#fff':INK;
+ let s=`<text x="8" y="26" font-family="PM" font-weight="700" font-size="24" letter-spacing="3" fill="${tx}" opacity=".85">ARRIVAL LINE · WEEK 1</text><rect x="0" y="44" width="660" height="196" rx="26" fill="${dark?'rgba(255,255,255,.10)':'rgba(20,18,43,.07)'}"/>`;
+ const X=i=>90+i*160,Y=120;
+ s+=`<rect x="${X(0)}" y="${Y-9}" width="${X(3)-X(0)}" height="18" rx="9" fill="${dark?'rgba(255,255,255,.22)':'rgba(20,18,43,.15)'}"/>`;
+ // filled route
+ let fx=X(0);PSTEP.forEach(([l,a,b],i)=>{if(t>=a)fx=X(i)+(i<3?(X(i+1)-X(i))*eio(pr(t,b-.9,.9)):0)});
+ if(t>=S3)s+=`<rect x="${X(0)}" y="${Y-9}" width="${(fx-X(0)).toFixed(1)}" height="18" rx="9" fill="${INK==tx?INK:'#fff'}" opacity=".9"/>`;
+ PSTEP.forEach(([l,a,b,c],i)=>{const on=t>=a,done=t>=b;const x=X(i);const pop=on?spring(pr(t,a,.6),6,3):1;
+  if(on&&!done){const rr=(t*1.2)%1;s+=`<circle cx="${x}" cy="${Y}" r="${(30+30*rr).toFixed(1)}" fill="none" stroke="${c}" stroke-width="5" opacity="${(1-rr).toFixed(2)}"/>`}
+  s+=`<circle cx="${x}" cy="${Y}" r="${(26*(.85+.15*pop)).toFixed(1)}" fill="${done?c:'#fff'}" stroke="${on?c:(dark?'rgba(255,255,255,.4)':'rgba(20,18,43,.3)')}" stroke-width="9"/>`;
+  if(done){const sx=spring(pr(t,b,.6),6,3);s+=`<path d="M${x-10} ${Y+1} L${x-3} ${Y+8} L${x+11} ${Y-7}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(${x} ${Y}) scale(${sx.toFixed(3)}) translate(${-x} ${-Y})"/>`}
+  s+=`<text x="${x}" y="200" text-anchor="middle" font-family="BC" font-weight="800" font-size="34" letter-spacing="1" fill="${on?tx:(dark?'rgba(255,255,255,.45)':'rgba(20,18,43,.4)')}">${i+1} ${l}</text>`});
+ // the little train on the line
+ if(t>=S3){s+=`<g transform="translate(${fx.toFixed(1)} ${Y-46})"><rect x="-34" y="-20" width="68" height="34" rx="12" fill="${YEL}" stroke="${INK}" stroke-width="4"/><rect x="-24" y="-12" width="16" height="12" rx="3" fill="${INK}"/><rect x="-4" y="-12" width="16" height="12" rx="3" fill="${INK}"/><circle cx="24" cy="-2" r="4" fill="#fff"/></g>`}
+ el.innerHTML=s}
+
+// ---------- captions: DOOR-OPEN words (each word slides open from its centre like metro doors) + route underline drawing under hero words, ending in a station dot ----------
+const HERO=CHs.map(ch=>{const out=[];let inH=false;ch.text.replace(/\|/g,' ').split(/\s+/).filter(Boolean).forEach(w=>{if(w.startsWith('*'))inH=true;out.push(inH);if(w.replace(/[.,?!:]+$/,'').endsWith('*'))inH=false});return out});
+const CHC=[MAG,MAG,MAG,TEAL,TEAL,ORG,BLU,BLU,MAG,TEAL,MAG];
+function caption(t){const box=$('capbox');let ci=-1;for(let i=0;i<CHs.length;i++){if(t>=C(i)-.08)ci=i}
+ const vis=t>=OP&&ci>=0&&t<(KE(ci)+(ci==CHs.length-1?1.8:.7))&&!(ci<CHs.length-1&&t>=C(ci+1)-.08);
+ $('cap').style.opacity=vis?1:0;if(!vis)return;
+ const ch=CHs[ci];const lc=CHC[ci];
+ let k=0,h=`<div class="rail" style="background:${lc}"></div><span class="dtag"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="12" fill="#fff" stroke="${lc}" stroke-width="7"/></svg>DAY 25</span>`;
+ const lines=ch.text.split('|');const fs=lines.length>3?44:lines.length>2?48:54;box.style.fontSize=fs+'px';
+ lines.forEach(L=>{h+='<span class="ln">';const ws=L.trim().split(' ');
+  ws.forEach((wd,j)=>{const clean=wd.replace(/\*/g,'');const st=ch.wt[k]+OP;const p=pr(t,st-.1,.32);const hero=HERO[ci][k];
+   const joinNext=hero&&j<ws.length-1&&HERO[ci][k+1];
+   const kk=p<=0?50:50*(1-eo(p));const hid=kk>48.5;
+   h+=`<span class="w"${hero?` data-st="${st}" data-j="${joinNext?1:0}" data-e="${joinNext?0:1}"`:''}>${hero?`<svg class="ul" style="position:absolute;left:-2px;bottom:-4px;overflow:visible" width="10" height="14"></svg>`:''}<span class="wi" style="${hid?'visibility:hidden;':''}clip-path:inset(-20% ${kk.toFixed(1)}% -20% ${kk.toFixed(1)}%);opacity:${p<=0?.18:1};color:${hero?lc:INK}">${clean}</span></span>`;
+   if(j<ws.length-1)h+=' ';
+   k++});
+  h+='</span>'});
+ box.innerHTML=h;const mw=Math.max(...[...box.querySelectorAll('.ln')].map(l=>l.scrollWidth));if(mw>900)box.style.fontSize=(fs*900/mw-.5)+'px';
+ const spw=parseFloat(box.style.fontSize)*.27;
+ box.querySelectorAll('.w[data-st]').forEach(g=>{const st=+g.dataset.st;const w=g.offsetWidth+4+(+g.dataset.j?spw:0);const p1=eo(pr(t,st+.05,.35));const sv=g.querySelector('.ul');sv.setAttribute('width',w);
+  let s=`<rect x="0" y="4" width="${(w*p1).toFixed(1)}" height="7" rx="3.5" fill="${lc}"/>`;if(+g.dataset.e&&p1>.95)s+=`<circle cx="${(w-4).toFixed(1)}" cy="7.5" r="8" fill="#fff" stroke="${lc}" stroke-width="4"/>`;sv.innerHTML=s});
+ const ip=pr(t,C(ci)-.08,.4);box.style.transform=ip<1?`translateX(${(-60*(1-eo(ip))).toFixed(1)}px)`:'none';box.style.opacity=.3+.7*eo(ip)}
+
+// ---------- avatars: WINDOW-PASS swap (old sticker rides off to the left with speed blur, new one pulls in from the right and brakes) + sway ----------
+const AVS=[];CHs.forEach((ch,i)=>{const a=C(i)-.1,b=i<CHs.length-1?C(i+1)-.1:DUR+1;ch.av.forEach((n,j)=>AVS.push({n,t:a+j*(b-a)/ch.av.length}))});
+const imgs={};AVS.forEach(a=>{if(!imgs[a.n]){const im=document.createElement('img');im.src='av/'+a.n+'.png';im.style.display='none';$('av').insertBefore(im,$('avfx'));imgs[a.n]=im}});
+window.AVUSED=Object.keys(imgs);
+function avatar(t){Object.values(imgs).forEach(i=>{i.style.display='none';i.style.filter=''});const fx=$('avfx');fx.innerHTML='';if(t<OP-.1)return;let k=0;for(let i=0;i<AVS.length;i++)if(t>=AVS[i].t)k=i;
+ const lt=t-AVS[k].t;const OUT=.16,IN=.5;const sway=3*Math.sin(t*1.8+k);
+ const place=(im,x,sk,bl,op)=>{im.style.display='block';im.style.opacity=op;im.style.transform=`translateX(calc(-50% + ${x.toFixed(1)}px)) skewX(${sk.toFixed(2)}deg) rotate(${sway.toFixed(2)}deg)`;im.style.filter=`drop-shadow(0 12px 18px rgba(0,0,0,.30))${bl>.3?` blur(${bl.toFixed(1)}px)`:''}`};
+ if(k>0&&lt<OUT){const q=lt/OUT;place(imgs[AVS[k-1].n],420*q*q,-14*q,10*q,1-q*.6)}
+ if(k===0||lt>=OUT){const q=k===0?1:pr(lt,OUT,IN);const x=420*(1-eo(q));const sk=q<1?-12*(1-q)+6*Math.exp(-6*q)*Math.sin(q*18)*(q>.5?1:0):0;place(imgs[AVS[k].n],x,sk,8*(1-q),1)}
+ if(k>0&&lt<OUT+IN){const q=cl(lt/(OUT+IN));let s='';for(let j=0;j<6;j++){const y=80+j*48;const x=40+((j*53)%120)+q*80;s+=`<line x1="${x}" y1="${y}" x2="${x+140}" y2="${y}" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="${(.7*(1-q)).toFixed(2)}"/>`}fx.innerHTML=s}}
+
+// ---------- headline: LED MARQUEE (letters scroll in from the right edge, glow amber, then settle into colour) ----------
+let lastHead=-1;function headline(t,si){const h=$('head');if(si<0){h.style.opacity=0;return}const s=SC[si];
+ const dark=s.world==='tunnel';
+ if(lastHead!==si){let html='<span id="hwrap" style="display:inline-block;white-space:nowrap;position:relative">';let n=0;
+  s.head.forEach(([tx,col])=>{[...tx].forEach(ch=>{html+=`<span class="hl" data-n="${n}" data-c="${col}" style="display:inline-block;white-space:pre">${ch}</span>`;n++})});
+  h.innerHTML=html+'</span>';h.style.fontSize='110px';const hw=$('hwrap').offsetWidth;if(hw>960)h.style.fontSize=(110*960/hw)+'px';lastHead=si}
+ h.style.opacity=1;
+ h.querySelectorAll('.hl').forEach(e=>{const n=+e.dataset.n;const p=pr(t,s.t0+.02+n*.025,.5);e.style.opacity=p>0?1:0;
+  const x=900*(1-eo(p));const glow=cl(1-pr(t,s.t0+.3+n*.025,.5));
+  e.style.transform=`translateX(${x.toFixed(1)}px)`;
+  e.style.color=glow>.5?'#FFB000':e.dataset.c;e.style.textShadow=glow>0?`0 0 ${(24*glow).toFixed(1)}px rgba(255,176,0,${(.9*glow).toFixed(2)})`:(dark?'0 6px 18px rgba(0,0,0,.55)':'0 4px 0 rgba(255,255,255,.85)')})}
+
+// ---------- opener: TICKET GATE (ticket taps the reader, light flips red -> green, gate paddles swing open, DAY 25 platform sign drops and swings) ----------
+$('op').innerHTML=`<div class="world w-tunnel" style="position:absolute;inset:0"></div><div id="opd" class="deco"></div>
+<svg width="1080" height="1920" style="position:absolute;inset:0" id="osvg"></svg>
+<div id="osub" style="position:absolute;left:0;right:0;top:1640px;text-align:center;color:#fff;font-family:'BC';font-weight:800;font-size:90px;white-space:nowrap;letter-spacing:2px"></div>`;
+function opener(t){const op=$('op');if(t>=SC[0].t0){op.style.display='none';return}op.style.display='block';
+ $('opd').innerHTML=deco('tunnel',t);let s='';
+ // gate cabinets
+ const GY=1300;[[170,-1],[910,1]].forEach(([x,sd])=>{s+=`<rect x="${x-90}" y="${GY-200}" width="180" height="420" rx="26" fill="#2C2652" stroke="#4B4382" stroke-width="6"/>`});
+ // reader on left cabinet + light
+ const green=t>1.05;s+=`<rect x="100" y="${GY-170}" width="140" height="90" rx="14" fill="#151229"/><circle cx="170" cy="${GY-40}" r="20" fill="${green?'#2BE38B':'#FF3B4E'}"/>`;
+ if(green){const g=pr(t,1.05,.5);s+=`<circle cx="170" cy="${GY-40}" r="${(20+50*g).toFixed(1)}" fill="none" stroke="#2BE38B" stroke-width="6" opacity="${(1-g).toFixed(2)}"/>`}
+ // ticket flying to the reader
+ const tp=pr(t,.15,.8);if(t<1.5){const tx=700-530*eo(tp),ty=1750-(1750-GY+125)*eo(tp);const rot=-30+30*eo(tp);s+=`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${rot.toFixed(1)})" opacity="${(1-pr(t,1.2,.3)).toFixed(2)}"><rect x="-90" y="-50" width="180" height="100" rx="14" fill="${YEL}" stroke="${INK}" stroke-width="5"/><text x="0" y="12" text-anchor="middle" font-family="BC" font-weight="800" font-size="40" fill="${INK}">TICKET</text></g>`}
+ // paddles swing open
+ const op2=spring(pr(t,1.1,.7),5,2.4);[[260,1],[820,-1]].forEach(([x,sd])=>{const w=280*(1-op2*.85);s+=`<rect x="${sd>0?x:x-w}" y="${GY-60}" width="${w.toFixed(1)}" height="120" rx="20" fill="${MAG}" opacity=".92"/>`});
+ // platform sign drops and swings
+ const sp=pr(t,.55,1.5);if(sp>0){const y=-500*(1-eo(cl(sp/.3)));const sw=-26*Math.exp(-4*sp)*Math.cos(sp*Math.PI*4);
+  s+=`<g transform="translate(540 ${(260+y).toFixed(1)}) rotate(${sw.toFixed(2)})"><line x1="-240" y1="-300" x2="-240" y2="0" stroke="#9C94C8" stroke-width="10"/><line x1="240" y1="-300" x2="240" y2="0" stroke="#9C94C8" stroke-width="10"/>
+  <rect x="-400" y="0" width="800" height="430" rx="36" fill="${INK}" stroke="${YEL}" stroke-width="12"/><rect x="-400" y="330" width="800" height="100" rx="0" fill="${MAG}"/><rect x="-400" y="400" width="800" height="30" rx="0" fill="${MAG}"/>
+  <text x="-120" y="250" text-anchor="middle" font-family="BC" font-weight="800" font-size="200" fill="#fff">DAY</text><text x="210" y="262" text-anchor="middle" font-family="BC" font-weight="800" font-size="250" fill="${YEL}">25</text>
+  <text x="0" y="396" text-anchor="middle" font-family="PM" font-weight="700" font-size="40" letter-spacing="6" fill="#fff">PLATFORM · ARRIVALS</text></g>`}
+ $('osvg').innerHTML=s;
+ const ws=['of','knowing','study','visa'];$('osub').innerHTML=ws.map((w,i)=>{const p=pr(t,1.0+i*.11,.5);const x=700*(1-eo(p));return `<span style="display:inline-block;transform:translateX(${x.toFixed(1)}px);opacity:${p>0?1:0};color:${i>1?YEL:'#fff'}">${w}</span>`}).join(' ');
+ op.style.opacity=1}
+EV(.15,'whoosh');EV(.6,'whoosh');EV(.95,'card');EV(1.05,'ding');EV(1.15,'whoosh');[0,1,2,3].forEach(i=>EV(1.0+i*.11+.2,'pop'));
+
+// ---------- transitions: TRAIN PASS-BY (a metro carriage side, full height, races across; the new world is revealed behind its tail) ----------
+const TD=.85;
+function sceneIdx(t){let k=-1;SC.forEach((s,i)=>{if(t>=s.t0)k=i});return k}
+function carriage(x0,dir,col){const CW=760;let e=`<g transform="translate(${x0.toFixed(1)} 0)">`;
+ e+=`<rect x="0" y="0" width="${CW}" height="1920" fill="#E9E7F2"/><rect x="0" y="0" width="${CW}" height="1920" fill="url(#cg)"/>`;
+ e+=`<rect x="0" y="1180" width="${CW}" height="70" fill="${col}"/><rect x="0" y="1260" width="${CW}" height="18" fill="${INK}"/>`;
+ [60,420].forEach(wx=>{e+=`<rect x="${wx}" y="520" width="280" height="420" rx="40" fill="#1B1838"/><rect x="${wx+20}" y="540" width="80" height="380" rx="20" fill="#fff" opacity=".10"/>`});
+ e+=`<rect x="${CW/2-110}" y="460" width="220" height="1000" rx="20" fill="#D4D1E2" stroke="#B6B2C8" stroke-width="6"/><line x1="${CW/2}" y1="460" x2="${CW/2}" y2="1460" stroke="#B6B2C8" stroke-width="6"/><rect x="${CW/2-90}" y="540" width="70" height="300" rx="14" fill="#1B1838"/><rect x="${CW/2+20}" y="540" width="70" height="300" rx="14" fill="#1B1838"/>`;
+ e+=`<text x="${CW/2}" y="400" text-anchor="middle" font-family="BC" font-weight="800" font-size="70" fill="${col}">V-VISA LINE</text>`;
+ e+=`<rect x="${dir>0?0:CW-24}" y="0" width="24" height="1920" fill="#14122B" opacity=".35"/></g>`;return e}
+window.seek=function(t){
+ opener(t);
+ const si=sceneIdx(t);
+ const cur=si<0?'tunnel':SC[si].world;setWorld($('wA'),cur);$('decoA').innerHTML=deco(cur,t);
+ let tr=null;for(let i=0;i<SC.length;i++){const s=SC[i];const td=i===0?.45:TD;if(t>=s.t0-td&&t<s.t0)tr={i,p:pr(t,s.t0-td,td)}}
+ const nw=$('nw'),ed=$('edge');
+ if(tr){const w=SC[tr.i].world;setWorld($('nww'),w);$('nwd').innerHTML=deco(w,t);
+  const dir=tr.i%2?1:-1;const CW=760;const f=eio(tr.p);const col=LINEC[tr.i%5];
+  // dir=1: train runs left->right, tail at x0, new world revealed to the left of the tail
+  let x0,clip;if(dir>0){x0=-CW+f*(1080+CW*2)-CW*.0;const tail=x0;clip=`inset(0 ${(1080-cl(tail,0,1080)).toFixed(1)}px 0 0)`}
+  else{x0=1080-f*(1080+CW*2)+CW*0;const tail=x0+CW;clip=`inset(0 0 0 ${cl(tail,0,1080).toFixed(1)}px)`}
+  nw.style.clipPath=clip;nw.style.display='block';
+  let e=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>`;
+  e+=carriage(x0,dir,col);
+  // speed lines trailing the carriage
+  const tailX=dir>0?x0:x0+CW;for(let j=0;j<14;j++){const y=80+j*135;const L=120+((j*97)%220);e+=`<line x1="${tailX}" y1="${y}" x2="${tailX-dir*L}" y2="${y}" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="${(.55*(1-Math.abs(tr.p-.5)*1.6)).toFixed(2)}"/>`}
+  ed.innerHTML=e;ed.style.display='block';const z=t<OP?80:40;nw.style.zIndex=z;ed.style.zIndex=z+1}
+ else{nw.style.display='none';ed.style.display='none'}
+ SC.forEach((s,i)=>{s.el.style.display=i===si?'block':'none'});
+ if(si>=0)SC[si].upd(t,SC[si]);
+ headline(t,si);prog(t,cur);caption(t);avatar(t);
+};
+SC.forEach((s,i)=>{EV(s.t0-(i===0?.45:TD)+.05,'whoosh');EV(s.t0-.25,'card')});
+window.SECT=[[0,'intro'],[3,'half'],[S2,'full'],[S3,'half'],[S4,'full'],[S5,'half'],[S6,'full'],[S7,'half'],[S8,'full'],[S9,'outro'],[DUR-.1,'end']];
+window.MFX=[[3,'impact'],[S2,'impact'],[S4,'impact'],[S6,'impact'],[S7,'riser_short'],[S8,'impact'],[S9,'impact'],[S9,'riser_short']];
+window.readyP=Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>Promise.all(['700 40px BC','800 40px BC','600 40px LX','800 40px LX','900 40px LX','700 40px PM'].map(f=>document.fonts.load(f)))).then(()=>document.fonts.ready);
+seek(0);
+</script></body></html>

@@ -1,0 +1,431 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'FR';font-weight:700;src:url(fonts/fraunces-latin-700-normal.woff2)}
+@font-face{font-family:'FR';font-weight:900;src:url(fonts/fraunces-latin-900-normal.woff2)}
+@font-face{font-family:'PJ';font-weight:600;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2)}
+@font-face{font-family:'PJ';font-weight:800;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:'RM';font-weight:700;src:url(fonts/red-hat-mono-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#16203A}
+body{font-family:'PJ','DejaVu Sans',sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+.world{position:absolute;inset:0;overflow:hidden}
+.w-paper{background:linear-gradient(175deg,#FFF8EE 0%,#FCEBDD 55%,#F8DCC6 100%)}
+.w-denim{background:radial-gradient(ellipse at 50% 40%,#2B3C66 0%,#1E2A4A 50%,#121A30 100%)}
+.w-cta{background:linear-gradient(160deg,#FFC15E 0%,#FF8A4C 52%,#F0574B 100%)}
+.deco{position:absolute;inset:0}
+#nw{position:absolute;inset:0;display:none;z-index:40}
+#edge{position:absolute;inset:0;display:none;z-index:41}
+#logo{position:absolute;left:36px;top:46px;z-index:90;background:#fff;border-radius:26px;padding:14px 22px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#logo img{height:64px;display:block}
+#head{position:absolute;left:0;right:0;top:196px;z-index:30;text-align:center;font-family:'FR';font-weight:900;font-size:104px;line-height:1.05;perspective:900px}
+#scenes{position:absolute;inset:0;z-index:20}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.card{position:absolute;background:#FFFFFF;border-radius:28px;box-shadow:0 16px 36px rgba(27,31,51,.25)}
+.fr{font-family:'FR';font-weight:900}
+.pj{font-family:'PJ';font-weight:800}
+.lbl{font-family:'RM';font-weight:700;letter-spacing:3px;font-size:26px}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;font-family:'PJ';font-weight:800;border-radius:999px;padding:12px 34px;box-shadow:0 10px 22px rgba(0,0,0,.22);white-space:nowrap}
+.stamp{position:absolute;font-family:'FR';font-weight:900;border:7px dashed;border-radius:18px;padding:2px 26px;letter-spacing:1px;white-space:nowrap;background:rgba(255,255,255,.95)}
+.stitch{position:absolute;inset:12px;border:4px dashed rgba(245,165,36,.75);border-radius:20px;pointer-events:none}
+.row{display:flex;align-items:center;gap:22px}
+#cap{position:absolute;left:40px;right:40px;top:1290px;height:260px;z-index:50;display:flex;align-items:center;justify-content:center}
+#capbox{position:relative;background:#FFFBF4;border-radius:26px;padding:46px 46px 32px;box-shadow:0 14px 34px rgba(10,12,30,.38);text-align:center;font-weight:800;font-size:52px;line-height:1.34;color:#1B1F33;max-width:1000px}
+#capbox .ln{display:block;white-space:nowrap}
+#capbox .st2{position:absolute;inset:10px;border:3px dashed #E8603C;border-radius:20px;opacity:.55}
+.w{position:relative;display:inline-block;white-space:pre}
+.wi{display:inline-block;position:relative;z-index:1}
+#capbox .dtag{position:absolute;left:30px;top:-36px;background:#2E4C8C;color:#fff;font-family:'RM';font-weight:700;font-size:28px;padding:7px 20px;border-radius:14px;letter-spacing:2px;outline:3px dashed #F5A524;outline-offset:-8px}
+#av{position:absolute;right:16px;bottom:30px;width:380px;height:420px;z-index:55;overflow:hidden}
+#av img{position:absolute;bottom:14px;left:50%;max-width:350px;max-height:350px;transform-origin:50% 100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.30))}
+#avfx{position:absolute;left:0;bottom:0;width:380px;height:420px;overflow:visible}
+#prog{position:absolute;left:24px;top:1606px;width:660px;height:250px;z-index:45}
+#op{position:absolute;inset:0;z-index:70}
+</style></head><body><div id="stage">
+<div class="world w-denim" id="wA"><div class="deco" id="decoA"></div></div>
+<div id="nw"><div class="world" id="nww"><div class="deco" id="nwd"></div></div></div>
+<svg id="edge" width="1080" height="1920"></svg>
+<div id="scenes"></div>
+<div id="head"></div>
+<svg id="prog" viewBox="0 0 660 250"></svg>
+<div id="cap"><div id="capbox"></div></div>
+<div id="av"><svg id="avfx" viewBox="0 0 380 420"></svg></div>
+<div id="logo"><img src="logo.png"></div>
+<div id="op"></div>
+</div>
+<script src="words.js"></script>
+<script>
+const OP=3.0;
+const $=id=>document.getElementById(id);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=mulberry32(2626);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const pr=(t,a,d)=>cl((t-a)/d);
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const spring=(p,z=6,f=3.2)=>p<=0?0:p>=1?1:1-Math.exp(-z*p)*Math.cos(f*Math.PI*p);
+const CHs=window.CH; const C=i=>CHs[i].ks+OP; const W=(i,k)=>CHs[i].wt[Math.min(k,CHs[i].wt.length-1)]+OP; const KE=i=>CHs[i].ke+OP;
+const VEND=KE(CHs.length-1); const DUR=Math.ceil((VEND+1.8)*30)/30; window.DUR=DUR;
+const EVT=[];const EV=(t,k)=>EVT.push([+t.toFixed(3),k]);window.EVT=EVT;
+const INK='#1B1F33',TERRA='#E8603C',SAF='#F5A524',JADE='#1FA37A',DEN='#2E4C8C',PLUM='#7A3E8E',ROSE='#E24D6B',GRY='#8A8497',CRM='#FFF6EC',PEACH='#FCE3D0';
+const ACC=[TERRA,SAF,JADE,DEN,PLUM];
+// ---------- worlds + deco ----------
+const WC={paper:'w-paper',denim:'w-denim',cta:'w-cta'};
+// paper-cut hill layers (seeded wave params)
+const HILLS=[...Array(4)].map((_,k)=>({a1:30+R()*40,f1:.004+R()*.004,p1:R()*6,a2:14+R()*16,f2:.011+R()*.008,p2:R()*6,sp:.25+R()*.35}));
+const HCOL=['#F8CDB0','#F2AE8C','#EB8F6C','#E0704F'];
+const TCOL=['#FBE2CF','#F6C9AB'];
+const FLO=[...Array(14)].map(()=>({x:R()*1080,y:R()*1920,s:.5+R()*.8,v:16+R()*26,r:R()*360,k:(R()*3)|0}));
+const PATCH=[...Array(7)].map(()=>({x:80+R()*920,y:150+R()*1650,r:50+R()*90,v:6+R()*14,c:ACC[(R()*5)|0]}));
+const DOTS=[...Array(26)].map(()=>({x:R()*1080,y:R()*1920,s:2+R()*3,ph:R()*6}));
+const HEARTS=[...Array(12)].map(()=>({x:R()*1080,y:R()*1920,s:.5+R()*.9,v:50+R()*60,r:R()*40-20}));
+function hillPath(k,t,top){const h=HILLS[k];let d='';const base=top?120+k*60:1920-(470-k*95);for(let x=0;x<=1080;x+=30){const y=base+(top?-1:1)*(h.a1*Math.sin(x*h.f1+h.p1+t*h.sp)+h.a2*Math.sin(x*h.f2+h.p2-t*h.sp*1.3));d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+ return top?d+' L1080 -10 L0 -10Z':d+' L1080 1930 L0 1930Z'}
+const shapeP=['M0 -30 C 18 -52 52 -30 0 18 C -52 -30 -18 -52 0 -30Z','M-12 -36 H12 V-12 H36 V12 H12 V36 H-12 V12 H-36 V-12 H-12Z','M0 -36 L32 -20 V8 C32 26 16 36 0 42 C-16 36 -32 26 -32 8 V-20Z'];
+function deco(w,t){let s='<svg width="1080" height="1920" style="position:absolute;inset:0"><defs><filter id="ps" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-8" stdDeviation="9" flood-color="#7A3A20" flood-opacity=".28"/></filter><filter id="ps2"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#7A3A20" flood-opacity=".22"/></filter></defs>';
+ if(w==='paper'){
+  // floating paper-cut shapes (hearts, plus, shields) drifting up
+  for(const f of FLO){const y=((f.y-t*f.v)%2050+2050)%2050-60;s+=`<g transform="translate(${f.x.toFixed(1)} ${y.toFixed(1)}) rotate(${(f.r+8*Math.sin(t+f.x)).toFixed(1)}) scale(${f.s.toFixed(2)})" filter="url(#ps2)"><path d="${shapeP[f.k]}" fill="#fff" opacity=".75"/></g>`}
+  for(let k=0;k<2;k++)s+=`<path d="${hillPath(k,t,true)}" fill="${TCOL[k]}" filter="url(#ps2)"/>`;
+  for(let k=0;k<4;k++)s+=`<path d="${hillPath(k,t,false)}" fill="${HCOL[k]}" filter="url(#ps)"/>`;
+ }else if(w==='denim'){
+  // twill texture: fine diagonal lines + stitched frame + slowly turning stitched patches
+  s+='<g stroke="rgba(255,255,255,.045)" stroke-width="3">';for(let x=-1920;x<1080;x+=22)s+=`<line x1="${x}" y1="0" x2="${x+1920}" y2="1920"/>`;s+='</g>';
+  for(const d of DOTS){s+=`<circle cx="${d.x.toFixed(0)}" cy="${d.y.toFixed(0)}" r="${d.s.toFixed(1)}" fill="#C9D6FF" opacity="${(.15+.25*Math.max(0,Math.sin(t*1.5+d.ph))).toFixed(2)}"/>`}
+  for(const p of PATCH){s+=`<g transform="translate(${p.x.toFixed(0)} ${p.y.toFixed(0)}) rotate(${(t*p.v).toFixed(1)})" opacity=".18"><circle r="${p.r.toFixed(0)}" fill="${p.c}"/><circle r="${(p.r-12).toFixed(0)}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/></g>`}
+  s+=`<rect x="22" y="22" width="1036" height="1876" rx="40" fill="none" stroke="${SAF}" stroke-opacity=".55" stroke-width="5" stroke-dasharray="22 14" stroke-dashoffset="${(-t*30).toFixed(1)}"/>`;
+ }else{
+  for(let k=0;k<4;k++){const r=((t*160+k*260)%1040);s+=`<circle cx="540" cy="760" r="${r.toFixed(1)}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="20 14" opacity="${(.4*(1-r/1040)).toFixed(2)}"/>`}
+  for(const h of HEARTS){const y=((h.y-t*h.v)%2050+2050)%2050-60;s+=`<g transform="translate(${h.x.toFixed(1)} ${y.toFixed(1)}) rotate(${h.r.toFixed(1)}) scale(${(h.s*1.3).toFixed(2)})" opacity=".35"><path d="${shapeP[0]}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="9 7"/></g>`}
+ }
+ return s+'</svg>'}
+function setWorld(el,w){el.className='world '+WC[w]}
+// ---------- motion helpers (day 26 set) ----------
+// LIFT-OFF: the cut-out lifts off the page (shadow grows, slight scale-up and tilt) then settles down onto the page
+function lift(el,t,a,d=.7,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=cl(p*3);const up=Math.sin(Math.PI*cl(p/.8));const s=.88+.12*eo(p)+.06*up;const y=40*(1-eo(p))-26*up;
+ el.style.transform=`translateY(${y.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${(rot+(1-eo(p))*-6).toFixed(2)}deg)`;el.style.filter=`drop-shadow(0 ${(10+40*up).toFixed(0)}px ${(12+30*up).toFixed(0)}px rgba(40,20,10,${(.12+.2*up).toFixed(2)}))`}
+// STITCH-IN: a dashed thread outline runs around, then the patch is sewn in from the top down
+function sew(el,t,a,d=.7,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=1;const q=eo(cl(p/.85));el.style.clipPath=p>=1?'none':`inset(0 0 ${(100*(1-q)).toFixed(1)}% 0 round 28px)`;
+ el.style.outline=p<1?`6px dashed ${SAF}`:'none';el.style.outlineOffset=(4+30*(1-q)).toFixed(1)+'px';el.style.transform=`rotate(${rot}deg)`}
+// SPIN-SETTLE: spins in around the vertical axis, slowing to a stop with a small wobble
+function spin(el,t,a,d=.8,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=cl(p*4);const ry=540*(1-eo(p))+8*Math.exp(-6*p)*Math.sin(p*20);const s=.4+.6*eo(p);
+ el.style.transform=`perspective(1200px) rotateY(${ry.toFixed(1)}deg) scale(${s.toFixed(3)}) rotate(${rot}deg)`}
+// SLING-ARC: thrown in on a parabolic arc from below a corner, rotates, lands with a bounce
+function sling(el,t,a,d=.75,dir=1,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=1;const q=cl(p/.7);const x=dir*-700*(1-q);const y=900*(1-q)-700*q*(1-q)*1.6;
+ const b=p>.7?-30*Math.abs(Math.sin((p-.7)/.3*Math.PI))*(1-(p-.7)/.3):0;el.style.transform=`translate(${x.toFixed(1)}px,${(y+b).toFixed(1)}px) rotate(${(rot+dir*-120*(1-eo(q))).toFixed(1)}deg)`}
+// PATCH-PRESS stamp: pressed on like an iron-on patch (big -> small, dashed flash ring)
+function press(el,t,a,d=.45,rot=0){const p=pr(t,a,d);if(p<=0){el.style.opacity=0;return}el.style.opacity=cl(p*3);const s=p<.5?1.7-.7*eo(p/.5):1-.06*Math.exp(-7*(p-.5))*Math.sin((p-.5)*28);el.style.transform=`rotate(${rot}deg) scale(${s.toFixed(3)})`}
+const TICK=(c=JADE,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${c}"/><path d="M17 33 L28 44 L48 22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const XM=(c=ROSE,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${c}"/><path d="M21 21 L43 43 M43 21 L21 43" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`;
+const QM=(c=SAF,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="${c}"/><text x="32" y="45" text-anchor="middle" font-family="FR" font-weight="900" font-size="40" fill="#fff">?</text></svg>`;
+const ICON={
+ shield:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M55 6 L96 22 V54 C96 80 76 96 55 104 C34 96 14 80 14 54 V22Z" fill="${c}"/><path d="M48 34 H62 V48 H76 V62 H62 V76 H48 V62 H34 V48 H48Z" fill="#fff"/></svg>`,
+ bag:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><rect x="14" y="30" width="82" height="66" rx="12" fill="${c}"/><path d="M40 30 V18 H70 V30" fill="none" stroke="${c}" stroke-width="8"/><path d="M14 56 H96" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-dasharray="8 6"/></svg>`,
+ passport:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><rect x="20" y="6" width="70" height="98" rx="10" fill="${c}"/><circle cx="55" cy="46" r="18" fill="none" stroke="${SAF}" stroke-width="5"/><path d="M37 46 H73 M55 28 C46 38 46 54 55 64 C64 54 64 38 55 28" fill="none" stroke="${SAF}" stroke-width="4"/><rect x="36" y="78" width="38" height="7" rx="3" fill="${SAF}"/></svg>`,
+ clock:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><circle cx="55" cy="58" r="40" fill="#fff" stroke="${c}" stroke-width="9"/><path d="M55 34 V58 L72 68" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M30 14 L16 28 M80 14 L94 28" stroke="${c}" stroke-width="8" stroke-linecap="round"/></svg>`,
+ hosp:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><rect x="16" y="26" width="78" height="76" rx="8" fill="${c}"/><rect x="40" y="6" width="30" height="30" rx="4" fill="${c}"/><path d="M49 12 H61 M55 6 V30" stroke="#fff" stroke-width="0"/><path d="M50 12 H60 V18 H66 V28 H60 V34 H50 V28 H44 V18 H50Z" fill="#fff"/><rect x="28" y="44" width="16" height="16" rx="3" fill="#fff"/><rect x="66" y="44" width="16" height="16" rx="3" fill="#fff"/><rect x="46" y="72" width="18" height="30" rx="3" fill="#fff"/></svg>`,
+ steth:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M26 10 V44 C26 62 52 62 52 44 V10" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M39 60 V76 C39 96 80 96 80 76 V62" fill="none" stroke="${c}" stroke-width="8"/><circle cx="80" cy="54" r="12" fill="#fff" stroke="${c}" stroke-width="8"/></svg>`,
+ siren:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M26 86 V56 C26 38 40 26 55 26 C70 26 84 38 84 56 V86Z" fill="${c}"/><rect x="14" y="86" width="82" height="16" rx="6" fill="${c}"/><path d="M55 4 V16 M18 22 L26 30 M92 22 L84 30" stroke="${c}" stroke-width="7" stroke-linecap="round"/><rect x="46" y="44" width="18" height="30" rx="8" fill="#fff" opacity=".6"/></svg>`,
+ tooth:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M30 12 C14 12 10 32 16 50 C22 66 22 98 34 98 C44 98 42 70 55 70 C68 70 66 98 76 98 C88 98 88 66 94 50 C100 32 96 12 80 12 C68 12 64 20 55 20 C46 20 42 12 30 12Z" fill="#fff" stroke="${c}" stroke-width="7"/></svg>`,
+ pill:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><g transform="rotate(-40 55 55)"><rect x="12" y="36" width="86" height="38" rx="19" fill="#fff" stroke="${c}" stroke-width="7"/><path d="M55 36 V74" stroke="${c}" stroke-width="7"/><rect x="15" y="39" width="40" height="32" rx="16" fill="${c}"/></g></svg>`,
+ plane:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M8 60 L44 52 L70 14 L82 16 L68 52 L96 48 L104 56 L68 64 L82 100 L70 102 L44 66 L8 64Z" fill="${c}"/></svg>`,
+ home:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M10 54 L55 14 L100 54" fill="none" stroke="${c}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 50 V98 H88 V50" fill="${c}"/><rect x="46" y="66" width="18" height="32" fill="#fff"/></svg>`,
+ cap:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M4 44 L55 22 L106 44 L55 66Z" fill="${c}"/><path d="M26 54 V78 C40 92 70 92 84 78 V54 L55 66Z" fill="${c}"/><path d="M96 48 V82" stroke="${c}" stroke-width="5"/></svg>`,
+ lens:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><circle cx="46" cy="46" r="30" fill="rgba(255,255,255,.4)" stroke="${c}" stroke-width="10"/><path d="M68 68 L98 98" stroke="${c}" stroke-width="14" stroke-linecap="round"/></svg>`,
+ globe:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><circle cx="55" cy="55" r="42" fill="none" stroke="${c}" stroke-width="8"/><ellipse cx="55" cy="55" rx="18" ry="42" fill="none" stroke="${c}" stroke-width="6"/><path d="M13 55 H97 M20 34 H90 M20 76 H90" stroke="${c}" stroke-width="5"/></svg>`,
+ doc:(c,s=100)=>`<svg width="${s}" height="${s}" viewBox="0 0 110 110"><path d="M22 6 H70 L90 26 V104 H22Z" fill="#fff" stroke="${c}" stroke-width="7"/><path d="M34 44 H78 M34 60 H78 M34 76 H64" stroke="${c}" stroke-width="6" stroke-linecap="round"/></svg>`,
+};
+// ---------- scenes ----------
+const SC=[];
+function scene(t0,world,head,html,upd){const d=document.createElement('div');d.className='scene';d.innerHTML=html;$('scenes').appendChild(d);const o={t0,world,head,el:d,upd,q:s=>d.querySelector(s),qa:s=>d.querySelectorAll(s)};SC.push(o);return o}
+const LINES=(n,ws,c='#EDE3D6',g=16)=>[...Array(n)].map((_,k)=>`<div style="height:12px;border-radius:6px;background:${c};margin-top:${g}px;width:${ws[k%ws.length]}px"></div>`).join('');
+const INSCARD=(id,x,y,w,extra='')=>`<div class="card" id="${id}" style="left:${x}px;top:${y}px;width:${w}px;height:${w*.6}px;background:linear-gradient(135deg,${DEN},#4467B0);color:#fff;padding:30px 36px;overflow:hidden${extra}"><div class="stitch"></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl" style="color:${SAF}">STUDENT HEALTH COVER</div>${ICON.shield('#fff',70)}</div>
+ <div class="fr" style="font-size:${(w*.082).toFixed(0)}px;margin-top:14px;line-height:1.05">Health<br>Insurance</div>
+ <div class="lbl" style="position:absolute;left:36px;bottom:30px;color:#C9D6FF;font-size:24px">POLICY NO. •••• 2026</div></div>`;
+
+// S1 hook (denim): VISA ✓ + BAGS ✓ tags, then HEALTH INSURANCE ? card thrown in, clock + LAST MINUTE chip
+const S1=C(0)-.05;
+scene(S1,'denim',[['Visa sorted? ','#fff'],['Wait.',SAF]],`
+<div class="card" id="vt" style="left:90px;top:420px;width:420px;height:250px;padding:26px 30px;background:${CRM}"><div class="stitch"></div><div class="row">${ICON.passport(DEN,110)}<div><div class="lbl" style="color:${GRY}">STUDENT</div><div class="fr" style="font-size:72px;color:${INK}">VISA</div></div></div><div class="abs" style="right:-22px;top:-22px">${TICK(JADE,70)}</div></div>
+<div class="card" id="bt" style="left:570px;top:420px;width:420px;height:250px;padding:26px 30px;background:${CRM}"><div class="stitch"></div><div class="row">${ICON.bag(TERRA,110)}<div><div class="lbl" style="color:${GRY}">PACKED</div><div class="fr" style="font-size:72px;color:${INK}">BAGS</div></div></div><div class="abs" style="right:-22px;top:-22px">${TICK(JADE,70)}</div></div>
+${INSCARD('ic',230,720,620)}
+<div class="abs" id="icq" style="left:790px;top:680px">${QM(ROSE,130)}</div>
+<div class="chip" id="lm" style="left:190px;top:1130px;background:${SAF};color:${INK};font-size:44px">${ICON.clock(INK,58)} LEFT TILL THE LAST MINUTE</div>`,(t,s)=>{
+ lift(s.q('#vt'),t,S1+.1,.7,-2);lift(s.q('#bt'),t,W(0,2)-.25,.7,2);
+ sling(s.q('#ic'),t,W(0,4)-.2,.8,1,-3);press(s.q('#icq'),t,W(0,6)-.1,.45,8);
+ const q=pr(t,W(0,11)-.2,.6);const lm=s.q('#lm');lm.style.opacity=q>0?1:0;lm.style.transform=`scale(${spring(q,6,3).toFixed(3)}) rotate(${(-2*Math.sin(t*6)*(1-q)).toFixed(2)}deg)`;
+});
+EV(S1+.1,'whoosh');EV(W(0,2)-.25,'card');EV(W(0,4)-.2,'whoosh');EV(W(0,4)+.45,'card');EV(W(0,6)-.1,'stamp');EV(W(0,11)-.2,'ding');
+
+// S2 four checks (paper): clipboard with 4 numbered check rows
+const S2=C(1)-.3;
+const CK=[['Is it a visa rule?',TERRA],['Public or private?',DEN],['What does it cover?',JADE],['Any gaps?',PLUM]];
+scene(S2,'paper',[['Four ',INK],['checks',TERRA]],`
+<div class="card" id="cb" style="left:110px;top:400px;width:860px;height:830px;padding:40px 46px;background:#fff">
+ <div class="abs" style="left:330px;top:-30px;width:200px;height:64px;border-radius:16px;background:${INK}"></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><div><div class="lbl" style="color:${GRY}">BEFORE YOU FLY</div><div class="fr" style="font-size:66px;color:${INK};line-height:1.05;margin-top:6px">Health cover</div></div>${ICON.shield(TERRA,110)}</div>
+ ${CK.map(([n,c],k)=>`<div class="ck row" style="margin-top:${k?26:36}px;height:120px;border-radius:24px;background:${PEACH};padding:0 26px"><div class="fr" style="width:84px;height:84px;border-radius:42px;background:${c};color:#fff;font-size:54px;display:flex;align-items:center;justify-content:center">${k+1}</div><div class="pj" style="font-size:46px;color:${INK}">${n}</div></div>`).join('')}
+</div>`,(t,s)=>{
+ lift(s.q('#cb'),t,S2+.1,.8);
+ s.qa('.ck').forEach((e,k)=>spin(e,t,W(1,3)-.3+k*.25,.7));
+});
+EV(S2+.1,'whoosh');EV(S2+.4,'card');CK.forEach((_,k)=>EV(W(1,3)-.3+k*.25+.35,'pop'));
+
+// S3 visa rule (denim): Australia OSHC + Ireland private medical insurance cards + VISA RULE stamp
+const S3=C(2)-.3;
+scene(S3,'denim',[['1 · ',SAF],['A visa rule?','#fff']],`
+<div class="card" id="au" style="left:70px;top:420px;width:450px;height:560px;padding:34px 34px;background:${CRM}"><div class="stitch"></div>
+ <div class="lbl" style="color:${TERRA}">AUSTRALIA</div><div class="fr" style="font-size:96px;color:${INK};margin-top:16px;line-height:1">OSHC</div>
+ <div class="pj" style="font-size:34px;color:${INK};margin-top:18px;line-height:1.25">Overseas Student Health Cover</div>
+ <div class="pj" style="font-size:30px;color:${GRY};margin-top:22px">visa condition</div><div class="abs" style="right:34px;bottom:34px">${ICON.shield(TERRA,110)}</div></div>
+<div class="card" id="ie" style="left:560px;top:420px;width:450px;height:560px;padding:34px 34px;background:${CRM}"><div class="stitch"></div>
+ <div class="lbl" style="color:${JADE}">IRELAND</div><div class="fr" style="font-size:66px;color:${INK};margin-top:16px;line-height:1.02">Private medical insurance</div>
+ <div class="pj" style="font-size:30px;color:${GRY};margin-top:22px">for non-EEA students</div><div class="abs" style="right:34px;bottom:34px">${ICON.shield(JADE,110)}</div></div>
+<div class="stamp" id="vr" style="left:290px;top:1040px;color:${TERRA};border-color:${TERRA};font-size:78px">OFTEN, YES ✓</div>`,(t,s)=>{
+ sew(s.q('#au'),t,W(2,8)-.2,.7,-2);sew(s.q('#ie'),t,W(2,12)-.2,.7,2);press(s.q('#vr'),t,W(2,6)-.1,.45,-3);
+});
+EV(S3+.1,'whoosh');EV(W(2,6)-.1,'stamp');EV(W(2,8)-.2,'card');EV(W(2,12)-.2,'card');
+
+// S4 UK (paper): visa application form with health surcharge line -> NHS access
+const S4=C(3)-.3;
+scene(S4,'paper',[['The ',INK],['UK',DEN],[' is different',INK]],`
+<div class="card" id="uf" style="left:90px;top:400px;width:620px;height:640px;padding:36px 40px">
+ <div class="lbl" style="color:${GRY}">UK · STUDENT VISA APPLICATION</div>
+ ${LINES(3,[460,380,500])}
+ <div id="ihs" class="row" style="margin-top:34px;padding:22px 24px;border-radius:22px;background:#E8EEFA;border:4px solid ${DEN}">${ICON.shield(DEN,80)}<div><div class="pj" style="font-size:38px;color:${INK};line-height:1.15">Immigration Health Surcharge</div><div class="lbl" style="color:${DEN};margin-top:6px">PAID WITH APPLICATION</div></div></div>
+ ${LINES(3,[420,500,300])}
+</div>
+<div class="abs" id="ar" style="left:640px;top:760px"><svg width="200" height="120"><path id="arp" d="M10 60 C 70 0 130 0 180 60" fill="none" stroke="${TERRA}" stroke-width="10" stroke-dasharray="18 12" stroke-linecap="round"/><path d="M160 40 L182 62 L152 70" fill="none" stroke="${TERRA}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="card" id="nhs" style="left:700px;top:880px;width:300px;height:300px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:${DEN}"><div class="stitch"></div>${ICON.hosp('#fff',120)}<div class="fr" style="font-size:72px;color:#fff;margin-top:8px">NHS</div><div class="lbl" style="color:${SAF}">ACCESS</div></div>
+<div class="chip" id="dif" style="left:110px;top:1110px;background:${DEN};color:#fff;font-size:42px">DIFFERENT SYSTEM</div>`,(t,s)=>{
+ lift(s.q('#uf'),t,S4+.1,.8,-1);
+ press(s.q('#ihs'),t,W(3,7)-.2,.5);
+ const ap=pr(t,W(3,14)-.6,.5);s.q('#ar').style.opacity=ap>0?1:0;s.q('#ar').style.clipPath=`inset(0 ${(100*(1-eo(ap))).toFixed(1)}% 0 0)`;
+ spin(s.q('#nhs'),t,W(3,15)-.25,.8);press(s.q('#dif'),t,W(3,1)-.1,.45,-2);
+});
+EV(S4+.1,'whoosh');EV(W(3,1)-.1,'stamp');EV(W(3,7)-.2,'pop');EV(W(3,14)-.6,'whoosh');EV(W(3,15),'ding');
+
+// S5 public or private (denim): three tiles PUBLIC SCHEME / PRIVATE PLAN / UNIVERSITY PLAN
+const S5=C(4)-.3;
+const PT=[['Public scheme','home',JADE],['Private plan','shield',TERRA],['University plan','cap',DEN]];
+scene(S5,'denim',[['2 · ',SAF],['Public or private?','#fff']],`
+${PT.map(([n,ic,c],k)=>`<div class="card pt" style="left:${60+k*330}px;top:${450+(k%2)*60}px;width:300px;height:470px;padding:34px 24px;background:${CRM};display:flex;flex-direction:column;align-items:center;text-align:center"><div class="stitch"></div><div style="width:170px;height:170px;border-radius:85px;background:${c};display:flex;align-items:center;justify-content:center">${ICON[ic]('#fff',110)}</div><div class="fr" style="font-size:54px;color:${INK};margin-top:30px;line-height:1.05">${n}</div><div class="lbl" style="color:${c};margin-top:18px">${['SOME COUNTRIES','OTHERS','EXTRA, SOMETIMES'][k]}</div></div>`).join('')}
+<div class="chip" id="dep" style="left:200px;top:1100px;background:${SAF};color:${INK};font-size:44px">${ICON.globe(INK,56)} DEPENDS ON THE COUNTRY</div>`,(t,s)=>{
+ const at=[W(4,7)-.25,W(4,11)-.25,W(4,15)-.25];s.qa('.pt').forEach((e,k)=>sling(e,t,at[k],.75,k===2?-1:1,(k-1)*3));
+ press(s.q('#dep'),t,W(4,1)-.1,.45,2);
+});
+EV(S5+.1,'whoosh');EV(W(4,1)-.1,'stamp');[7,11,15].forEach(k=>{EV(W(4,k)-.25,'whoosh');EV(W(4,k)+.3,'card')});
+
+// S6 what it covers (paper): policy document checklist + magnifier + FINE PRINT stamp
+const S6=C(5)-.3;
+const COV=[['Hospital stays','hosp',1],['Doctor visits','steth',1],['Emergencies','siren',1],['Dental','tooth',0],['Medicines','pill',0]];
+scene(S6,'paper',[['3 · ',TERRA],['What it covers',INK]],`
+<div class="card" id="pd" style="left:110px;top:390px;width:860px;height:850px;padding:34px 44px">
+ <div style="display:flex;justify-content:space-between;align-items:center"><div><div class="lbl" style="color:${GRY}">YOUR POLICY</div><div class="fr" style="font-size:60px;color:${INK};margin-top:4px">What's covered?</div></div>${ICON.doc(TERRA,96)}</div>
+ ${COV.map(([n,ic,ok],k)=>`<div class="cv row" style="margin-top:${k?16:26}px;height:118px;border-radius:22px;background:${ok?'#E6F5EE':'#FFF1DA'};padding:0 26px">${ICON[ic](ok?JADE:SAF,82)}<div class="pj" style="font-size:44px;color:${INK};flex:1">${n}</div><div class="mk">${ok?TICK(JADE,70):QM(SAF,70)}</div></div>`).join('')}
+ <div class="abs pj" id="ex" style="right:44px;bottom:116px;font-size:30px;color:${SAF}"></div>
+</div>
+<div class="abs" id="lns" style="left:600px;top:980px">${ICON.lens(INK,180)}</div>
+<div class="stamp" id="fp" style="left:540px;top:1160px;color:${TERRA};border-color:${TERRA};font-size:50px;transform:rotate(-4deg)">EXTRA COST?</div>`,(t,s)=>{
+ lift(s.q('#pd'),t,S6+.1,.8,1);
+ const at=[W(5,5),W(5,7),W(5,9),W(5,13),W(5,15)];s.qa('.cv').forEach((e,k)=>{const p=pr(t,at[k]-.3,.5);e.style.opacity=p>0?1:0;e.style.transform=`translateX(${(-80*(1-eo(p))).toFixed(1)}px)`;const m=e.querySelector('.mk');const q=pr(t,at[k]+.05,.4);m.style.transform=`scale(${spring(q,6,3).toFixed(3)})`});
+ const lp=pr(t,W(5,4)-.2,3.6);const L=s.q('#lns');L.style.opacity=lp>0?1:0;L.style.transform=`translate(${(-120+60*Math.sin(lp*6)).toFixed(1)}px,${(-460+430*eo(lp)).toFixed(1)}px)`;
+ press(s.q('#fp'),t,W(5,17)-.1,.45,-4);
+});
+EV(S6+.1,'whoosh');[5,7,9,13,15].forEach(k=>EV(W(5,k)+.05,'pop'));EV(W(5,17)-.1,'stamp');
+
+// S7 no gaps (denim): cover bar ARRIVE -> LEAVE filling, then a torn gap with X + VISA AT RISK
+const S7=C(6)-.3;
+scene(S7,'denim',[['4 · ',SAF],['No gaps','#fff']],`
+<div class="card" id="tl" style="left:60px;top:430px;width:960px;height:470px;padding:34px 40px;background:${CRM}"><div class="stitch"></div>
+ <div class="lbl" style="color:${GRY}">YOUR COVER · WHOLE STAY</div>
+ <div class="row" style="justify-content:space-between;margin-top:34px"><div class="row" style="gap:12px">${ICON.plane(DEN,70)}<div class="fr" style="font-size:46px;color:${INK}">ARRIVE</div></div><div class="row" style="gap:12px"><div class="fr" style="font-size:46px;color:${INK}">LEAVE</div>${ICON.home(DEN,64)}</div></div>
+ <div style="position:relative;margin-top:40px;height:90px;border-radius:45px;background:#EDE3D6;overflow:hidden"><div id="cbar" style="position:absolute;left:0;top:0;bottom:0;width:0;border-radius:45px;background:repeating-linear-gradient(135deg,${JADE} 0 30px,#28B98B 30px 60px)"></div>
+  <div id="gap" style="position:absolute;left:58%;top:0;bottom:0;width:0;background:${CRM};border-left:6px dashed ${ROSE};border-right:6px dashed ${ROSE};opacity:0"></div></div>
+ <div class="row" style="justify-content:space-between;margin-top:18px">${['TERM 1','HOLIDAYS','TERM 2','EXAMS'].map(x=>`<div class="lbl" style="color:${GRY}">${x}</div>`).join('')}</div>
+ <div class="abs" id="gx" style="left:560px;top:205px">${XM(ROSE,110)}</div></div>
+<div class="card" id="rk" style="left:180px;top:960px;width:720px;height:230px;padding:30px 40px;background:${ROSE};display:flex;align-items:center;gap:30px"><div class="stitch" style="border-color:rgba(255,255,255,.6)"></div>${ICON.passport('#fff',130)}<div><div class="lbl" style="color:#FFE1E7">A GAP CAN PUT</div><div class="fr" style="font-size:78px;color:#fff;line-height:1.05">Visa at risk</div></div></div>`,(t,s)=>{
+ sew(s.q('#tl'),t,S7+.1,.7);
+ const fp=pr(t,W(6,4)-.2,(W(6,14)-W(6,4))+.3);s.q('#cbar').style.width=(100*eio(fp)).toFixed(1)+'%';
+ const gp=pr(t,W(6,16)-.3,.5);const g=s.q('#gap');g.style.opacity=gp>0?1:0;g.style.width=(9*eo(gp)).toFixed(2)+'%';
+ press(s.q('#gx'),t,W(6,17)-.2,.45,0);
+ lift(s.q('#rk'),t,W(6,20)-.3,.7,-1);
+});
+EV(S7+.1,'whoosh');EV(W(6,4)-.2,'whoosh');EV(W(6,16)-.3,'whoosh');EV(W(6,17)-.2,'stamp');EV(W(6,20)-.3,'card');
+
+// S8 travel insurance is not the same (paper)
+const S8=C(7)-.3;
+scene(S8,'paper',[['Travel ',INK],['≠',ROSE],[' student cover',INK]],`
+<div class="card" id="tr" style="left:60px;top:470px;width:440px;height:560px;padding:34px 30px;text-align:center;background:#fff"><div class="lbl" style="color:${GRY}">SHORT TRIP</div><div style="margin-top:26px">${ICON.plane(SAF,180)}</div><div class="fr" style="font-size:62px;color:${INK};margin-top:20px;line-height:1.05">Travel insurance</div></div>
+<div class="abs fr" id="ne" style="left:470px;top:630px;width:140px;height:140px;border-radius:70px;background:${ROSE};color:#fff;font-size:100px;display:flex;align-items:center;justify-content:center;z-index:3">≠</div>
+${INSCARD('sc',580,560,440)}
+<div class="stamp" id="ne2" style="left:220px;top:1100px;color:${ROSE};border-color:${ROSE};font-size:70px;transform:rotate(-3deg)">OFTEN NOT ENOUGH</div>`,(t,s)=>{
+ sling(s.q('#tr'),t,S8+.05,.75,1,-4);sling(s.q('#sc'),t,W(7,2)-.15,.75,-1,4);press(s.q('#ne'),t,W(7,4)-.2,.45);press(s.q('#ne2'),t,W(7,5)-.1,.45,-3);
+});
+EV(S8+.05,'whoosh');EV(W(7,2)-.15,'whoosh');EV(W(7,4)-.2,'pop');EV(W(7,5)-.1,'stamp');
+
+// S9 keep proof handy (denim): wallet with card + policy doc, 3 pills VISA / ENROLMENT / REGISTRATION ticking
+const S9=C(8)-.3;
+const KP=['VISA','ENROLMENT','REGISTRATION'];
+scene(S9,'denim',[['Keep it ',`#fff`],['handy',SAF]],`
+<div class="card" id="wl" style="left:70px;top:440px;width:500px;height:600px;padding:40px;background:${CRM};text-align:center"><div class="stitch"></div><div class="lbl" style="color:${GRY}">POLICY DOCUMENT</div><div style="margin-top:20px">${ICON.doc(DEN,260)}</div><div class="fr" style="font-size:56px;color:${INK};margin-top:10px">Keep a copy</div></div>
+${INSCARD('kc',600,800,420,';transform-origin:50% 50%')}
+${KP.map((n,k)=>`<div class="chip kp" style="left:${[640,640,640][k]}px;top:${440+k*100}px;background:#fff;color:${INK};font-size:38px;padding:10px 26px 10px 12px">${TICK(JADE,52)} ${n}</div>`).join('')}`,(t,s)=>{
+ lift(s.q('#wl'),t,S9+.1,.8,-2);spin(s.q('#kc'),t,W(8,4)-.3,.8,3);
+ const at=[W(8,10),W(8,11),W(8,13)];s.qa('.kp').forEach((e,k)=>press(e,t,at[k]-.25,.45,k%2?2:-2));
+});
+EV(S9+.1,'whoosh');EV(W(8,4)-.3,'whoosh');EV(W(8,4)+.4,'card');[10,11,13].forEach(k=>EV(W(8,k)-.2,'pop'));
+
+// S10 differs by country (paper): 6 country chips, browser 'official visa website', university chip, RULES CHANGE
+const S10=C(9)-.3;
+const CN=['UK','USA','CANADA','AUSTRALIA','GERMANY','IRELAND'];
+scene(S10,'paper',[['Every country ',INK],['differs',TERRA]],`
+${CN.map((n,k)=>`<div class="card cn" style="left:${70+(k%3)*320}px;top:${400+Math.floor(k/3)*190}px;width:300px;height:160px;padding:22px 24px;background:#fff"><div class="fr" style="font-size:${n.length>7?42:50}px;color:${INK}">${n}</div><div class="lbl" style="color:${ACC[k%5]};margin-top:12px">OWN RULES</div></div>`).join('')}
+<div class="card" id="br" style="left:70px;top:820px;width:940px;height:240px;padding:0;overflow:hidden"><div style="height:56px;background:#EDE3D6;display:flex;align-items:center;gap:12px;padding:0 22px"><span style="width:18px;height:18px;border-radius:9px;background:${ROSE}"></span><span style="width:18px;height:18px;border-radius:9px;background:${SAF}"></span><span style="width:18px;height:18px;border-radius:9px;background:${JADE}"></span></div>
+ <div class="row" style="padding:40px 34px">${ICON.lens(DEN,80)}<div class="pj" id="url" style="font-size:52px;color:${INK};white-space:nowrap"></div><div id="ok" style="margin-left:auto">${TICK(JADE,80)}</div></div></div>
+<div class="chip" id="un" style="left:80px;top:1110px;background:${DEN};color:#fff;font-size:40px">${ICON.cap('#fff',52)} + YOUR UNIVERSITY</div>
+<div class="stamp" id="rc" style="left:610px;top:1094px;color:${TERRA};border-color:${TERRA};font-size:48px;transform:rotate(4deg)">RULES CHANGE</div>`,(t,s)=>{
+ s.qa('.cn').forEach((e,k)=>spin(e,t,S10+.1+k*.12,.7));
+ lift(s.q('#br'),t,W(9,8)-.4,.7);const U='official visa website';const up=pr(t,W(9,10)-.2,1.0);s.q('#url').textContent=U.slice(0,Math.round(U.length*up))+(up<1&&up>0?'|':'');
+ press(s.q('#ok'),t,W(9,13),.45);press(s.q('#un'),t,W(9,16)-.1,.45,-2);press(s.q('#rc'),t,W(9,6)-.1,.45,4);
+});
+EV(S10+.1,'whoosh');CN.forEach((_,k)=>EV(S10+.4+k*.12,'pop'));EV(W(9,6)-.1,'stamp');EV(W(9,8)-.4,'card');EV(W(9,10)-.2,'tick');EV(W(9,13),'ding');EV(W(9,16)-.1,'pop');
+
+// S11 CTA (cta world): phone DM chat
+const S11=C(10)-.3;
+scene(S11,'cta',[['Not sure? ','#fff'],['DM START',INK]],`
+<div class="card" id="ph" style="left:250px;top:370px;width:580px;height:750px;border-radius:60px;background:${INK};padding:26px">
+ <div style="background:${CRM};border-radius:40px;height:100%;padding:30px 26px;position:relative">
+  <div class="row" style="gap:16px;padding-bottom:20px;border-bottom:3px dashed #E8D5C2"><img src="logo.png" style="height:48px"><div class="pj" style="font-size:30px;color:${INK}">V-Visa · DM</div></div>
+  <div class="bb" style="margin-top:30px;margin-left:auto;width:max-content;max-width:440px;background:${DEN};color:#fff;font-family:'PJ';font-weight:800;font-size:34px;padding:18px 26px;border-radius:28px 28px 6px 28px">Which health cover do I need?</div>
+  <div class="bb" style="margin-top:22px;margin-left:auto;width:max-content;background:${TERRA};color:#fff;font-family:'FR';font-weight:900;font-size:64px;padding:12px 34px;border-radius:28px 28px 6px 28px">START</div>
+  <div class="bb" style="margin-top:22px;width:max-content;max-width:440px;background:#fff;color:${INK};font-family:'PJ';font-weight:800;font-size:34px;padding:18px 26px;border-radius:28px 28px 28px 6px;box-shadow:0 6px 14px rgba(0,0,0,.1)">Let's check it together 👍</div>
+ </div></div>
+<div class="chip" id="dm" style="left:150px;top:1150px;background:${INK};color:#fff;font-size:48px">DM START</div>
+<div class="chip" id="web" style="left:580px;top:1150px;background:#fff;color:${INK};font-size:48px">vvisa.in</div>`,(t,s)=>{
+ lift(s.q('#ph'),t,S11+.1,.8);
+ const at=[W(10,2),W(10,7)-.2,W(10,9)];s.qa('.bb').forEach((e,k)=>{const p=pr(t,at[k],.45);e.style.opacity=p>0?1:0;e.style.transform=`scale(${spring(p,6,3).toFixed(3)})`;e.style.transformOrigin=k<2?'100% 100%':'0 100%'});
+ press(s.q('#dm'),t,W(10,7)-.1,.45,-3);press(s.q('#web'),t,W(10,11)-.1,.45,3);
+});
+EV(S11+.1,'whoosh');EV(W(10,2),'pop');EV(W(10,7)-.2,'pop');EV(W(10,7)-.1,'stamp');EV(W(10,9),'ding');EV(W(10,11)-.1,'stamp');EV(VEND+.4,'ding2');
+
+// ---------- progress: 4 STITCHED PATCHES (RULE / TYPE / COVER / NO GAPS): active patch spins with a running thread ring, done = filled + tick ----------
+const PSTEP=[['RULE',S3,S5,TERRA],['TYPE',S5,S6,DEN],['COVER',S6,S7,JADE],['NO GAPS',S7,S8,PLUM]];
+function prog(t,w){const show=pr(t,S2+.6,.5)*(1-pr(t,S11-.4,.3));const el=$('prog');el.style.opacity=cl(show);if(show<=0)return;
+ const dark=w==='denim';const tx=dark?'#fff':INK;
+ let s=`<text x="8" y="26" font-family="RM" font-weight="700" font-size="24" letter-spacing="3" fill="${tx}" opacity=".85">HEALTH COVER · 4 CHECKS</text><rect x="0" y="44" width="640" height="196" rx="30" fill="${dark?'rgba(255,255,255,.10)':'rgba(122,58,32,.08)'}" stroke="${SAF}" stroke-opacity=".6" stroke-width="3" stroke-dasharray="12 9"/>`;
+ const X=i=>88+i*155,Y=118;
+ PSTEP.forEach(([l,a,b,c],i)=>{const on=t>=a,done=t>=b;const x=X(i);const pop=on?spring(pr(t,a,.6),6,3):1;const rot=on&&!done?t*60:0;
+  s+=`<g transform="translate(${x} ${Y}) rotate(${rot.toFixed(1)}) scale(${(.85+.15*pop).toFixed(3)})"><circle r="46" fill="${done?c:on?'#fff':(dark?'rgba(255,255,255,.12)':'rgba(27,31,51,.08)')}" stroke="${on?c:(dark?'rgba(255,255,255,.35)':'rgba(27,31,51,.25)')}" stroke-width="6"/><circle r="36" fill="none" stroke="${done?'#fff':on?c:'transparent'}" stroke-width="4" stroke-dasharray="10 8" opacity=".9"/></g>`;
+  if(done){const sx=spring(pr(t,b,.6),6,3);s+=`<path d="M${x-16} ${Y+1} L${x-4} ${Y+13} L${x+18} ${Y-11}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(${x} ${Y}) scale(${sx.toFixed(3)}) translate(${-x} ${-Y})"/>`}
+  else s+=`<text x="${x}" y="${Y+16}" text-anchor="middle" font-family="FR" font-weight="900" font-size="46" fill="${on?c:(dark?'rgba(255,255,255,.5)':'rgba(27,31,51,.4)')}">${i+1}</text>`;
+  s+=`<text x="${x}" y="212" text-anchor="middle" font-family="RM" font-weight="700" font-size="26" fill="${on?tx:(dark?'rgba(255,255,255,.45)':'rgba(27,31,51,.4)')}">${l}</text>`});
+ el.innerHTML=s}
+
+// ---------- captions: PATCH-ON words (each word first shows as a dashed stitched outline, then is filled in) + zigzag stitch drawn under hero words ----------
+const HERO=CHs.map(ch=>{const out=[];let inH=false;ch.text.replace(/\|/g,' ').split(/\s+/).filter(Boolean).forEach(w=>{if(w.startsWith('*'))inH=true;out.push(inH);if(w.replace(/[.,?!:]+$/,'').endsWith('*'))inH=false});return out});
+const CHC=[TERRA,TERRA,TERRA,DEN,DEN,JADE,PLUM,ROSE,DEN,TERRA,TERRA];
+function caption(t){const box=$('capbox');let ci=-1;for(let i=0;i<CHs.length;i++){if(t>=C(i)-.08)ci=i}
+ const vis=t>=OP&&ci>=0&&t<(KE(ci)+(ci==CHs.length-1?1.8:.7))&&!(ci<CHs.length-1&&t>=C(ci+1)-.08);
+ $('cap').style.opacity=vis?1:0;if(!vis)return;
+ const ch=CHs[ci];const lc=CHC[ci];
+ let k=0,h=`<div class="st2"></div><span class="dtag">DAY 26</span>`;
+ const lines=ch.text.split('|');const fs=lines.length>3?44:lines.length>2?48:54;box.style.fontSize=fs+'px';
+ lines.forEach(L=>{h+='<span class="ln">';const ws=L.trim().split(' ');
+  ws.forEach((wd,j)=>{const clean=wd.replace(/\*/g,'');const st=ch.wt[k]+OP;const p=pr(t,st-.12,.34);const hero=HERO[ci][k];
+   const joinNext=hero&&j<ws.length-1&&HERO[ci][k+1];
+   const ghost=p>0&&p<1;const fill=eo(cl((p-.35)/.65));
+   h+=`<span class="w"${hero?` data-st="${st}" data-j="${joinNext?1:0}"`:''}>${hero?`<svg class="ul" style="position:absolute;left:-2px;bottom:-6px;overflow:visible" width="10" height="16"></svg>`:''}<span class="wi" style="${p<=0?'visibility:hidden;':''}color:${hero?lc:'#1B1F33'};opacity:${(p<=0?0:.15+.85*fill).toFixed(3)};transform:scale(${(1.12-.12*eo(p)).toFixed(3)});${ghost?`outline:3px dashed ${lc};outline-offset:${(2+8*(1-p)).toFixed(1)}px;border-radius:10px;`:''}">${clean}</span></span>`;
+   if(j<ws.length-1)h+=' ';
+   k++});
+  h+='</span>'});
+ box.innerHTML=h;const mw=Math.max(...[...box.querySelectorAll('.ln')].map(l=>l.scrollWidth));if(mw>900)box.style.fontSize=(fs*900/mw-.5)+'px';
+ const spw=parseFloat(box.style.fontSize)*.27;
+ box.querySelectorAll('.w[data-st]').forEach(g=>{const st=+g.dataset.st;const w=g.offsetWidth+4+(+g.dataset.j?spw:0);const p1=eo(pr(t,st+.05,.4));const sv=g.querySelector('.ul');sv.setAttribute('width',w);
+  let d='M0 8';const n=Math.max(2,Math.floor(w*p1/14));for(let i=1;i<=n;i++)d+=` L${Math.min(w*p1,i*14).toFixed(1)} ${i%2?2:14}`;
+  sv.innerHTML=p1>0?`<path d="${d}" fill="none" stroke="${lc}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`:''});
+ const ip=pr(t,C(ci)-.08,.4);box.style.transform=ip<1?`translateY(${(40*(1-eo(ip))).toFixed(1)}px) rotate(${(-1.5*(1-eo(ip))).toFixed(2)}deg)`:'none';box.style.opacity=.3+.7*eo(ip)}
+
+// ---------- avatars: BALLOON swap (old sticker floats up, shrinks and fades; new one inflates from small with an elastic bob) ----------
+const AVS=[];CHs.forEach((ch,i)=>{const a=C(i)-.1,b=i<CHs.length-1?C(i+1)-.1:DUR+1;ch.av.forEach((n,j)=>AVS.push({n,t:a+j*(b-a)/ch.av.length}))});
+const imgs={};AVS.forEach(a=>{if(!imgs[a.n]){const im=document.createElement('img');im.src='av/'+a.n+'.png';im.style.display='none';$('av').insertBefore(im,$('avfx'));imgs[a.n]=im}});
+window.AVUSED=Object.keys(imgs);
+function avatar(t){Object.values(imgs).forEach(i=>{i.style.display='none'});const fx=$('avfx');fx.innerHTML='';if(t<OP-.1)return;let k=0;for(let i=0;i<AVS.length;i++)if(t>=AVS[i].t)k=i;
+ const lt=t-AVS[k].t;const OUT=.3,IN=.55;const bob=6*Math.sin(t*2.2+k);
+ const place=(im,x,y,s,r,op)=>{im.style.display='block';im.style.opacity=op;im.style.transform=`translate(calc(-50% + ${x.toFixed(1)}px),${y.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${r.toFixed(2)}deg)`};
+ if(k>0&&lt<OUT){const q=lt/OUT;place(imgs[AVS[k-1].n],30*q,-260*q*q,1-.55*q,8*q,1-q)}
+ if(k===0||lt>=OUT*.4){const q=k===0?1:pr(lt,OUT*.4,IN);const s=q>=1?1:.2+.8*spring(q,5,2.6);place(imgs[AVS[k].n],0,bob,s,2*Math.sin(t*1.7+k),cl(q*4))}
+ if(k>0&&lt<OUT+IN){const q=cl(lt/(OUT+IN));let s='';for(let j=0;j<7;j++){const a=j/7*Math.PI*2;const r=60+140*q;s+=`<circle cx="${(190+Math.cos(a)*r).toFixed(1)}" cy="${(270+Math.sin(a)*r*.7).toFixed(1)}" r="${(9*(1-q)).toFixed(1)}" fill="${ACC[j%5]}" opacity="${(1-q).toFixed(2)}"/>`}
+  s+=`<circle cx="190" cy="270" r="${(80+150*q).toFixed(1)}" fill="none" stroke="${SAF}" stroke-width="5" stroke-dasharray="14 10" opacity="${(.8*(1-q)).toFixed(2)}"/>`;fx.innerHTML=s}}
+
+// ---------- headline: UNFURL letters (each letter swings down from a top hinge like a paper strip, overshoots, settles) ----------
+let lastHead=-1;function headline(t,si){const h=$('head');if(si<0){h.style.opacity=0;return}const s=SC[si];
+ const dark=s.world!=='paper';
+ if(lastHead!==si){let html='<span id="hwrap" style="display:inline-block;white-space:nowrap;position:relative">';let n=0;
+  s.head.forEach(([tx,col])=>{[...tx].forEach(ch=>{html+=`<span class="hl" data-n="${n}" style="display:inline-block;white-space:pre;color:${col};transform-origin:50% 0">${ch}</span>`;n++})});
+  h.innerHTML=html+'</span>';h.style.fontSize='104px';const hw=$('hwrap').offsetWidth;if(hw>960)h.style.fontSize=(104*960/hw)+'px';lastHead=si}
+ h.style.opacity=1;
+ h.querySelectorAll('.hl').forEach(e=>{const n=+e.dataset.n;const p=pr(t,s.t0+.02+n*.03,.6);e.style.opacity=p>0?1:0;
+  const rx=-95*(1-p)+(p<1?22*Math.exp(-5*p)*Math.sin(p*14):0);
+  e.style.transform=`rotateX(${rx.toFixed(1)}deg)`;e.style.textShadow=dark?'0 6px 18px rgba(0,0,0,.5)':'0 4px 0 rgba(255,255,255,.9)'})}
+
+// ---------- opener: WALLET CARD (a stitched denim wallet slides up, a health card pulls out of its pocket, flips over to show DAY 26) ----------
+$('op').innerHTML=`<div class="world w-denim" style="position:absolute;inset:0"></div><div id="opd" class="deco"></div>
+<svg width="1080" height="1920" style="position:absolute;inset:0" id="osvg"></svg>
+<div id="osub" style="position:absolute;left:0;right:0;top:1650px;text-align:center;color:#fff;font-family:'FR';font-weight:900;font-size:88px;white-space:nowrap"></div>`;
+function opener(t){const op=$('op');if(t>=SC[0].t0){op.style.display='none';return}op.style.display='block';
+ $('opd').innerHTML=deco('denim',t);let s='';
+ const wy=1250+600*(1-eo(pr(t,.05,.5)));
+ // card: pulls up out of the wallet pocket (0.45-1.0), then flips around Y (1.0-1.5)
+ const up=eo(pr(t,.45,.55));const fl=pr(t,1.0,.55);const sx=Math.cos(Math.PI*eio(fl));const back=fl>.5;
+ const cy=wy-30-520*up-80*eo(pr(t,1.0,.6));const sc=1+.18*eo(pr(t,1.0,.6));
+ // wallet back
+ s+=`<g transform="translate(540 ${wy.toFixed(1)})"><rect x="-380" y="-60" width="760" height="460" rx="50" fill="#20325C"/></g>`;
+ // card
+ s+=`<g transform="translate(540 ${cy.toFixed(1)}) scale(${(Math.abs(sx)*sc).toFixed(3)} ${sc.toFixed(3)})">`;
+ if(!back){s+=`<rect x="-330" y="-200" width="660" height="400" rx="34" fill="${DEN}"/><rect x="-314" y="-184" width="628" height="368" rx="26" fill="none" stroke="${SAF}" stroke-width="5" stroke-dasharray="16 10"/><text x="-270" y="-110" font-family="RM" font-weight="700" font-size="30" letter-spacing="3" fill="${SAF}">STUDENT HEALTH COVER</text><text x="-270" y="10" font-family="FR" font-weight="900" font-size="88" fill="#fff">Health</text><text x="-270" y="100" font-family="FR" font-weight="900" font-size="88" fill="#fff">Insurance</text>`}
+ else{s+=`<rect x="-330" y="-200" width="660" height="400" rx="34" fill="${CRM}"/><rect x="-314" y="-184" width="628" height="368" rx="26" fill="none" stroke="${TERRA}" stroke-width="5" stroke-dasharray="16 10"/><text x="-120" y="62" text-anchor="middle" font-family="FR" font-weight="900" font-size="150" fill="${INK}">DAY</text><text x="180" y="80" text-anchor="middle" font-family="FR" font-weight="900" font-size="210" fill="${TERRA}">26</text>`}
+ s+='</g>';
+ // wallet front pocket (stitched)
+ s+=`<g transform="translate(540 ${wy.toFixed(1)})"><path d="M-380 40 H380 V350 Q380 400 330 400 H-330 Q-380 400 -380 350Z" fill="#2E4C8C"/><path d="M-352 66 H352 V340 Q352 372 320 372 H-320 Q-352 372 -352 340Z" fill="none" stroke="${SAF}" stroke-width="5" stroke-dasharray="16 10"/><text x="0" y="250" text-anchor="middle" font-family="RM" font-weight="700" font-size="34" letter-spacing="6" fill="#C9D6FF">V-VISA · WALLET</text></g>`;
+ // sparkle ring when the card shows DAY 26
+ if(fl>.5){const g=pr(t,1.3,.8);s+=`<circle cx="540" cy="${cy.toFixed(1)}" r="${(260+260*g).toFixed(1)}" fill="none" stroke="${SAF}" stroke-width="8" stroke-dasharray="20 14" opacity="${(1-g).toFixed(2)}"/>`}
+ $('osvg').innerHTML=s;
+ const ws=['of','knowing','study','visa'];$('osub').innerHTML=ws.map((w,i)=>{const p=pr(t,1.45+i*.12,.45);return `<span style="display:inline-block;opacity:${p>0?.2+.8*eo(p):0};transform:translateY(${(40*(1-eo(p))).toFixed(1)}px);color:${i>1?SAF:'#fff'};${p>0&&p<1?`outline:3px dashed ${SAF};outline-offset:6px;border-radius:10px;`:''}">${w}</span>`}).join(' ');
+ op.style.opacity=1}
+EV(.05,'whoosh');EV(.45,'whoosh');EV(1.0,'card');EV(1.3,'ding');[0,1,2,3].forEach(i=>EV(1.45+i*.12+.2,'pop'));
+
+// ---------- transitions: FAN-OPEN (the new world unfolds like a paper hand-fan: 9 pleats open one after another around a pivot below the frame, each with a folded edge) ----------
+const TD=.8,NP=9,PX=540,PY=2080,PR=2600;
+function sceneIdx(t){let k=-1;SC.forEach((s,i)=>{if(t>=s.t0)k=i});return k}
+window.seek=function(t){
+ opener(t);
+ const si=sceneIdx(t);
+ const cur=si<0?'denim':SC[si].world;setWorld($('wA'),cur);$('decoA').innerHTML=deco(cur,t);
+ let tr=null;for(let i=0;i<SC.length;i++){const s=SC[i];const td=i===0?.45:TD;if(t>=s.t0-td&&t<s.t0)tr={i,p:pr(t,s.t0-td,td)}}
+ const nw=$('nw'),ed=$('edge');
+ if(tr){const w=SC[tr.i].world;setWorld($('nww'),w);$('nwd').innerHTML=deco(w,t);
+  const dir=tr.i%2?1:-1;const A0=Math.PI,A1=2*Math.PI;const da=(A1-A0)/NP;
+  let poly=[];let e='';
+  for(let j=0;j<NP;j++){const jj=dir>0?j:NP-1-j;const q=eo(cl(tr.p*1.9-j*.1));if(q<=0)continue;
+   const a0=A0+jj*da;const a1=a0+da*q;const s0=dir>0?a0:A0+(jj+1)*da;const s1=dir>0?a1:s0-da*q;
+   const pts=[[PX,PY]];for(let m=0;m<=4;m++){const a=s0+(s1-s0)*m/4;pts.push([PX+Math.cos(a)*PR,PY+Math.sin(a)*PR])}pts.push([PX,PY]);poly=poly.concat(pts);
+   const lead=s1;const ex=PX+Math.cos(lead)*PR,ey=PY+Math.sin(lead)*PR;const col=ACC[j%5];
+   if(q<1){e+=`<line x1="${PX}" y1="${PY}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${col}" stroke-width="26"/><line x1="${PX}" y1="${PY}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#fff" stroke-width="5" stroke-dasharray="18 12"/>`}
+   else e+=`<line x1="${PX}" y1="${PY}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#000" stroke-opacity="${(.12*(1-tr.p)).toFixed(3)}" stroke-width="10"/>`}
+  if(poly.length){nw.style.clipPath=`polygon(${poly.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')})`;nw.style.display='block'}else nw.style.display='none';
+  e+=`<circle cx="${PX}" cy="1930" r="70" fill="${SAF}" stroke="#fff" stroke-width="8" stroke-dasharray="14 10"/>`;
+  ed.innerHTML=e;ed.style.display='block';const z=t<OP?80:40;nw.style.zIndex=z;ed.style.zIndex=z+1}
+ else{nw.style.display='none';ed.style.display='none'}
+ SC.forEach((s,i)=>{s.el.style.display=i===si?'block':'none'});
+ if(si>=0)SC[si].upd(t,SC[si]);
+ headline(t,si);prog(t,cur);caption(t);avatar(t);
+};
+SC.forEach((s,i)=>{EV(s.t0-(i===0?.45:TD)+.05,'whoosh');EV(s.t0-.25,'card')});
+window.SECT=[[0,'intro'],[3,'half'],[S2,'full'],[S3,'half'],[S4,'full'],[S5,'half'],[S6,'full'],[S7,'half'],[S8,'full'],[S9,'half'],[S10,'full'],[S11,'outro'],[DUR-.1,'end']];
+window.MFX=[[3,'impact'],[S2,'impact'],[S4,'impact'],[S6,'impact'],[S7,'riser_short'],[S8,'impact'],[S10,'impact'],[S11,'impact'],[S11,'riser_short']];
+window.readyP=Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>Promise.all(['700 40px FR','900 40px FR','600 40px PJ','800 40px PJ','700 40px RM'].map(f=>document.fonts.load(f)))).then(()=>document.fonts.ready);
+seek(0);
+</script></body></html>
